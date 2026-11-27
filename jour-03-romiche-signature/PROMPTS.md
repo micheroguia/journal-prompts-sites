@@ -39,3 +39,9 @@ Les jours 1 et 2 n'ont pas convaincu. Plutôt que d'inventer un style de plus, l
 > Les 3 pages
 
 Galerie, À propos et Contact, construites comme l'accueil : grand titre avec fin en italique, cartes claires, bloc sombre pour les horaires, carte Google chargée à la demande, même dernier appel en bas de page.
+
+## Troisième passage : le téléphone
+
+> Ok, là ça se présente déjà bien, mais côté téléphone, j'ai l'impression qu'on peut pousser de la gauche vers la droite et c'est pas bon. Il faudrait qu'on mette ça [verticalement] sur le téléphone, ça capte à tous les écrans.
+
+Un nouvel échec, aussitôt corrigé : sur les petits téléphones, l'en-tête et deux grands titres dépassaient de l'écran, et quatre bandes défilaient de côté. Désormais, tout se lit de haut en bas : logo et titres plus petits, plats signature en grille, filtres qui passent à la ligne. Contrôlé de 320 à 430 px sur les cinq pages.

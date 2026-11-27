@@ -42,15 +42,15 @@ void fcfa;
 
     <!-- ===== en-tête ===== -->
     <header class="fixed inset-x-0 top-0 z-40 transition duration-500" data-header>
-      <div class="wrap flex h-[76px] items-center justify-between gap-6">
-        <a href="/" class="group flex items-baseline gap-1.5" aria-label={`${brand.name} — accueil`}>
-          <span class="font-serif text-[30px] leading-none tracking-tight">Romiche</span>
-          <span class="font-serif text-[30px] italic leading-none text-bronze">&amp; Père</span>
+      <div class="wrap flex h-[76px] items-center justify-between gap-3 sm:gap-6">
+        <a href="/" class="group flex min-w-0 items-baseline gap-1 sm:gap-1.5" aria-label={`${brand.name} — accueil`}>
+          <span class="font-serif text-[24px] leading-none tracking-tight sm:text-[30px]">Romiche</span>
+          <span class="whitespace-nowrap font-serif text-[24px] italic leading-none text-bronze sm:text-[30px]">&amp; Père</span>
         </a>
         <nav class="hidden items-center gap-1 rounded-full p-1 lg:flex" aria-label="Navigation principale">
           {nav.map(([h, l]) => <a href={h} class={`rounded-full px-4 py-2 text-[14px] transition hover:bg-ink/[.06] ${page === h ? 'bg-ink/[.07]' : 'text-ink/75'}`} aria-current={page === h ? 'page' : undefined}>{l}</a>)}
         </nav>
-        <div class="flex items-center gap-2">
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button type="button" class="pill pill-dark hidden !min-h-[42px] !text-[13.5px] sm:inline-flex" data-open-cart>Commander <i><Icon name="bag" size={16} /></i></button>
           <button type="button" class="relative grid h-11 w-11 place-items-center rounded-full border border-ink/80 sm:hidden" data-open-cart aria-label="Ouvrir le panier">
             <Icon name="bag" size={18} />
