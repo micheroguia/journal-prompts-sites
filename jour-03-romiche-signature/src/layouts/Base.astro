@@ -1,0 +1,158 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { brand, nav, socials, wa, dishes, delivery, hours, fcfa } from '../data/site.js';
+
+const { title = `${brand.name} — La cuisine du père, à Douala`, description = 'Ndolè, poulet DG, poisson braisé : la cuisine camerounaise de Romiche & Père, à Akwa depuis 1987. Commande sur WhatsApp, livraison dans cinq villes.', page = '/' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Restaurant', name: brand.name, servesCuisine: 'Camerounaise', telephone: brand.phone,
+  address: { '@type': 'PostalAddress', streetAddress: brand.address, addressLocality: 'Douala', addressCountry: 'CM' },
+  openingHours: 'Mo-Su 10:00-23:00', priceRange: '800 – 8 000 FCFA', image: new URL('/media/photos/poulet-dg-800.webp', Astro.site).href,
+  hasMenu: { '@type': 'Menu', hasMenuItem: dishes.map((d) => ({ '@type': 'MenuItem', name: d.name, description: d.desc, offers: { '@type': 'Offer', price: d.price, priceCurrency: 'XAF' } })) },
+};
+const menuData = { menu: Object.fromEntries(dishes.map((d) => [d.id, { n: d.name, p: d.price, img: d.img }])), delivery, wa: brand.whatsapp, hours };
+void fcfa;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#f6f1ea" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/media/photos/panel-1600.webp', Astro.site)} />
+    <meta property="og:locale" content="fr_FR" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%2317130f'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='18' fill='%23d4b483'%3ER%3C/text%3E%3C/svg%3E" />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a href="#contenu" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">Aller au contenu</a>
+
+    <!-- ===== en-tête ===== -->
+    <header class="fixed inset-x-0 top-0 z-40 transition duration-500" data-header>
+      <div class="wrap flex h-[76px] items-center justify-between gap-6">
+        <a href="/" class="group flex items-baseline gap-1.5" aria-label={`${brand.name} — accueil`}>
+          <span class="font-serif text-[30px] leading-none tracking-tight">Romiche</span>
+          <span class="font-serif text-[30px] italic leading-none text-bronze">&amp; Père</span>
+        </a>
+        <nav class="hidden items-center gap-1 rounded-full p-1 lg:flex" aria-label="Navigation principale">
+          {nav.map(([h, l]) => <a href={h} class={`rounded-full px-4 py-2 text-[14px] transition hover:bg-ink/[.06] ${page === h ? 'bg-ink/[.07]' : 'text-ink/75'}`} aria-current={page === h ? 'page' : undefined}>{l}</a>)}
+        </nav>
+        <div class="flex items-center gap-2">
+          <button type="button" class="pill pill-dark hidden !min-h-[42px] !text-[13.5px] sm:inline-flex" data-open-cart>Commander <i><Icon name="bag" size={16} /></i></button>
+          <button type="button" class="relative grid h-11 w-11 place-items-center rounded-full border border-ink/80 sm:hidden" data-open-cart aria-label="Ouvrir le panier">
+            <Icon name="bag" size={18} />
+            <span class="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-bronze px-1 text-[11px] font-semibold" data-cart-count>0</span>
+          </button>
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full bg-ink/[.07] lg:hidden" data-open-menu aria-label="Ouvrir le menu"><Icon name="menu" size={20} /></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenu"><slot /></main>
+
+    <!-- ===== pied de page ===== -->
+    <footer class="on-dark relative overflow-hidden rounded-t-[28px] bg-night text-cream md:rounded-t-[40px]">
+      <div class="wrap grid gap-12 pb-10 pt-16 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] md:pt-20">
+        <div>
+          <p class="font-serif text-[40px] leading-none">Romiche</p>
+          <p class="mt-2 font-serif text-[22px] leading-tight text-cream/80">{brand.tagline}, <span class="it">{brand.taglineEnd}</span></p>
+          <ul class="mt-6 flex gap-2">
+            {socials.map(([n, h, i]) => <li><a href={h} target="_blank" rel="noopener" aria-label={n} class="grid h-10 w-10 place-items-center rounded-full border border-cream/20 transition hover:bg-cream hover:text-ink"><Icon name={i} size={17} /></a></li>)}
+          </ul>
+          <form class="mt-8 max-w-sm" data-newsletter>
+            <p class="label text-cream/50">La lettre</p>
+            <label class="mt-3 flex items-center gap-2 rounded-full border border-cream/15 p-1.5 pl-4">
+              <span class="sr-only">Votre adresse e-mail</span>
+              <input type="email" required placeholder="votre@email.com" class="min-w-0 flex-1 bg-transparent text-[14px] text-cream placeholder:text-cream/40 focus:outline-none" />
+              <button class="pill pill-bronze !min-h-9 !py-1 !pl-4 !text-[13px]">S'inscrire <i class="!h-7 !w-7"><Icon name="right" size={14} /></i></button>
+            </label>
+            <p class="mt-2 hidden text-[13px] text-bronze-2" data-newsletter-ok>Merci : votre inscription part sur WhatsApp.</p>
+          </form>
+        </div>
+        <div>
+          <p class="label text-cream/50">Explorer</p>
+          <ul class="mt-4 space-y-2.5 text-[15px] text-cream/80">
+            {nav.map(([h, l]) => <li><a href={h} class="transition hover:text-cream">{l}</a></li>)}
+            <li><a href="/mentions-legales" class="transition hover:text-cream">Mentions légales</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label text-cream/50">Contact</p>
+          <ul class="mt-4 space-y-3 text-[15px] text-cream/80">
+            <li><a href={`tel:${brand.phone.replace(/\s/g, '')}`} class="flex items-center gap-2.5 hover:text-cream"><Icon name="phone" size={16} />{brand.phone}</a></li>
+            <li><a href={wa()} target="_blank" rel="noopener" class="flex items-center gap-2.5 hover:text-cream"><Icon name="wa" size={16} />692 29 36 90</a></li>
+            <li><a href={`mailto:${brand.email}`} class="flex items-center gap-2.5 hover:text-cream"><Icon name="mail" size={16} />{brand.email}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="label text-cream/50">Nous trouver</p>
+          <a href={brand.maps} target="_blank" rel="noopener" class="mt-4 flex gap-2.5 text-[15px] text-cream/80 hover:text-cream"><Icon name="pin" size={16} class="mt-1" /><span>{brand.address}<br />Douala, Cameroun<br /><span class="text-bronze-2">Ouvrir dans Google Maps ↗</span></span></a>
+          <p class="mt-5 inline-flex items-center gap-2 rounded-full border border-cream/15 px-3 py-1.5 text-[12.5px]" data-open-status><span class="h-2 w-2 rounded-full bg-bronze"></span>Tous les jours, 10 h – 23 h</p>
+        </div>
+      </div>
+      <p class="pointer-events-none select-none px-3 text-center font-serif leading-[.75] text-[#4a3b29]" style="font-size: clamp(110px, 24vw, 360px)" aria-hidden="true">Romiche</p>
+      <div class="wrap flex flex-col gap-3 border-t border-cream/10 py-6 text-[12.5px] text-cream/50 md:flex-row md:justify-between">
+        <p>© {new Date().getFullYear()} {brand.name}. Restaurant fictif, site de démonstration. Photos générées avec Higgsfield.</p>
+        <p><a href="/mentions-legales" class="hover:text-cream">Mentions légales</a> · <a href="/mentions-legales#donnees" class="hover:text-cream">Confidentialité</a></p>
+      </div>
+    </footer>
+
+    <!-- ===== menu sur téléphone ===== -->
+    <dialog class="sheet bg-cream text-ink" data-menu aria-label="Menu">
+      <div class="flex h-full flex-col px-5 pb-8">
+        <div class="flex h-[76px] items-center justify-between">
+          <span class="font-serif text-[30px]">Romiche <span class="italic text-bronze">&amp; Père</span></span>
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full bg-ink/[.07]" data-close-menu aria-label="Fermer le menu"><Icon name="close" size={20} /></button>
+        </div>
+        <nav class="mt-6 flex-1" aria-label="Menu">
+          {nav.map(([h, l], i) => <a href={h} class="flex items-baseline justify-between border-b border-ink/10 py-4" data-close-menu><span class="font-serif text-[40px] leading-none">{l}</span><span class="label text-muted">0{i + 1}</span></a>)}
+        </nav>
+        <div class="grid gap-3">
+          <button type="button" class="pill pill-dark justify-between" data-open-cart data-close-menu>Commander <i><Icon name="bag" size={16} /></i></button>
+          <a href={wa()} target="_blank" rel="noopener" class="pill pill-line justify-between">Écrire sur WhatsApp <i><Icon name="wa" size={16} /></i></a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ===== panier ===== -->
+    <dialog class="cart bg-cream text-ink" data-cart aria-label="Votre commande">
+      <div class="flex h-full flex-col">
+        <div class="flex items-center justify-between border-b border-ink/10 px-6 py-5">
+          <div><p class="label text-muted">Votre commande</p><p class="mt-1 font-serif text-[34px] leading-none">Le panier</p></div>
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full bg-ink/[.07]" data-close-cart aria-label="Fermer"><Icon name="close" size={20} /></button>
+        </div>
+        <div class="flex-1 overflow-y-auto px-6" data-cart-list></div>
+        <div class="space-y-4 border-t border-ink/10 bg-white/60 px-6 py-5" data-cart-foot>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="block"><span class="label text-muted">Ville</span><select class="mt-1.5 h-11 w-full rounded-full border border-ink/15 bg-white px-4 text-[14px]" data-city></select></label>
+            <label class="block"><span class="label text-muted">Quartier</span><select class="mt-1.5 h-11 w-full rounded-full border border-ink/15 bg-white px-4 text-[14px]" data-zone></select></label>
+          </div>
+          <label class="block"><span class="label text-muted">Repère pour le livreur</span><input class="mt-1.5 h-11 w-full rounded-full border border-ink/15 bg-white px-4 text-[14px]" data-address placeholder="Ex. : face pharmacie, immeuble bleu" /></label>
+          <dl class="space-y-1.5 text-[14px]">
+            <div class="flex justify-between"><dt class="text-muted">Plats</dt><dd class="font-mono" data-sub>0 FCFA</dd></div>
+            <div class="flex justify-between"><dt class="text-muted">Livraison <span data-eta></span></dt><dd class="font-mono" data-fee>—</dd></div>
+            <div class="flex items-baseline justify-between border-t border-ink/10 pt-2"><dt class="font-serif text-[24px]">Total</dt><dd class="font-mono text-[17px] font-semibold" data-total>0 FCFA</dd></div>
+          </dl>
+          <a class="pill pill-dark w-full justify-between" href="#" target="_blank" rel="noopener" data-send>Envoyer sur WhatsApp <i><Icon name="wa" size={16} /></i></a>
+          <p class="text-center text-[12.5px] text-muted">Paiement à la livraison : Mobile Money ou espèces.</p>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="application/json" id="site-data" set:html={JSON.stringify(menuData)} />
+    <script src="../scripts/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,330 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import DishCard from '../components/DishCard.astro';
+import { brand, wa, photo, fcfa, byId, cats, catImg, universes, signatures, marquee, promises, craft, stats, quotes, orderSteps, hours, faq, socials, dishes } from '../data/site.js';
+const sig = signatures.map((id) => byId[id]);
+const gallery = [...sig.slice(0, 6).map((d) => ({ img: d.img, name: d.name, price: d.price })), { img: 'marche', name: 'Mboppi, 5 h 30' }, { img: 'feu', name: 'La marmite' }, { img: 'moto', name: 'En route' }];
+const bento = ['plat', 'grill', 'petit', 'boisson', 'side', 'dessert'].map((id) => cats.find((c) => c.id === id));
+const H = (s) => s.split('|');
+---
+<Base page="/">
+  <link slot="head" rel="preload" as="image" href="/media/photos/panel-960.webp" imagesrcset="/media/photos/panel-960.webp 960w, /media/photos/panel-1600.webp 1600w" imagesizes="100vw" media="(min-width: 768px)" fetchpriority="high" />
+  <link slot="head" rel="preload" as="image" href="/media/photos/panel-m-800.webp" media="(max-width: 767px)" fetchpriority="high" />
+
+  <!-- ===== 1. hero : l'arche s'ouvre en grand panneau au défilement ===== -->
+  <section class="relative h-[220vh]" data-hero>
+    <div class="sticky top-0 h-[100svh] overflow-hidden">
+      <div class="pointer-events-none absolute left-1/2 top-[46%] h-[80vmin] w-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(226,192,143,.5),rgba(246,241,234,0))]" aria-hidden="true"></div>
+      <p class="label absolute left-6 top-1/2 hidden origin-center -translate-x-1/2 -rotate-90 text-muted md:block" data-hero-fade>Maison fondée à Douala</p>
+      <p class="label absolute right-6 top-1/2 hidden origin-center translate-x-1/2 rotate-90 text-muted md:block" data-hero-fade>Ndolè — Poulet DG — Braisé</p>
+
+      <h1 class="pointer-events-none absolute inset-0 text-[clamp(60px,10.2vw,152px)] leading-[.9]">
+        <span class="hero-l absolute whitespace-nowrap" data-hero-l>La cuisine</span>
+        <span class="hero-r it absolute whitespace-nowrap" data-hero-r>du père</span>
+      </h1>
+
+      <div class="absolute z-10 overflow-hidden bg-night" style="top:84px;left:12px;right:12px;bottom:12px" data-panel>
+        <picture>
+          <source media="(max-width: 767px)" srcset="/media/photos/panel-m-800.webp" />
+          <img src="/media/photos/panel-960.webp" srcset="/media/photos/panel-960.webp 960w, /media/photos/panel-1600.webp 1600w" sizes="100vw" width="1600" height="900" fetchpriority="high" alt="Ndolè aux crevettes, feuilles fondantes et crevettes de Kribi" class="h-full w-full object-cover" data-panel-img />
+        </picture>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10" style="opacity:0" data-panel-fade></div>
+        <div class="on-dark absolute inset-x-0 bottom-0 flex flex-col gap-6 p-6 md:flex-row md:items-end md:justify-between md:p-12" style="opacity:0" data-panel-fade>
+          <div>
+            <p class="label text-cream/70">La Marmite · Le Braisé</p>
+            <h2 class="mt-3 text-[clamp(44px,5.4vw,80px)] text-cream">Une seule marmite.<br /><span class="it">Cinq villes.</span></h2>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a class="pill pill-bronze" href={wa()} target="_blank" rel="noopener">Commander sur WhatsApp <i><Icon name="wa" size={16} /></i></a>
+            <a class="pill pill-line text-cream" href="/carte">Découvrir la carte <i><Icon name="arrow" size={15} /></i></a>
+          </div>
+        </div>
+      </div>
+
+      <p class="label absolute inset-x-0 z-20 hidden text-center text-muted md:block" style="top:calc(46% + var(--ah) / 2 + 22px)" data-hero-fade>Cuisine camerounaise · Akwa · depuis 1987</p>
+
+      <div class="absolute inset-x-0 bottom-6 z-20 px-5 md:bottom-8 md:px-10" data-hero-fade>
+        <div class="mx-auto flex max-w-[1320px] items-center justify-center gap-4 md:justify-between">
+          <a href="/carte" class="hidden items-center gap-3 md:flex">
+            <img {...photo('poulet-dg')} sizes="48px" width="48" height="60" class="h-12 w-12 rounded-full object-cover" alt="" />
+            <span class="leading-tight"><span class="label block text-muted">Nos signatures</span><span class="font-serif text-[20px]">Poulet DG</span> <span class="font-mono text-[12px] text-muted">{fcfa(7500)}</span></span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-ink/20"><Icon name="arrow" size={14} /></span>
+          </a>
+          <div class="flex items-center gap-2">
+            <a href="/carte" class="pill pill-dark">Commander <i><Icon name="bag" size={16} /></i></a>
+            <a href={wa()} target="_blank" rel="noopener" class="pill pill-line !pl-4">WhatsApp <i><Icon name="wa" size={16} /></i></a>
+          </div>
+          <a href="/carte" class="hidden items-center gap-3 md:flex">
+            <span class="flex -space-x-3">{['ndole', 'poisson-braise', 'folere'].map((i) => <img {...photo(i)} sizes="40px" width="40" height="50" class="h-10 w-10 rounded-full border-2 border-cream object-cover" alt="" />)}</span>
+            <span class="leading-tight"><span class="font-serif text-[20px]">La Marmite &amp; Le Braisé</span><span class="label block text-muted">{dishes.length} plats à découvrir</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 2. bandeau qui défile ===== -->
+  <div class="marquee overflow-hidden border-y border-ink/10 py-5" aria-hidden="true">
+    <div class="marquee-track flex w-max items-center gap-10 pr-10" style="--dur:38s">
+      {[...marquee, ...marquee].map((w) => <><span class="font-serif text-[clamp(36px,4.4vw,60px)] italic leading-none">{w}</span><span class="text-[26px] text-bronze">✱</span></>)}
+    </div>
+  </div>
+
+  <!-- ===== 3. promesses ===== -->
+  <section class="wrap py-16 md:py-24">
+    <ul class="grid grid-cols-2 border-ink/10 md:grid-cols-4 md:divide-x md:divide-ink/10">
+      {promises.map(([t, s, i], k) => (
+        <li class="flex flex-col items-center px-4 py-6 text-center" data-reveal style={`--d:${k * 90}ms`}>
+          <span class="icon-circle h-12 w-12"><Icon name={i} size={20} /></span>
+          <span class="label mt-4 text-muted">0{k + 1}</span>
+          <h3 class="mt-2 text-[26px] leading-tight">{t}</h3>
+          <p class="mt-1 text-[14px] text-muted">{s}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ===== 4. les deux univers ===== -->
+  <section class="wrap pb-20 md:pb-28">
+    <h2 class="h-display" data-reveal>Le feu et la marmite,<br /><span class="it">une même exigence.</span></h2>
+    <div class="mt-10 grid gap-4 md:grid-cols-2 md:gap-5">
+      {universes.map((u, k) => (
+        <a href={`/carte?univers=${u.id}`} class="on-dark group relative block h-[480px] overflow-hidden rounded-[24px] bg-night text-cream md:h-[600px]" data-reveal style={`--d:${k * 120}ms`}>
+          <img {...photo(u.img)} sizes="(min-width: 768px) 50vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="" class="absolute inset-0 h-full w-full object-cover opacity-80 transition duration-1000 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+          <span class="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-cream text-ink transition group-hover:rotate-45"><Icon name="arrow" size={16} /></span>
+          <div class="absolute inset-x-0 bottom-0 p-6 md:p-8">
+            <p class="label text-cream/60">{u.motto}</p>
+            <h3 class="mt-3 text-[56px] leading-none md:text-[72px]">{u.name.split(' ')[0]} <span class="it">{u.name.split(' ').slice(1).join(' ')}</span></h3>
+            <p class="mt-2 text-[14px] text-cream/70">{u.tag}</p>
+            <ul class="mt-5 flex flex-wrap gap-1.5">{cats.filter((c) => u.cats.includes(c.id)).map((c) => <li class="rounded-full border border-cream/25 px-3 py-1 text-[12.5px]">{c.label}</li>)}</ul>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ===== 5. toute la carte en mosaïque ===== -->
+  <section class="wrap pb-20 md:pb-28">
+    <div class="flex items-end justify-between gap-6" data-reveal>
+      <h2 class="h-display">Toute la carte,<br /><span class="it">envie de quoi ?</span></h2>
+      <a href="/carte" class="pill pill-dark hidden md:inline-flex">Voir la carte <i><Icon name="arrow" size={15} /></i></a>
+    </div>
+    <div class="mt-10 grid auto-rows-[160px] grid-cols-2 gap-3 md:auto-rows-[220px] md:grid-cols-4 md:gap-4">
+      {bento.map((c, k) => (
+        <a href={`/carte?categorie=${c.id}`} class={`group relative overflow-hidden rounded-[18px] bg-cream-2 ${k === 0 ? 'col-span-2 row-span-2' : k === 1 || k === 4 ? 'col-span-2' : ''}`} data-reveal style={`--d:${k * 70}ms`}>
+          <img {...photo(catImg[c.id])} sizes="(min-width: 768px) 50vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0"></div>
+          <div class="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 text-cream md:p-5">
+            <span class={`font-serif leading-none ${k === 0 ? 'text-[40px] md:text-[52px]' : 'text-[26px]'}`}>{c.label}</span>
+            <span class="font-mono text-[12px] text-cream/80">{String(c.dishes.length).padStart(2, '0')}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ===== 6. signatures (section sombre, carrousel) ===== -->
+  <section class="on-dark rounded-[28px] bg-night py-20 text-cream md:mx-3 md:rounded-[36px] md:py-28">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <h2 class="h-display">Nos signatures,<br /><span class="it">les incontournables.</span></h2>
+        <div class="flex items-center gap-2">
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-cream/25 transition hover:bg-cream hover:text-ink" data-scroll-prev="sig" aria-label="Précédent"><Icon name="left" size={18} /></button>
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full border border-cream/25 transition hover:bg-cream hover:text-ink" data-scroll-next="sig" aria-label="Suivant"><Icon name="right" size={18} /></button>
+          <a href="/carte" class="pill pill-cream ml-2">Toute la carte <i><Icon name="arrow" size={15} /></i></a>
+        </div>
+      </div>
+      <div class="no-scrollbar -mx-5 mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 md:-mx-10 md:px-10" data-scroller="sig">
+        {sig.map((d) => <DishCard d={d} dark class="w-[74vw] shrink-0 snap-start sm:w-[300px]" />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 7. savoir-faire : image collante, trois temps ===== -->
+  <section id="savoir-faire" class="wrap py-20 md:py-28">
+    <h2 class="h-display" data-reveal>Le bon goût, c’est le temps<br /><span class="it">qu’on prend pour vous.</span></h2>
+    <div class="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
+      <div class="relative hidden md:block">
+        <div class="sticky top-[110px] aspect-[4/5] overflow-hidden rounded-[24px] bg-cream-2">
+          {craft.map((c, k) => <img {...photo(c.img)} sizes="45vw" width="800" height="1000" loading="lazy" decoding="async" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700" style={`opacity:${k ? 0 : 1}`} data-craft-img={k} />)}
+        </div>
+      </div>
+      <div>
+        {craft.map((c, k) => (
+          <div class="flex min-h-[auto] flex-col justify-center py-6 md:min-h-[72vh]" data-craft-step={k}>
+            <img {...photo(c.img)} sizes="90vw" width="800" height="1000" loading="lazy" decoding="async" alt="" class="mb-6 aspect-[4/5] w-full rounded-[20px] object-cover md:hidden" />
+            <span class="icon-circle h-11 w-11"><Icon name={['leaf', 'pot', 'moto'][k]} size={18} /></span>
+            <p class="label mt-5 text-muted">{c.n} — 03</p>
+            <h3 class="mt-2 text-[44px] md:text-[56px]">{c.t}</h3>
+            <p class="mt-3 max-w-md text-[16px] text-muted">{c.d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 8. chiffres ===== -->
+  <section class="wrap pb-20 md:pb-28">
+    <ul class="grid grid-cols-2 border-y border-ink/10 md:grid-cols-4">
+      {stats.map(([n, suf, t, s], k) => (
+        <li class={`px-2 py-8 md:px-6 md:py-10 ${k % 2 ? 'border-l border-ink/10' : ''} ${k > 0 ? 'md:border-l md:border-ink/10' : ''} ${k > 1 ? 'border-t border-ink/10 md:border-t-0' : ''}`}>
+          <p class="font-serif text-[56px] leading-none md:text-[76px]"><span data-count={n}>{n}</span>{suf}</p>
+          <p class="mt-4 text-[14px] font-semibold">{t}</p>
+          <p class="text-[13px] text-muted">{s}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ===== 9. les instants (photos qui défilent) ===== -->
+  <section id="instants" class="pb-20 md:pb-28">
+    <div class="wrap flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <h2 class="h-display">Les instants<br /><span class="it">Romiche.</span></h2>
+      <div class="flex items-center gap-2 rounded-full border border-ink/15 p-1.5 pl-4 text-[13px]">Suivre Romiche
+        {socials.map(([n, h, i]) => <a href={h} target="_blank" rel="noopener" aria-label={n} class="grid h-8 w-8 place-items-center rounded-full bg-ink text-cream transition hover:bg-bronze"><Icon name={i} size={14} /></a>)}
+      </div>
+    </div>
+    {[0, 1].map((row) => (
+      <div class="marquee mt-6 overflow-hidden">
+        <div class={`marquee-track flex w-max gap-4 pr-4 ${row ? 'rev' : ''}`} style={`--dur:${row ? 70 : 60}s`}>
+          {[...gallery, ...gallery].map((g, k) => (
+            <figure class={`relative shrink-0 overflow-hidden rounded-[16px] ${(k + row) % 3 === 0 ? 'w-[260px] md:w-[340px]' : 'w-[200px] md:w-[260px]'}`}>
+              <img {...photo(g.img)} sizes="340px" width="800" height="1000" loading="lazy" decoding="async" alt={g.name} class="aspect-[4/5] w-full object-cover" />
+              <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-black/60 to-transparent p-3 text-[13px] text-cream"><span class="font-serif text-[19px] leading-tight">{g.name}</span>{g.price && <span class="font-mono text-[11px]">{fcfa(g.price)}</span>}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- ===== 10. le mot de la maison ===== -->
+  <section class="wrap pb-20 text-center md:pb-28" data-quotes>
+    <span class="mx-auto grid h-12 w-12 place-items-center text-bronze"><Icon name="quote" size={34} /></span>
+    <div class="relative mx-auto mt-6 grid max-w-3xl">
+      {quotes.map(([q, n, r], k) => (
+        <figure class="col-start-1 row-start-1 transition duration-700" style={`opacity:${k ? 0 : 1}`} data-quote={k} aria-hidden={k ? 'true' : 'false'}>
+          <blockquote class="font-serif text-[30px] leading-[1.12] md:text-[42px]">« {q} »</blockquote>
+          <figcaption class="mt-6"><span class="text-[14px] font-semibold">{n}</span><span class="label mt-1 block text-muted">{r}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="mt-8 flex items-center justify-center gap-4">
+      <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink/20" data-quote-prev aria-label="Citation précédente"><Icon name="left" size={16} /></button>
+      <span class="flex gap-1.5">{quotes.map((_, k) => <i class={`h-[2px] w-6 rounded bg-ink/20 transition ${k ? '' : '!w-10 !bg-ink'}`} data-quote-dot={k}></i>)}</span>
+      <button type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink/20" data-quote-next aria-label="Citation suivante"><Icon name="right" size={16} /></button>
+    </div>
+  </section>
+
+  <!-- ===== 11. commander en trois gestes ===== -->
+  <section class="px-3 pb-20 md:pb-28">
+    <div class="wrap rounded-[28px] bg-blush py-12 md:rounded-[36px] md:py-16">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <h2 class="h-display">Commander en trois gestes,<br /><span class="it">livré chez vous.</span></h2>
+        <a href="/carte" class="pill pill-dark">Composer ma commande <i><Icon name="arrow" size={15} /></i></a>
+      </div>
+      <ol class="mt-10 grid gap-4 md:grid-cols-3">
+        {orderSteps.map(([t, d, i], k) => (
+          <li class="relative overflow-hidden rounded-[20px] bg-white/70 p-6 md:p-7" data-reveal style={`--d:${k * 100}ms`}>
+            <span class="absolute right-5 top-2 font-serif text-[96px] leading-none text-transparent" style="-webkit-text-stroke:1px rgba(23,19,15,.15)">{k + 1}</span>
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-ember/10 text-ember"><Icon name={i} size={19} /></span>
+            <h3 class="mt-14 text-[32px]">{t}</h3>
+            <p class="mt-2 text-[14.5px] text-muted">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== 12. la cuisine d'Akwa ===== -->
+  <section id="salle" class="wrap pb-20 md:pb-28">
+    <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
+      <div data-reveal>
+        <h2 class="h-display">La cuisine d’Akwa,<br /><span class="it">ouverte à tous.</span></h2>
+        <p class="mt-5 max-w-md text-muted">On vient chercher sa commande, on s’assoit pour un poulet DG, ou on se fait livrer : la marmite est la même.</p>
+        <div class="mt-8 flex items-center justify-between border-b border-ink/10 pb-3">
+          <p class="label text-muted">Horaires d’ouverture</p>
+          <p class="inline-flex items-center gap-2 rounded-full bg-ink/[.05] px-3 py-1 text-[12px]" data-open-status><span class="h-2 w-2 rounded-full bg-bronze"></span>Tous les jours, 10 h – 23 h</p>
+        </div>
+        <ul class="text-[14.5px]">
+          {hours.map(([d, a, b], k) => <li class="flex items-center justify-between border-b border-ink/10 py-2.5" data-day={k}><span class="flex items-center gap-2">{d}<span class="label hidden rounded-full bg-bronze/20 px-2 py-0.5 !text-[9.5px]" data-today>Aujourd’hui</span></span><span class="font-mono text-[13px]">{a} — {b}</span></li>)}
+        </ul>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={brand.maps} target="_blank" rel="noopener" class="pill pill-dark">Itinéraire <i><Icon name="pin" size={16} /></i></a>
+          <a href={`tel:${brand.phone.replace(/\s/g, '')}`} class="pill pill-line">{brand.phone} <i><Icon name="phone" size={15} /></i></a>
+        </div>
+      </div>
+      <div class="relative" data-reveal style="--d:120ms">
+        <img {...photo('feu')} sizes="(min-width: 768px) 50vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="La marmite qui mijote dans la cuisine d'Akwa" class="aspect-[4/5] w-full rounded-[24px] object-cover" />
+        <p class="absolute bottom-4 left-4 flex items-center gap-3 rounded-full bg-cream/95 py-2 pl-2 pr-5 text-[13px] shadow-lg"><span class="grid h-9 w-9 place-items-center rounded-full bg-ink text-cream"><Icon name="pin" size={15} /></span><span class="leading-tight">{brand.address}<br /><span class="text-muted">Douala, Cameroun</span></span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 13. questions ===== -->
+  <section id="faq" class="wrap pb-20 md:pb-28">
+    <div class="grid gap-10 md:grid-cols-[1fr_1.5fr] md:gap-16">
+      <div class="md:sticky md:top-[110px] md:self-start" data-reveal>
+        <h2 class="h-display">Commandes et livraison,<br /><span class="it">bon à savoir.</span></h2>
+        <span class="mt-6 block text-bronze"><Icon name="sparkle" size={40} /></span>
+        <a href={wa('Bonjour Romiche & Père, j’ai une question.')} target="_blank" rel="noopener" class="pill pill-line mt-6">Une autre question ? <i><Icon name="wa" size={15} /></i></a>
+      </div>
+      <div class="border-t border-ink/10">
+        {faq.map(([q, a], k) => (
+          <details class="faq border-b border-ink/10" open={k === 0}>
+            <summary class="flex items-center justify-between gap-6 py-5"><span class="font-serif text-[24px] leading-tight md:text-[26px]">{q}</span><span class="faq-plus grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/15 transition"><Icon name="plus" size={16} /></span></summary>
+            <p class="max-w-xl pb-6 text-[15px] text-muted">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 14. la lettre ===== -->
+  <section class="px-3 pb-6">
+    <form class="wrap grid gap-6 rounded-[28px] bg-butter py-10 md:grid-cols-2 md:items-center md:rounded-[36px] md:py-14" data-newsletter>
+      <div>
+        <span class="icon-circle h-11 w-11 border-ink/15 text-ink"><Icon name="mail2" size={18} /></span>
+        <h2 class="mt-5 text-[48px] md:text-[64px]">La lettre <span class="it">Romiche.</span></h2>
+        <p class="mt-3 max-w-md text-[15px] text-muted">Le plat du dimanche, les nouveautés de la carte et les adresses de livraison. Une lettre par mois, pas plus.</p>
+      </div>
+      <div>
+        <label class="block"><span class="label text-muted">Votre adresse e-mail</span>
+          <span class="mt-3 flex items-center gap-3 border-b border-ink/30 pb-2">
+            <input type="email" required placeholder="votre@email.com" class="min-w-0 flex-1 bg-transparent py-2 text-[16px] placeholder:text-ink/35 focus:outline-none" />
+            <button class="pill pill-dark !min-h-10">S'inscrire <i class="!h-8 !w-8"><Icon name="right" size={15} /></i></button>
+          </span>
+        </label>
+        <p class="mt-3 text-[13px] text-muted" data-newsletter-ok>Désinscription en un clic, à tout moment.</p>
+      </div>
+    </form>
+  </section>
+
+  <!-- ===== 15. dernier appel ===== -->
+  <section class="px-3 pb-16 md:pb-20">
+    <div class="on-dark rounded-[28px] bg-night px-6 py-20 text-center text-cream md:rounded-[36px] md:py-28">
+      <p class="label text-cream/50">{brand.address} · Tous les jours, 10 h – 23 h</p>
+      <h2 class="mx-auto mt-6 max-w-3xl text-[clamp(52px,7vw,104px)] leading-[.92]" data-reveal>Il ne vous reste plus<br /><span class="it">qu’à goûter.</span></h2>
+      <div class="mt-10 flex flex-wrap justify-center gap-3">
+        <a href="/carte" class="pill pill-bronze">Voir la carte <i><Icon name="arrow" size={15} /></i></a>
+        <a href={wa()} target="_blank" rel="noopener" class="pill pill-line text-cream">Commander sur WhatsApp <i><Icon name="wa" size={16} /></i></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* placement du titre autour de l'arche (les tailles de l'arche sont calculées par le script) */
+  [data-hero] { --aw: 56vw; --ah: 58vw; }
+  .hero-l, .hero-r { top: 46%; transform: translateY(-50%); }
+  .hero-l { right: calc(50% + var(--aw) * .3); }
+  .hero-r { left: calc(50% + var(--aw) * .3); }
+  @media (max-width: 767px) {
+    .hero-l, .hero-r { left: 0; right: 0; text-align: center; transform: none; }
+    .hero-l { top: auto; bottom: calc(54% + var(--ah) / 2 - 18px); }
+    .hero-r { top: calc(46% + var(--ah) / 2 - 18px); z-index: 11; }
+  }
+  @media (min-width: 768px) { [data-hero] { --aw: min(464px, 32vw); --ah: calc(var(--aw) * 1.04); } }
+</style>

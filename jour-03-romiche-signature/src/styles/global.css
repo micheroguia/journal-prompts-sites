@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Identité « éditoriale » : crème, noir chaud, bronze ; Instrument Serif + Geist + Geist Mono */
+@theme {
+  --color-cream: #f6f1ea;
+  --color-cream-2: #ede6db;
+  --color-ink: #17130f;
+  --color-night: #1c1712;
+  --color-night-2: #2a231c;
+  --color-bronze: #b08d57;
+  --color-bronze-2: #d4b483;
+  --color-muted: #706457;
+  --color-blush: #f2e3dd;
+  --color-butter: #f2e8cc;
+  --color-ember: #d9534f;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { @apply bg-cream font-sans text-ink antialiased; font-size: 16px; line-height: 1.55; }
+  h1, h2, h3 { @apply font-serif; font-weight: 400; letter-spacing: -0.025em; line-height: .95; }
+  :focus-visible { outline: 2px solid var(--color-bronze); outline-offset: 3px; border-radius: 8px; }
+  ::selection { background: var(--color-bronze); color: var(--color-cream); }
+  [id] { scroll-margin-top: 96px; }
+}
+
+@layer components {
+  /* titres : deuxième ligne en italique dégradé bronze */
+  .h-display { @apply font-serif; font-size: clamp(44px, 6.2vw, 80px); line-height: .95; letter-spacing: -0.03em; }
+  .it { font-style: italic; background: linear-gradient(100deg, #cfae7c 0%, #a5824c 55%, #7d5f35 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .on-dark .it { background-image: linear-gradient(100deg, #e2c595 0%, #b9945d 60%, #977546 100%); }
+  .label { @apply font-mono uppercase; font-size: 11px; letter-spacing: .18em; }
+  .wrap { @apply mx-auto w-full max-w-[1320px] px-5 md:px-10; }
+
+  /* boutons en pilule, avec une pastille ronde à droite */
+  .pill { @apply inline-flex items-center gap-3 whitespace-nowrap rounded-full py-1.5 pl-5 pr-1.5 text-[14px] font-medium transition duration-300; min-height: 46px; }
+  .pill i { @apply grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full transition duration-300; }
+  .pill:hover i { transform: rotate(-45deg); }
+  .pill-dark { @apply bg-ink text-cream; }
+  .pill-dark i { @apply bg-cream text-ink; }
+  .pill-bronze { @apply bg-bronze text-ink; }
+  .pill-bronze i { @apply bg-ink text-cream; }
+  .pill-line { @apply border border-current; }
+  .pill-line i { @apply border border-current; }
+  .pill-cream { @apply bg-cream text-ink; }
+  .pill-cream i { @apply bg-ink text-cream; }
+  .pill:hover { transform: translateY(-1px); }
+  .chip { @apply inline-flex shrink-0 items-center rounded-full border border-ink/12 px-3.5 py-1.5 text-[13px] transition; }
+  .chip[aria-pressed="true"] { @apply border-bronze bg-bronze text-ink; }
+  .icon-circle { @apply grid shrink-0 place-items-center rounded-full border border-bronze/40 text-bronze; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* apparitions au défilement (désactivées si l'utilisateur réduit les animations) */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-out-expo), transform 1.1s var(--ease-out-expo); transition-delay: var(--d, 0ms); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .marquee-track { animation: marquee var(--dur, 40s) linear infinite; }
+  .marquee-track.rev { animation-direction: reverse; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* tiroir de commande */
+dialog.cart { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(460px, 100vw); max-width: 100vw; padding: 0; border: 0; }
+dialog.cart::backdrop, dialog.sheet::backdrop { background: rgba(23, 19, 15, .5); backdrop-filter: blur(3px); }
+dialog.sheet { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cart[open] { animation: slide-in .5s var(--ease-out-expo); }
+  dialog.sheet[open] { animation: fade-in .35s ease-out; }
+}
+@keyframes slide-in { from { transform: translateX(100%); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* foire aux questions */
+details.faq summary { list-style: none; cursor: pointer; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-plus { transform: rotate(45deg); background: var(--color-ink); color: var(--color-cream); }

@@ -1,0 +1,26 @@
+---
+// Carte d'un plat : photo (ou fond bronze avec le nom si pas de photo), badges, bouton « + », nom, prix.
+import Icon from './Icon.astro';
+import { photo, fcfa, cats } from '../data/site.js';
+const { d, dark = false, class: cls = '' } = Astro.props;
+const cat = cats.find((c) => c.id === d.cat)?.label;
+---
+<article class={`group ${cls}`} data-dish={d.id}>
+  <div class={`relative aspect-[4/5] overflow-hidden rounded-[18px] ${dark ? 'bg-night-2' : 'bg-cream-2'}`}>
+    {d.img ? (
+      <img {...photo(d.img)} sizes="(min-width: 768px) 300px, 70vw" width="800" height="1000" loading="lazy" decoding="async" alt={d.name} class="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" />
+    ) : (
+      <div class="flex h-full w-full items-end bg-[radial-gradient(120%_90%_at_20%_10%,#e9dcc6_0%,#d8c3a0_45%,#b99868_100%)] p-4 pr-14 sm:p-5 sm:pr-16">
+        <p class="font-serif text-[24px] italic leading-[.95] text-ink/80 sm:text-[32px]">{d.name}</p>
+      </div>
+    )}
+    {d.badges.length > 0 && <div class="absolute left-3 top-3 flex flex-wrap gap-1">{d.badges.map((b) => <span class="label rounded-full bg-cream/90 px-2.5 py-1 !text-[10px] text-ink">{b}</span>)}</div>}
+    <button type="button" class="absolute bottom-3 right-3 grid h-11 w-11 place-items-center rounded-full bg-cream text-ink shadow-[0_8px_20px_-8px_rgba(0,0,0,.5)] transition hover:scale-105" data-add={d.id} aria-label={`Ajouter ${d.name} au panier`}><Icon name="plus" size={18} /></button>
+  </div>
+  <p class={`label mt-4 ${dark ? 'text-cream/50' : 'text-muted'}`}>{cat}</p>
+  <div class="mt-1.5 flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+    <h3 class="font-serif text-[22px] leading-tight sm:text-[25px]">{d.name}</h3>
+    <span class={`whitespace-nowrap font-mono text-[13px] ${dark ? 'text-cream/80' : ''}`}>{fcfa(d.price)}</span>
+  </div>
+  <p class={`mt-1 line-clamp-2 text-[14px] leading-snug ${dark ? 'text-cream/60' : 'text-muted'}`}>{d.desc}</p>
+</article>
