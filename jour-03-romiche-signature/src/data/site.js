@@ -73,4 +73,52 @@ export const faq = [
 export const socials = [
   ['Instagram', 'https://instagram.com/', 'ig'], ['TikTok', 'https://tiktok.com/', 'tt'], ['Facebook', 'https://facebook.com/', 'fb'], ['WhatsApp', wa('Bonjour Romiche & Père !'), 'wa'],
 ];
-export const nav = [['/', 'Accueil'], ['/carte', 'La Carte'], ['/#savoir-faire', 'Savoir-faire'], ['/#instants', 'Galerie'], ['/#salle', 'Nous trouver'], ['/#faq', 'Questions']];
+export const nav = [['/', 'Accueil'], ['/carte', 'La Carte'], ['/galerie', 'Galerie'], ['/a-propos', 'À propos'], ['/contact', 'Contact']];
+
+// ---------- galerie (photos dans leurs proportions d'origine) ----------
+export const galleryCats = [['all', 'Tout'], ['plats', 'Plats'], ['braise', 'Braisé'], ['douceurs', 'Douceurs & boissons'], ['coulisses', 'Les coulisses']];
+export const galleryItems = [
+  ['ndole-feuilles', 'plats', 'Ndolè aux crevettes de Kribi', 1696, 960],
+  ['poulet-dg', 'plats', 'Poulet DG, plantains mûrs et légumes', 2048, 2048],
+  ['marche', 'coulisses', 'Le panier du matin, marché de Mboppi', 2048, 2048],
+  ['poisson-braise', 'braise', 'Bar braisé au feu de bois', 2048, 2048],
+  ['marmite', 'coulisses', 'La marmite sur le feu', 1152, 1536],
+  ['folere', 'douceurs', 'Jus de foléré, menthe et glace', 2048, 2048],
+  ['eru', 'plats', 'Eru et water fufu', 2048, 2048],
+  ['soya', 'braise', 'Soya au piment du Nord', 2048, 2048],
+  ['sac', 'coulisses', 'Le sac scellé part en livraison', 1152, 1536],
+  ['ndole', 'plats', 'Ndolè, l’assiette du midi', 1152, 1536],
+  ['bhb', 'douceurs', 'Beignets-haricots-bouillie, au petit matin', 2048, 2048],
+  ['mbongo', 'plats', 'Mbongo tchobi et plantain vapeur', 2048, 2048],
+  ['feu', 'coulisses', 'La sauce qui mijote', 2048, 2048],
+  ['koki', 'plats', 'Koki dans sa feuille de bananier', 2048, 2048],
+  ['moto', 'coulisses', 'Trente-cinq minutes jusqu’à vous', 1536, 1536],
+].map(([id, cat, alt, w, h]) => ({ id, cat, alt, w, h, src: `/media/gallery/${id}-1000.webp`, srcset: `/media/gallery/${id}-600.webp 600w, /media/gallery/${id}-1000.webp 1000w` }));
+
+// ---------- à propos ----------
+export const about = {
+  intro: 'Né à Akwa en 1987, Romiche & Père est d’abord un tourne-dos de six tables et une marmite de ndolè. Aujourd’hui, la même cuisine part chaque jour vers cinq villes, préparée par la deuxième génération.',
+  story: [
+    'Tout commence en 1987 par une marmite. Le père cuisine ce qu’il mange à la maison : du ndolè lavé trois fois, un poulet DG le dimanche, du poisson braisé quand il revient de Kribi.',
+    'Puis sont venus les habitués, les bureaux d’Akwa, les commandes pour les mariages. La salle est devenue trop petite ; la cuisine, elle, n’a pas changé.',
+    'Aujourd’hui, Romiche tient les marmites et une équipe de livreurs emporte les plats, scellés, jusqu’à Yaoundé, Kribi, Bafoussam et Limbé. La règle est restée la même : si le père ne le mangerait pas, on ne le sert pas.',
+  ],
+  timeline: [
+    ['I', '1987, le tourne-dos', 'Six tables à Akwa, une marmite de ndolè, un poulet DG le dimanche.'],
+    ['II', '2004, la relève', 'Romiche reprend les marmites aux côtés du père, sans changer une recette.'],
+    ['III', '2019, la livraison', 'Motos, sacs isothermes et cuisines à Yaoundé, Kribi, Bafoussam et Limbé.'],
+    ['IV', 'Demain', 'De nouvelles villes, et toujours la même promesse : la cuisine du père, livrée chaude.'],
+  ],
+  chef: { name: 'Romiche', role: 'Cheffe de cuisine & fille du fondateur', bio: 'Elle a appris en regardant, puis en goûtant tout ce qui sortait de la marmite du père. Elle cuisine comme lui : beaucoup de patience, pas de raccourci, et le piment à côté pour ceux qui en veulent.', quote: 'Une bonne sauce, on la reconnaît à l’assiette qu’on vide avec le dernier morceau de plantain.' },
+  team: [['Fondateur', 'Le père', 'Goûte encore chaque sauce avant qu’elle parte.'], ['Grillades', 'Mama Odile', 'Le feu de bois, le soya, le poisson de Kribi.'], ['Livraisons', 'Junior', 'Trente-cinq minutes, et le plat arrive chaud.']],
+  sources: [['Marché de Mboppi', 'Les feuilles', 'Ndolè, eru, okok : choisies chaque matin et lavées trois fois.'], ['Kribi', 'La mer', 'Bar, crevettes et poisson fumé, achetés aux pêcheurs.'], ['Penja', 'Le poivre', 'Le poivre blanc de Penja et les épices du mbongo, grillées à la main.'], ['Ouest', 'La terre', 'Plantains, taro et macabo, de la région de Bafoussam.']],
+  values: [['Exigence', 'Des produits choisis un à un, des sauces goûtées avant chaque départ.', 'sparkle'], ['Patience', 'Le ndolè mijote des heures. On ne raccourcit pas le temps de la marmite.', 'clock'], ['Fraîcheur', 'Cuisiné le matin même, livré scellé. Rien n’attend la veille.', 'leaf'], ['Partage', 'Des portions honnêtes et des plats pensés pour la table familiale.', 'pot']],
+};
+
+// ---------- contact ----------
+export const contactCards = [
+  ['wa', 'WhatsApp', 'Écrire sur WhatsApp', 'Réponse rapide', wa('Bonjour Romiche & Père !')],
+  ['phone', 'Téléphone', brand.phone, 'Pendant nos horaires', `tel:${brand.phone.replace(/\s/g, '')}`],
+  ['mail', 'E-mail', brand.email, 'Sous 24 h', `mailto:${brand.email}`],
+  ['ig', 'Instagram', 'Nos nouveautés', 'Plats du jour et coulisses', 'https://instagram.com/'],
+];

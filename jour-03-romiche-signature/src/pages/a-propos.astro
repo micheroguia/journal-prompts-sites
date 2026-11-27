@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { about, universes, dishes, fcfa, photo } from '../data/site.js';
+const values = about.values.map(([v]) => v);
+---
+<Base page="/a-propos" title="À propos — Romiche & Père" description="L’histoire de Romiche & Père depuis 1987 à Akwa, son équipe, l’origine de ses produits, ses valeurs et ses deux univers : La Marmite et Le Braisé.">
+  <!-- 1. titre et introduction -->
+  <section class="wrap grid gap-10 pb-16 pt-32 md:grid-cols-[1.3fr_1fr] md:items-end md:pb-24 md:pt-40">
+    <h1 class="text-[clamp(64px,9vw,128px)] leading-[.9]" data-reveal>Depuis 1987,<br />la cuisine <span class="it">du père.</span></h1>
+    <p class="max-w-md text-[17px] text-muted md:pb-4" data-reveal style="--d:100ms">{about.intro}</p>
+  </section>
+
+  <!-- 2. l'histoire -->
+  <section class="wrap grid gap-10 pb-16 md:grid-cols-2 md:gap-16 md:pb-24">
+    <h2 class="font-serif text-[clamp(40px,4.6vw,64px)] leading-[1]" data-reveal>« Si le père<br />ne le mangerait pas,<br /><span class="it">on ne le sert pas. »</span></h2>
+    <div class="space-y-5 text-[16.5px] text-muted md:pt-3">{about.story.map((t, k) => <p data-reveal style={`--d:${k * 80}ms`}>{t}</p>)}</div>
+  </section>
+
+  <!-- 3. les dates -->
+  <section class="wrap pb-20 md:pb-28">
+    <ol class="grid border-y border-ink/10 md:grid-cols-4 md:divide-x md:divide-ink/10">
+      {about.timeline.map(([n, t, d], k) => (
+        <li class={`py-8 md:px-6 ${k ? 'border-t border-ink/10 md:border-t-0' : ''}`} data-reveal style={`--d:${k * 90}ms`}>
+          <span class="font-serif text-[40px] italic text-bronze">{n}</span>
+          <h3 class="mt-3 text-[28px]">{t}</h3>
+          <p class="mt-2 text-[14.5px] text-muted">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- 4. la cheffe et l'équipe -->
+  <section class="wrap pb-20 md:pb-28">
+    <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
+      <img {...photo('marmite')} sizes="(min-width: 768px) 45vw, 100vw" width="800" height="1000" loading="lazy" decoding="async" alt="La marmite de Romiche, dans la cuisine d’Akwa" class="aspect-[4/5] w-full rounded-[24px] object-cover" data-reveal />
+      <div data-reveal style="--d:100ms">
+        <p class="label text-bronze">{about.chef.role}</p>
+        <h2 class="mt-3 text-[clamp(52px,6vw,84px)]">{about.chef.name}</h2>
+        <p class="mt-5 max-w-md text-[16px] text-muted">{about.chef.bio}</p>
+        <blockquote class="mt-7 max-w-md border-l-2 border-bronze pl-5 font-serif text-[26px] italic leading-snug">« {about.chef.quote} »</blockquote>
+      </div>
+    </div>
+    <ul class="mt-10 grid gap-3 md:grid-cols-3 md:gap-4">
+      {about.team.map(([r, n, d], k) => <li class="rounded-[20px] bg-cream-2 p-6" data-reveal style={`--d:${k * 90}ms`}><p class="label text-muted">{r}</p><h3 class="mt-3 text-[30px]">{n}</h3><p class="mt-1 text-[14.5px] text-muted">{d}</p></li>)}
+    </ul>
+  </section>
+
+  <!-- 5. l'origine des produits -->
+  <section class="bg-cream-2 py-20 md:py-28">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <h2 class="h-display">Le goût commence<br /><span class="it">au marché.</span></h2>
+        <p class="max-w-sm text-[15px] text-muted">Des produits frais et du pays, achetés au plus près et cuisinés le jour même.</p>
+      </div>
+      <ul class="mt-10 grid gap-3 sm:grid-cols-2 md:grid-cols-4 md:gap-4">
+        {about.sources.map(([w, t, d], k) => <li class="rounded-[20px] bg-cream p-6" data-reveal style={`--d:${k * 80}ms`}><span class="label rounded-full bg-ink/[.06] px-2.5 py-1 !text-[10px]">{w}</span><h3 class="mt-6 text-[30px]">{t}</h3><p class="mt-2 text-[14.5px] text-muted">{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. les valeurs, sur fond sombre -->
+  <section class="on-dark bg-night py-20 text-cream md:py-28">
+    <div class="wrap">
+      <h2 class="h-display" data-reveal>Ce qui nous<br /><span class="it">guide.</span></h2>
+      <ul class="mt-12 grid gap-10 sm:grid-cols-2 md:grid-cols-4 md:gap-0 md:divide-x md:divide-cream/10">
+        {about.values.map(([t, d, i], k) => <li class="md:px-6" data-reveal style={`--d:${k * 90}ms`}><span class="icon-circle h-12 w-12 border-bronze/50"><Icon name={i} size={20} /></span><h3 class="mt-6 text-[34px]">{t}</h3><p class="mt-2 text-[14.5px] text-cream/65">{d}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. les deux univers et leurs signatures -->
+  <section class="wrap py-20 md:py-28">
+    <h2 class="h-display" data-reveal>Deux univers,<br /><span class="it">leurs signatures.</span></h2>
+    <div class="mt-12 grid gap-14 md:grid-cols-2 md:gap-16">
+      {universes.map((u, k) => (
+        <div data-reveal style={`--d:${k * 120}ms`}>
+          <p class="label text-bronze">{u.tag}</p>
+          <h3 class="mt-3 text-[56px] md:text-[64px]">{u.name}</h3>
+          <p class="mt-3 max-w-md text-[15px] text-muted">{u.motto}. {k ? 'Grillades au feu de bois, douceurs et jus maison : la partie qui se partage en fin de journée.' : 'Les plats mijotés de la maison, les petites faims du matin et les accompagnements.'}</p>
+          <ul class="mt-6 border-t border-ink/10">
+            {dishes.filter((d) => d.universe === u.id).slice(0, 5).map((d) => <li><a href={`/carte?univers=${u.id}`} class="flex items-baseline gap-3 border-b border-ink/10 py-3 transition hover:pl-1"><span class="font-serif text-[21px]">{d.name}</span><span class="flex-1 border-b border-dotted border-ink/20"></span><span class="font-mono text-[12.5px]">{fcfa(d.price)}</span></a></li>)}
+          </ul>
+          <a href={`/carte?univers=${u.id}`} class="pill pill-dark mt-6">Découvrir {u.name} <i><Icon name="arrow" size={15} /></i></a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 8. bandeau des valeurs + galerie -->
+  <div class="marquee overflow-hidden border-y border-ink/10 py-5" aria-hidden="true">
+    <div class="marquee-track flex w-max items-center gap-10 pr-10" style="--dur:30s">
+      {[...values, ...values, ...values, ...values].map((w) => <><span class="font-serif text-[clamp(36px,4.4vw,60px)] italic leading-none">{w}</span><span class="text-[26px] text-bronze">✱</span></>)}
+    </div>
+  </div>
+  <div class="wrap flex justify-center py-12"><a href="/galerie" class="pill pill-line">Voir la galerie <i><Icon name="arrow" size={15} /></i></a></div>
+
+  <FinalCta />
+</Base>

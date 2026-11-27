@@ -32,4 +32,10 @@ Les jours 1 et 2 n'ont pas convaincu. Plutôt que d'inventer un style de plus, l
 ## Ce qui reste à faire
 
 - Des photos pour les 13 plats qui n'en ont pas encore.
-- Les pages Galerie, À propos et Contact, et une page par plat.
+- Une page par plat.
+
+## Deuxième passage : les trois pages
+
+> Les 3 pages
+
+Galerie, À propos et Contact, construites comme l'accueil : grand titre avec fin en italique, cartes claires, bloc sombre pour les horaires, carte Google chargée à la demande, même dernier appel en bas de page.

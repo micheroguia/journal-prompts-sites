@@ -2,7 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import DishCard from '../components/DishCard.astro';
-import { brand, wa, photo, fcfa, byId, cats, catImg, universes, signatures, marquee, promises, craft, stats, quotes, orderSteps, hours, faq, socials, dishes } from '../data/site.js';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { brand, wa, photo, fcfa, byId, cats, catImg, universes, signatures, marquee, promises, craft, stats, quotes, orderSteps, hours, socials, dishes } from '../data/site.js';
 const sig = signatures.map((id) => byId[id]);
 const gallery = [...sig.slice(0, 6).map((d) => ({ img: d.img, name: d.name, price: d.price })), { img: 'marche', name: 'Mboppi, 5 h 30' }, { img: 'feu', name: 'La marmite' }, { img: 'moto', name: 'En route' }];
 const bento = ['plat', 'grill', 'petit', 'boisson', 'side', 'dessert'].map((id) => cats.find((c) => c.id === id));
@@ -264,23 +266,7 @@ const H = (s) => s.split('|');
   </section>
 
   <!-- ===== 13. questions ===== -->
-  <section id="faq" class="wrap pb-20 md:pb-28">
-    <div class="grid gap-10 md:grid-cols-[1fr_1.5fr] md:gap-16">
-      <div class="md:sticky md:top-[110px] md:self-start" data-reveal>
-        <h2 class="h-display">Commandes et livraison,<br /><span class="it">bon à savoir.</span></h2>
-        <span class="mt-6 block text-bronze"><Icon name="sparkle" size={40} /></span>
-        <a href={wa('Bonjour Romiche & Père, j’ai une question.')} target="_blank" rel="noopener" class="pill pill-line mt-6">Une autre question ? <i><Icon name="wa" size={15} /></i></a>
-      </div>
-      <div class="border-t border-ink/10">
-        {faq.map(([q, a], k) => (
-          <details class="faq border-b border-ink/10" open={k === 0}>
-            <summary class="flex items-center justify-between gap-6 py-5"><span class="font-serif text-[24px] leading-tight md:text-[26px]">{q}</span><span class="faq-plus grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/15 transition"><Icon name="plus" size={16} /></span></summary>
-            <p class="max-w-xl pb-6 text-[15px] text-muted">{a}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
+  <Faq />
 
   <!-- ===== 14. la lettre ===== -->
   <section class="px-3 pb-6">
@@ -303,16 +289,7 @@ const H = (s) => s.split('|');
   </section>
 
   <!-- ===== 15. dernier appel ===== -->
-  <section class="px-3 pb-16 md:pb-20">
-    <div class="on-dark rounded-[28px] bg-night px-6 py-20 text-center text-cream md:rounded-[36px] md:py-28">
-      <p class="label text-cream/50">{brand.address} · Tous les jours, 10 h – 23 h</p>
-      <h2 class="mx-auto mt-6 max-w-3xl text-[clamp(52px,7vw,104px)] leading-[.92]" data-reveal>Il ne vous reste plus<br /><span class="it">qu’à goûter.</span></h2>
-      <div class="mt-10 flex flex-wrap justify-center gap-3">
-        <a href="/carte" class="pill pill-bronze">Voir la carte <i><Icon name="arrow" size={15} /></i></a>
-        <a href={wa()} target="_blank" rel="noopener" class="pill pill-line text-cream">Commander sur WhatsApp <i><Icon name="wa" size={16} /></i></a>
-      </div>
-    </div>
-  </section>
+  <FinalCta />
 </Base>
 
 <style>

@@ -25,9 +25,13 @@ Le même restaurant, reconstruit à partir de mes expériences passées, échecs
 15. Dernier appel à commander.
 16. Pied de page sombre, grand logotype.
 
-## La page « La Carte »
+## Les autres pages
 
-Univers, catégories et recherche sans accent ; 22 plats ; panier avec ville, quartier, frais de livraison et message WhatsApp prêt à envoyer.
+- **La Carte** : univers, catégories et recherche sans accent ; 22 plats ; panier avec ville, quartier, frais de livraison et message WhatsApp prêt à envoyer.
+- **Galerie** : filtres (plats, braisé, douceurs, coulisses), mur de photos dans leurs proportions d'origine, visionneuse plein écran avec flèches.
+- **À propos** : l'histoire, quatre dates, la cheffe et l'équipe, l'origine des produits, les valeurs, les deux univers et leurs plats.
+- **Contact** : quatre moyens de contact, formulaire qui prépare un message WhatsApp, horaires en direct, carte Google chargée seulement à la demande (pas de cookie sans accord), questions fréquentes.
+- **Mentions légales**.
 
 ## Identité du modèle
 

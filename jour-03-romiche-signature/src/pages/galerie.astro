@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { socials, galleryCats, galleryItems } from '../data/site.js';
+---
+<Base page="/galerie" title="Galerie — Romiche & Père" description="Romiche & Père en images : les plats, la marmite, le marché du matin et la route jusqu’à vous.">
+  <section class="wrap pb-8 pt-32 md:pt-40">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h1 class="text-[clamp(72px,11vw,152px)] leading-[.86]" data-reveal>L’expérience<br /><span class="it">Romiche.</span></h1>
+      <div class="flex items-center gap-2 rounded-full border border-ink/15 p-1.5 pl-4 text-[13px]" data-reveal style="--d:100ms">Suivre Romiche
+        {socials.map(([n, h, i]) => <a href={h} target="_blank" rel="noopener" aria-label={n} class="grid h-8 w-8 place-items-center rounded-full bg-ink text-cream transition hover:bg-bronze"><Icon name={i} size={14} /></a>)}
+      </div>
+    </div>
+    <div class="no-scrollbar mt-10 flex gap-1.5 overflow-x-auto" role="toolbar" aria-label="Filtrer les photos" data-gal-filters>
+      {galleryCats.map(([id, label], k) => <button type="button" class="chip !px-4 !py-2 !text-[14px]" data-gal-cat={id} aria-pressed={k === 0 ? 'true' : 'false'}>{label}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap pb-20 md:pb-28">
+    <ul class="columns-2 gap-3 md:columns-3 md:gap-4 lg:columns-4" data-gallery>
+      {galleryItems.map((g, k) => (
+        <li class="mb-3 break-inside-avoid md:mb-4" data-gal-item={g.cat}>
+          <button type="button" class="group block w-full text-left" data-lightbox={k} aria-label={`Agrandir : ${g.alt}`}>
+            <span class="block overflow-hidden rounded-[14px] bg-cream-2">
+              <img src={g.src} srcset={g.srcset} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw" width={g.w} height={g.h} loading="lazy" decoding="async" alt={g.alt} class="w-full transition duration-700 group-hover:scale-[1.04]" />
+            </span>
+            <span class="mt-2 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3"><span class="text-[12.5px] leading-snug text-ink/80 sm:text-[13px]">{g.alt}</span><span class="label shrink-0 !text-[9.5px] text-muted">{galleryCats.find(([c]) => c === g.cat)[1]}</span></span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <FinalCta />
+
+  <!-- visionneuse -->
+  <dialog class="sheet bg-night/95 text-cream" data-viewer aria-label="Photo agrandie">
+    <div class="flex h-full flex-col p-4 md:p-8">
+      <div class="flex items-center justify-between"><p class="label text-cream/60" data-viewer-count></p><button type="button" class="grid h-11 w-11 place-items-center rounded-full bg-cream/10" data-viewer-close aria-label="Fermer"><Icon name="close" size={20} /></button></div>
+      <figure class="flex min-h-0 flex-1 flex-col items-center justify-center gap-4 py-4">
+        <img class="max-h-full min-h-0 rounded-[16px] object-contain" alt="" data-viewer-img />
+        <figcaption class="font-serif text-[24px]" data-viewer-cap></figcaption>
+      </figure>
+      <div class="flex justify-center gap-3">
+        <button type="button" class="grid h-12 w-12 place-items-center rounded-full border border-cream/25" data-viewer-prev aria-label="Photo précédente"><Icon name="left" size={18} /></button>
+        <button type="button" class="grid h-12 w-12 place-items-center rounded-full border border-cream/25" data-viewer-next aria-label="Photo suivante"><Icon name="right" size={18} /></button>
+      </div>
+    </div>
+  </dialog>
+  <script type="application/json" id="gallery-data" set:html={JSON.stringify(galleryItems.map((g) => [g.src, g.alt]))} />
+</Base>

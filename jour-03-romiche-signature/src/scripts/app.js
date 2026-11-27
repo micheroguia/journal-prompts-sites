@@ -243,3 +243,45 @@ if (filters) {
   $('[data-reset]').addEventListener('click', () => { uni = 'all'; cat = 'all'; q = ''; $('[data-search]').value = ''; apply(); });
   apply();
 }
+
+// ---------- galerie : filtres et visionneuse ----------
+const gal = $('[data-gallery]');
+if (gal) {
+  const items = $$('[data-gal-item]', gal), photos = JSON.parse($('#gallery-data').textContent);
+  $('[data-gal-filters]').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-gal-cat]'); if (!b) return;
+    const c = b.dataset.galCat;
+    $$('[data-gal-cat]').forEach((x) => x.setAttribute('aria-pressed', x === b));
+    items.forEach((li) => { li.hidden = c !== 'all' && li.dataset.galItem !== c; });
+  });
+  const viewer = $('[data-viewer]'), vImg = $('[data-viewer-img]'), vCap = $('[data-viewer-cap]'), vCount = $('[data-viewer-count]');
+  let cur = 0;
+  const visible = () => items.map((li, i) => (li.hidden ? -1 : i)).filter((i) => i >= 0);
+  const show = (i) => { cur = i; const [src, alt] = photos[i]; vImg.src = src; vImg.alt = alt; vCap.textContent = alt; const v = visible(); vCount.textContent = `${String(v.indexOf(i) + 1).padStart(2, '0')} / ${String(v.length).padStart(2, '0')}`; };
+  const step = (d) => { const v = visible(), k = v.indexOf(cur); show(v[(k + d + v.length) % v.length]); };
+  gal.addEventListener('click', (e) => { const b = e.target.closest('[data-lightbox]'); if (!b) return; show(Number(b.dataset.lightbox)); if (lenis) lenis.stop(); viewer.showModal(); });
+  $('[data-viewer-prev]').addEventListener('click', () => step(-1));
+  $('[data-viewer-next]').addEventListener('click', () => step(1));
+  $('[data-viewer-close]').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('close', () => { if (lenis) lenis.start(); });
+  viewer.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+}
+
+// ---------- contact : le formulaire prépare un message WhatsApp ----------
+const cform = $('[data-contact-form]');
+if (cform) {
+  let topic = 'Commande';
+  cform.addEventListener('click', (e) => { const b = e.target.closest('[data-topic]'); if (!b) return; topic = b.dataset.topic; $$('[data-topic]', cform).forEach((x) => x.setAttribute('aria-pressed', x === b)); });
+  cform.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(cform);
+    const text = ['Bonjour Romiche & Père,', '', `Sujet : ${topic}`, `Nom : ${f.get('nom')}`, `Contact : ${f.get('contact')}`, '', f.get('message')].join('\n');
+    window.open(`https://wa.me/${DATA.wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+}
+// carte Google : chargée seulement à la demande
+const mapBox = $('[data-map]');
+if (mapBox) $('[data-map-load]', mapBox).addEventListener('click', () => {
+  mapBox.innerHTML = '<iframe title="Carte : Romiche & Père, Akwa, Douala" src="https://www.google.com/maps?q=Akwa%2C%20Douala%2C%20Cameroun&output=embed" class="aspect-[4/3] w-full border-0 md:aspect-[4/5]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+});

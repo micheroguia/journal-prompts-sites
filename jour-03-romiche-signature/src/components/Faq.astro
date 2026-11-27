@@ -1,0 +1,23 @@
+---
+// Questions fréquentes (accueil et contact). Le titre est passé en deux morceaux : texte + fin en italique.
+import Icon from './Icon.astro';
+import { faq, wa } from '../data/site.js';
+const { a = 'Commandes et livraison,', b = 'bon à savoir.', id = 'faq' } = Astro.props;
+---
+<section id={id} class="wrap pb-20 md:pb-28">
+  <div class="grid gap-10 md:grid-cols-[1fr_1.5fr] md:gap-16">
+    <div class="md:sticky md:top-[110px] md:self-start" data-reveal>
+      <h2 class="h-display">{a}<br /><span class="it">{b}</span></h2>
+      <span class="mt-6 block text-bronze"><Icon name="sparkle" size={40} /></span>
+      <a href={wa('Bonjour Romiche & Père, j’ai une question.')} target="_blank" rel="noopener" class="pill pill-line mt-6">Une autre question ? <i><Icon name="wa" size={15} /></i></a>
+    </div>
+    <div class="border-t border-ink/10">
+      {faq.map(([q, ans], k) => (
+        <details class="faq border-b border-ink/10" open={k === 0}>
+          <summary class="flex items-center justify-between gap-6 py-5"><span class="font-serif text-[24px] leading-tight md:text-[26px]">{q}</span><span class="faq-plus grid h-9 w-9 shrink-0 place-items-center rounded-full border border-ink/15 transition"><Icon name="plus" size={16} /></span></summary>
+          <p class="max-w-xl pb-6 text-[15px] text-muted">{ans}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

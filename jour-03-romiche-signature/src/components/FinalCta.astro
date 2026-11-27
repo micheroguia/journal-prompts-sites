@@ -1,0 +1,15 @@
+---
+// Dernier appel à commander, en bas de chaque page.
+import Icon from './Icon.astro';
+import { brand, wa } from '../data/site.js';
+---
+<section class="px-3 pb-16 md:pb-20">
+  <div class="on-dark rounded-[28px] bg-night px-6 py-20 text-center text-cream md:rounded-[36px] md:py-28">
+    <p class="label text-cream/50">{brand.address} · Tous les jours, 10 h – 23 h</p>
+    <h2 class="mx-auto mt-6 max-w-3xl text-[clamp(52px,7vw,104px)] leading-[.92]" data-reveal>Il ne vous reste plus<br /><span class="it">qu’à goûter.</span></h2>
+    <div class="mt-10 flex flex-wrap justify-center gap-3">
+      <a href="/carte" class="pill pill-bronze">Voir la carte <i><Icon name="arrow" size={15} /></i></a>
+      <a href={wa()} target="_blank" rel="noopener" class="pill pill-line text-cream">Commander sur WhatsApp <i><Icon name="wa" size={16} /></i></a>
+    </div>
+  </div>
+</section>
