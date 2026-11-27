@@ -1,6 +1,6 @@
 # Jour 1 — Romiche et Père, restaurant camerounais
 
-> Site en ligne : **(lien Vercel ajouté après le déploiement)**
+> Site en ligne : **https://romiche-et-pere.vercel.app**
 >
 > Le prompt de départ et les relances sont dans [PROMPTS.md](PROMPTS.md).
 
