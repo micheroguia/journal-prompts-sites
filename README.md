@@ -14,6 +14,7 @@ Pour chaque jour, vous trouverez :
 | Jour | Projet | Métier | Site | Prompts |
 |---|---|---|---|---|
 | 01 | [Romiche et Père](jour-01-romiche-et-pere/) | Restaurant camerounais, livraison dans 5 villes | [romiche-et-pere.vercel.app](https://romiche-et-pere.vercel.app) | [PROMPTS.md](jour-01-romiche-et-pere/PROMPTS.md) |
+| 02 | [Romiche & Père, version pro](jour-02-romiche-pro/) | Le même restaurant, refait avec des règles de pro (téléphone d'abord, 2 polices, 3 couleurs) | *(lien à venir)* | [PROMPTS.md](jour-02-romiche-pro/PROMPTS.md) |
 
 ## Ma méthode de prompt
 

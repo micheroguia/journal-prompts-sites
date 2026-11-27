@@ -1,0 +1,428 @@
+{
+ "brand": {
+  "name": "Romiche et Père",
+  "short": "Romiche",
+  "founded": 1987,
+  "place": "Akwa, Douala",
+  "coords": "4°03′N 9°42′E",
+  "tagline": [
+   "La cuisine du père,",
+   "livrée chaude."
+  ],
+  "currency": "FCFA",
+  "whatsapp": "237692293690",
+  "hours": "Tous les jours, 10 h – 23 h",
+  "payment": "Mobile Money ou espèces à la livraison"
+ },
+ "cats": [
+  [
+   "petit",
+   "Petites faims"
+  ],
+  [
+   "plat",
+   "Plats"
+  ],
+  [
+   "grill",
+   "Grillades & poissons"
+  ],
+  [
+   "side",
+   "Accompagnements"
+  ],
+  [
+   "dessert",
+   "Desserts"
+  ],
+  [
+   "boisson",
+   "Boissons"
+  ]
+ ],
+ "dishes": [
+  {
+   "id": "ndole",
+   "name": "Ndolè aux crevettes",
+   "cat": "plat",
+   "price": 6500,
+   "spicy": 1,
+   "desc": "Feuilles amères lavées trois fois, pâte d'arachide, crevettes de Kribi et bœuf. Le plat de Douala.",
+   "tags": [
+    "Signature"
+   ],
+   "origin": "Littoral",
+   "photo": "media/dishes/ndole"
+  },
+  {
+   "id": "poulet-dg",
+   "photo": "media/dishes/poulet-dg",
+   "name": "Poulet DG",
+   "cat": "plat",
+   "price": 7500,
+   "spicy": 1,
+   "desc": "Poulet fermier mariné la veille, plantains mûrs frits, carottes, haricots verts et poivrons. Le plat du dimanche.",
+   "tags": [
+    "Signature",
+    "Hero"
+   ],
+   "origin": "Littoral"
+  },
+  {
+   "id": "eru",
+   "photo": "media/dishes/eru",
+   "name": "Eru & water fufu",
+   "cat": "plat",
+   "price": 5500,
+   "spicy": 1,
+   "desc": "Eru et waterleaf mijotés à l'huile de palme, peau de bœuf et poisson fumé. Le fufu se mange à la main.",
+   "tags": [],
+   "origin": "Sud-Ouest"
+  },
+  {
+   "id": "mbongo",
+   "photo": "media/dishes/mbongo",
+   "name": "Mbongo tchobi",
+   "cat": "plat",
+   "price": 6500,
+   "spicy": 2,
+   "desc": "La sauce noire aux épices mbongo grillées, poisson de rivière, plantain vapeur.",
+   "tags": [],
+   "origin": "Littoral"
+  },
+  {
+   "id": "okok",
+   "name": "Okok sucré",
+   "cat": "plat",
+   "price": 4500,
+   "spicy": 0,
+   "desc": "Feuilles d'okok pilées, pâte d'arachide, une pointe de sucre. Avec des bâtons de manioc.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Centre"
+  },
+  {
+   "id": "achu",
+   "name": "Taro sauce jaune",
+   "cat": "plat",
+   "price": 5500,
+   "spicy": 2,
+   "desc": "Pilé de taro en puits, sauce jaune au sel gemme et à l'huile de palme, viande fumée.",
+   "tags": [],
+   "origin": "Nord-Ouest"
+  },
+  {
+   "id": "kondre",
+   "name": "Kondrè de chèvre",
+   "cat": "plat",
+   "price": 6000,
+   "spicy": 2,
+   "desc": "Plantains verts et viande de chèvre mijotés aux épices de l'Ouest. Le plat des grandes fêtes.",
+   "tags": [],
+   "origin": "Ouest"
+  },
+  {
+   "id": "poisson-braise",
+   "photo": "media/dishes/poisson-braise",
+   "name": "Poisson braisé",
+   "cat": "grill",
+   "price": 8000,
+   "spicy": 2,
+   "desc": "Bar entier braisé au feu de bois, sauce tomate-piment, bâtons de manioc. À Kribi, on le mange les pieds dans le sable.",
+   "tags": [
+    "Signature"
+   ],
+   "origin": "Kribi"
+  },
+  {
+   "id": "soya",
+   "photo": "media/dishes/soya",
+   "name": "Soya",
+   "cat": "grill",
+   "price": 2500,
+   "spicy": 3,
+   "desc": "Brochettes de bœuf au piment du Nord et au kankan, oignons crus. La nuit, au coin de la rue.",
+   "tags": [],
+   "origin": "Nord"
+  },
+  {
+   "id": "poulet-braise",
+   "name": "Poulet braisé",
+   "cat": "grill",
+   "price": 6000,
+   "spicy": 1,
+   "desc": "Demi-poulet braisé, marinade gingembre-ail, frites de plantain.",
+   "tags": [],
+   "origin": "Centre"
+  },
+  {
+   "id": "bhb",
+   "photo": "media/dishes/bhb",
+   "name": "Beignets-haricots-bouillie",
+   "cat": "petit",
+   "price": 1500,
+   "spicy": 0,
+   "desc": "Le petit-déjeuner de la rue : beignets dorés, haricots rouges mijotés, bouillie de maïs.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Partout"
+  },
+  {
+   "id": "koki",
+   "photo": "media/dishes/koki",
+   "name": "Koki & plantain mûr",
+   "cat": "petit",
+   "price": 3500,
+   "spicy": 1,
+   "desc": "Gâteau de cornille à l'huile de palme, cuit dans la feuille de bananier, plantain mûr bouilli.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Littoral"
+  },
+  {
+   "id": "accras",
+   "name": "Accras de poisson",
+   "cat": "petit",
+   "price": 2000,
+   "spicy": 1,
+   "desc": "Beignets de poisson aux herbes, piment frais à côté.",
+   "tags": [],
+   "origin": "Littoral"
+  },
+  {
+   "id": "alloco",
+   "name": "Plantains mûrs frits",
+   "cat": "side",
+   "price": 1000,
+   "spicy": 0,
+   "desc": "Alloco dorés, juste salés.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Partout"
+  },
+  {
+   "id": "miondo",
+   "name": "Miondo",
+   "cat": "side",
+   "price": 800,
+   "spicy": 0,
+   "desc": "Fins bâtons de manioc roulés dans la feuille.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Littoral"
+  },
+  {
+   "id": "baton",
+   "name": "Bâtons de manioc",
+   "cat": "side",
+   "price": 800,
+   "spicy": 0,
+   "desc": "Le bobolo, ferme et un peu acidulé.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Centre"
+  },
+  {
+   "id": "riz",
+   "name": "Riz parfumé",
+   "cat": "side",
+   "price": 1000,
+   "spicy": 0,
+   "desc": "Riz long, cuit au bouillon léger.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Partout"
+  },
+  {
+   "id": "beignets-sucre",
+   "name": "Beignets & ananas rôti",
+   "cat": "dessert",
+   "price": 2000,
+   "spicy": 0,
+   "desc": "Beignets-farine roulés dans le sucre, ananas rôti au miel.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Partout"
+  },
+  {
+   "id": "mangue",
+   "name": "Mangue & citron vert",
+   "cat": "dessert",
+   "price": 1800,
+   "spicy": 0,
+   "desc": "Mangue de saison, citron vert, une pincée de piment doux.",
+   "tags": [
+    "Végétarien"
+   ],
+   "origin": "Nord"
+  },
+  {
+   "id": "folere",
+   "photo": "media/dishes/folere",
+   "name": "Jus de foléré",
+   "cat": "boisson",
+   "price": 1000,
+   "spicy": 0,
+   "desc": "Fleurs d'hibiscus, menthe, un peu de gingembre. Servi très frais.",
+   "tags": [
+    "Maison"
+   ],
+   "origin": "Nord"
+  },
+  {
+   "id": "gingembre",
+   "name": "Jus de gingembre",
+   "cat": "boisson",
+   "price": 1000,
+   "spicy": 1,
+   "desc": "Gingembre frais pressé, citron, ça pique gentiment.",
+   "tags": [
+    "Maison"
+   ],
+   "origin": "Partout"
+  },
+  {
+   "id": "corossol",
+   "name": "Jus de corossol",
+   "cat": "boisson",
+   "price": 1500,
+   "spicy": 0,
+   "desc": "Pulpe de corossol, lait de coco, vanille.",
+   "tags": [
+    "Maison"
+   ],
+   "origin": "Littoral"
+  }
+ ],
+ "delivery": {
+  "prep": 15,
+  "perKm": 2.6,
+  "base": 500,
+  "perKmFee": 100,
+  "cities": [
+   {
+    "id": "douala",
+    "name": "Douala",
+    "kitchen": "Akwa",
+    "zones": [
+     [
+      0,
+      "Akwa"
+     ],
+     [
+      3,
+      "Bonapriso"
+     ],
+     [
+      6,
+      "Bonamoussadi"
+     ],
+     [
+      10,
+      "Logbessou"
+     ]
+    ]
+   },
+   {
+    "id": "yaounde",
+    "name": "Yaoundé",
+    "kitchen": "Bastos",
+    "zones": [
+     [
+      0,
+      "Bastos"
+     ],
+     [
+      3,
+      "Centre-ville"
+     ],
+     [
+      7,
+      "Mvan"
+     ],
+     [
+      11,
+      "Nkolbisson"
+     ]
+    ]
+   },
+   {
+    "id": "kribi",
+    "name": "Kribi",
+    "kitchen": "Grand Batanga",
+    "zones": [
+     [
+      0,
+      "Centre"
+     ],
+     [
+      4,
+      "Plage"
+     ],
+     [
+      8,
+      "Lobé"
+     ],
+     [
+      12,
+      "Londji"
+     ]
+    ]
+   },
+   {
+    "id": "bafoussam",
+    "name": "Bafoussam",
+    "kitchen": "Tamdja",
+    "zones": [
+     [
+      0,
+      "Tamdja"
+     ],
+     [
+      3,
+      "Marché A"
+     ],
+     [
+      6,
+      "Djeleng"
+     ],
+     [
+      10,
+      "Banengo"
+     ]
+    ]
+   },
+   {
+    "id": "limbe",
+    "name": "Limbé",
+    "kitchen": "Down Beach",
+    "zones": [
+     [
+      0,
+      "Down Beach"
+     ],
+     [
+      3,
+      "Mile 1"
+     ],
+     [
+      6,
+      "Bota"
+     ],
+     [
+      10,
+      "Mile 4"
+     ]
+    ]
+   }
+  ]
+ }
+}

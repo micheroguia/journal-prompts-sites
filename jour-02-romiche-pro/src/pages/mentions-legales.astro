@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { brand } from '../data/site.js';
+---
+<Base title={`Mentions légales · ${brand.name}`} description="Mentions légales et confidentialité du site de démonstration Romiche & Père.">
+  <main class="wrap max-w-3xl py-16 md:py-24">
+    <a href="/" class="font-semibold underline decoration-gold decoration-2 underline-offset-8">← Retour au site</a>
+    <h1 class="mt-10 text-5xl">Mentions légales</h1>
+    <h2 class="mt-12 text-3xl">Éditeur</h2>
+    <p class="mt-4 text-forest/75">Romiche & Père est un restaurant fictif. Ce site est une démonstration réalisée dans le cadre d’un journal d’entraînement au prompt. Aucune commande n’est traitée automatiquement : le bouton de commande ouvre une conversation WhatsApp.</p>
+    <h2 class="mt-12 text-3xl">Hébergement</h2>
+    <p class="mt-4 text-forest/75">Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
+    <h2 class="mt-12 text-3xl">Données personnelles</h2>
+    <p class="mt-4 text-forest/75">Le site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le panier est gardé uniquement dans votre navigateur. Les polices sont hébergées avec le site : aucune donnée n’est envoyée à un service tiers tant que vous ne cliquez pas sur un lien WhatsApp.</p>
+    <h2 class="mt-12 text-3xl">Crédits</h2>
+    <p class="mt-4 text-forest/75">Photos générées avec Higgsfield. Polices : DM Serif Display et Inter (licence SIL Open Font).</p>
+  </main>
+</Base>

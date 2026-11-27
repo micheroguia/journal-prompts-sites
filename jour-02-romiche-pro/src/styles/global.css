@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Identité : 2 polices, 3 couleurs (vert profond, crème, or ocre) */
+@theme {
+  --color-forest: #12241d;
+  --color-forest-2: #1b332a;
+  --color-cream: #f6f1e7;
+  --color-cream-2: #ede5d6;
+  --color-gold: #e0a83a;
+  --color-gold-2: #f0bd55;
+  --color-ink: #12241d;
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease-out-soft: cubic-bezier(.22, 1, .36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-cream text-ink font-sans antialiased; font-size: 17px; line-height: 1.6; }
+  @media (min-width: 768px) { body { font-size: 18px; } }
+  h1, h2, h3 { @apply font-display; font-weight: 400; letter-spacing: -0.01em; line-height: 1.08; }
+  :focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: var(--color-gold); color: var(--color-forest); }
+  [id] { scroll-margin-top: 88px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-6 font-semibold transition duration-300; min-height: 52px; font-size: 16px; }
+  .btn-gold { @apply bg-gold text-forest; box-shadow: 0 10px 30px -10px rgba(224, 168, 58, .55); }
+  .btn-gold:hover { @apply bg-gold-2; transform: translateY(-1px); }
+  .btn-line { @apply border border-current; }
+  .btn-line:hover { @apply bg-white/10; }
+  .eyebrow { @apply text-[13px] font-semibold uppercase tracking-[0.16em]; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 md:px-8; }
+  .chip { @apply shrink-0 rounded-full border border-forest/15 px-4 py-2 text-[15px] font-medium transition; }
+  .chip[aria-current="true"] { @apply border-forest bg-forest text-cream; }
+}
+
+/* apparition douce au défilement (désactivée si l'utilisateur réduit les animations) */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease-out-soft), transform .9s var(--ease-out-soft); }
+  .js [data-reveal].is-in { opacity: 1; transform: none; }
+  .plate-spin { animation: spin 90s linear infinite; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* tiroir de commande */
+dialog.cart { margin: 0 0 0 auto; height: 100dvh; max-height: 100dvh; width: min(440px, 100vw); max-width: 100vw; padding: 0; border: 0; }
+dialog.cart::backdrop { background: rgba(18, 36, 29, .55); backdrop-filter: blur(2px); }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cart[open] { animation: slide-in .45s var(--ease-out-soft); }
+}
+@keyframes slide-in { from { transform: translateX(100%); } }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
