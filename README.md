@@ -26,7 +26,7 @@ Pour chaque jour, vous trouverez :
 ## Comment les sites sont construits
 
 - Aucun framework : HTML généré à la construction, CSS intégré, JavaScript découpé et chargé à la demande ([esbuild](https://esbuild.github.io/)).
-- 3D avec [three.js](https://threejs.org/), calculée dans un Web Worker pour que la page ne gèle jamais.
+- Animations en canvas 2D et CSS, sans bibliothèque 3D : les vraies photos du plat se découpent et se remontent au défilement.
 - Photos générées avec [Higgsfield](https://higgsfield.ai/), puis détourées et compressées en WebP.
 - Hébergement sur [Vercel](https://vercel.com/) : chaque `git push` met le site à jour.
 

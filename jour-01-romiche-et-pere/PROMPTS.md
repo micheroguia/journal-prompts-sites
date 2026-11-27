@@ -38,10 +38,22 @@ Les prompts d'images prêts à copier sont dans [docs/higgsfield-shots.md](docs/
 
 Le numéro sert au panier : la commande part en message WhatsApp, avec les plats, le total, la ville et le quartier.
 
+## 5. Le hero en vraie photo
+
+Le premier hero était une assiette en 3D, dessinée en code. Une fois les photos générées, je l'ai voulu réel :
+
+> Maintenant, j'ai un souci. Au niveau du héros, le plat de DG qui est censé être décortiqué et ensuite s'assembler. Je ne veux plus que ce soit la version 3D que je fais, mais je veux que ce soit une version réelle d'un plat qui s'assemble. Comme notre plat de DG qu'on a pris en photo là, comment on peut faire pour que ça s'assemble également simplement sans ralentir le site, sans avoir la version 3D que je vois là?
+
+La solution idéale (une vidéo générée, image de début : assiette vide, image de fin : le plat) demandait un abonnement payant sur Higgsfield. Alternative retenue, sans aucun crédit : **la photo existante est découpée en morceaux** (17 rondelles de plantain repérées par leur couleur, le centre coupé en 18 morceaux), l'assiette vide est reconstituée dessous, et un canvas 2D fait tomber les morceaux à leur place au défilement.
+
+> Oui, lance
+
+Résultat : plus de bibliothèque 3D sur le site (environ 130 Ko de JavaScript en moins), et une animation fluide même sur un vieux PC.
+
 ## Résultat
 
 - Site d'une page, contenu entièrement piloté par `site.config.js` ;
-- hero 3D : un poulet DG qui se monte ingrédient par ingrédient dans une assiette en terre cuite, au rythme du défilement, calculé hors du fil principal ;
+- hero en vraie photo : le poulet DG « décortiqué » autour de son assiette, qui se remonte morceau par morceau au défilement (rondelles de plantain, puis poulet et légumes) ;
 - carte de 22 plats, 9 en photo, le reste illustré en code ;
 - panier → commande WhatsApp, livraison dans 5 villes ;
 - environ 59 Ko compressés au chargement, contenu affiché en moins de 2 s sur un PC ancien.

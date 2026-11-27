@@ -44,8 +44,11 @@ export function renderPage(cfg, { css, scripts, preload, fontsHead }) {
   const hero = `<section id="hero" class="hero" data-theme="dark">
   <div class="hero__pin">
     <div class="hero__word" aria-hidden="true">${H.word.split('').map((c, i) => `<span style="--i:${i}">${c}</span>`).join('')}</div>
-    <div class="hero__poster" aria-hidden="true">${dishSVG(H.poster)}</div>
-    <canvas class="hero__gl" id="hero-gl" aria-hidden="true"></canvas>
+    <div class="hero__plate" id="hero-plate" data-full="${H.photo.full}" data-pieces="${H.photo.pieces}">
+      <img class="hero__photo" src="${H.photo.empty}-1100.webp" srcset="${H.photo.empty}-640.webp 640w, ${H.photo.empty}-1100.webp 1100w" sizes="(max-width: 760px) 96vw, min(78vh, 64vw)" width="1100" height="1100" alt="" fetchpriority="high" decoding="async">
+      <img class="hero__done" alt="${esc(H.photo.alt)}" width="1100" height="1100" decoding="async">
+      <canvas class="hero__gl" id="hero-gl" aria-hidden="true"></canvas>
+    </div>
     <div class="hero__labels" id="hero-labels" aria-hidden="true"></div>
     <h1 class="sr">${esc(B.name)}. ${esc(B.tagline.join(' '))} Cuisine camerounaise livrée à ${cfg.livraison.cities.map((c) => c.name).join(', ')}.</h1>
     <div class="hero__ui hero__ui--a">

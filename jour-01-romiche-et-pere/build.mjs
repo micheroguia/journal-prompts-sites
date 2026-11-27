@@ -1,5 +1,5 @@
 // Fabrique le site dans dist/ : HTML complet généré depuis site.config.js, CSS compacté et intégré,
-// JavaScript compacté et découpé par section (esbuild), three.js allégé dans le fil du hero.
+// JavaScript compacté et découpé par section (esbuild), hero en photo (assiette vide, morceaux, photo finale) animé par un canvas 2D.
 // Utilisation : node build.mjs
 import { build, transform } from 'esbuild';
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, statSync, cpSync } from 'node:fs';
@@ -20,11 +20,6 @@ const res = await build({
   bundle: true, splitting: true, format: 'esm', minify: true, target: ['es2020'],
   outdir: join(OUT, 'js'), entryNames: '[name]-[hash]', chunkNames: 'c-[hash]',
   define: { __BUILD__: JSON.stringify(BUILD) }, legalComments: 'none', metafile: true,
-});
-await build({
-  entryPoints: { 'hero-worker': 'src/client/hero/worker.js' },
-  bundle: true, format: 'esm', minify: true, target: ['es2020'],
-  outdir: join(OUT, 'js'), entryNames: '[name]', legalComments: 'none',
 });
 const outs = res.metafile.outputs;
 const mainOut = Object.keys(outs).find((k) => outs[k].entryPoint === 'src/client/main.js');

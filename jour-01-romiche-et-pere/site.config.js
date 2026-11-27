@@ -68,7 +68,9 @@ export default {
     big: ['Servi', 'chaud.'],
     cta: { label: 'Commander maintenant', href: '#composer' },
     follow: ['Bougez la souris : il vous suit.', 'Touchez et glissez : il vous suit.'],
-    poster: 'poulet-dg',
+    // le plat du hero : la photo (Higgsfield) découpée en morceaux qui se posent au défilement
+    // (media/hero/vide = assiette vide, morceaux = planche des morceaux, plat = photo finale ; positions dans src/client/hero/pieces.json)
+    photo: { empty: 'media/hero/vide', pieces: 'media/hero/morceaux', full: 'media/hero/plat', alt: 'Poulet DG servi dans une assiette en terre cuite : plantains frits, poulet, haricots verts, poivrons et carottes.' },
   },
 
   manifesto: {

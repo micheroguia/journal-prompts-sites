@@ -5,7 +5,7 @@
 > Le prompt de départ et les relances sont dans [PROMPTS.md](PROMPTS.md).
 
 
-Un site d'une page, très rapide, avec une seule grosse animation (le hero en 3D) et des sections légères.
+Un site d'une page, très rapide, avec une seule grosse animation (le hero : la vraie photo du plat qui se remonte au défilement) et des sections légères.
 Tout le contenu vient d'un seul fichier : **`site.config.js`**.
 
 ## Lancer le site
@@ -23,7 +23,7 @@ Ouvrez ensuite http://localhost:5174. Le dossier `dist/` est le site final, prê
 | Ce qui est fait | Effet |
 |---|---|
 | Tout le texte et les illustrations sont dans le HTML généré | la page s'affiche sans attendre le JavaScript |
-| La 3D tourne dans un fil séparé (Web Worker + OffscreenCanvas), lancée après l'affichage | la page ne gèle jamais pendant le calcul |
+| Le hero est fait de photos, animées par un simple canvas 2D : l'assiette vide s'affiche tout de suite, les morceaux arrivent ensuite | aucune bibliothèque 3D, aucun calcul lourd, fluide même sur un vieux PC |
 | Un budget de pixels et une résolution qui s'adapte à la carte graphique | le hero reste fluide sur les petites machines |
 | Animations natives (CSS, View Transitions, IntersectionObserver), sans GSAP ni défilement simulé | environ 6 Ko de JavaScript au départ |
 | Le code de chaque section est chargé quand on s'en approche | rien n'est chargé pour rien |
@@ -40,7 +40,7 @@ Mesuré sur un PC avec une carte graphique ancienne (Intel HD 4600) : contenu pr
    - `theme.colors` et `theme.fonts` : les mêmes rôles de couleur (fond sombre, fond clair, accent…) ;
    - les textes et les listes de chaque section (`hero`, `manifesto`, `passe`, `carte`, `dishes`…).
 3. Pour un autre métier, gardez les mêmes sections et changez le sens des listes : les « plats » deviennent vos produits, les « villes » vos zones de livraison, etc.
-4. Remplacez le modèle 3D du hero dans `src/client/hero/scene.js`. Chaque couche de la vue éclatée est une liste de morceaux avec une place finale et une position de départ.
+4. Pour le hero, il faut trois images dans `media/hero/` (assiette vide, planche de morceaux, photo finale) et leurs positions dans `src/client/hero/pieces.json`. Elles sont produites à partir d'une seule photo vue de dessus : rondelles repérées par leur couleur, centre coupé en morceaux, assiette vide reconstituée sous le plat.
 5. Les illustrations des produits viennent de `src/render/illus.js`. Chaque produit a une « recette » visuelle dans `look`.
 6. Relancez `node build.mjs`.
 
@@ -54,7 +54,7 @@ src/render/illus.js     les illustrations SVG des plats
 src/styles/main.css     le style du template
 src/client/main.js      le strict minimum au chargement + chargement des sections à la demande
 src/client/core.js      panier, panneaux, révélations, curseur, progression au défilement
-src/client/hero/        le hero 3D (worker.js dans un fil séparé, scene.js pour la 3D)
+src/client/hero/        le hero : hero.js (animation des morceaux) et pieces.json (leur place)
 src/client/sections/    une petite partie de code par section
 ```
 
