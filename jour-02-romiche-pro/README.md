@@ -1,6 +1,6 @@
 # Jour 2 — Romiche & Père, version pro
 
-> Site en ligne : **(lien Vercel ajouté après le déploiement)**
+> Site en ligne : **https://romiche-pro.vercel.app**
 >
 > La démarche et le prompt sont dans [PROMPTS.md](PROMPTS.md).
 
