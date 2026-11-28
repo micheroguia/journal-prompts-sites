@@ -1,0 +1,17 @@
+---
+// La mini carte, collée en bas de l'écran sur téléphone et tablette. Elle garde sa place d'une page à
+// l'autre (view-transition-name dans global.css). Sur ordinateur, le bouton de l'en-tête affiche le nombre.
+import { useT, href, type Locale } from '../i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+---
+<aside class="mini-karte fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(.75rem,env(safe-area-inset-bottom))] lg:hidden" data-karte-mini data-empty="true" aria-label={t.card.mini}>
+  <div class="karte mx-auto flex max-w-xl items-center gap-3 px-4 pt-5 pb-3">
+    <div class="min-w-0 flex-1 leading-tight">
+      <p class="truncate text-16 font-bold" data-k="title">{t.card.mini}</p>
+      <p class="truncate text-14 text-ink-soft" data-k="detail">{t.card.miniEmpty}</p>
+    </div>
+    <a class="btn btn-primary shrink-0 px-5" href={`${href('services', locale)}#planer`}>{t.cta.plan}</a>
+  </div>
+</aside>

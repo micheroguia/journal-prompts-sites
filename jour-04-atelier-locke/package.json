@@ -1,0 +1,24 @@
+{
+  "name": "atelier-locke",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jour 4 — Atelier Locke, salon de coiffure à Hambourg : allemand et anglais, planificateur de rendez-vous.",
+  "scripts": {
+    "dev": "astro dev --port 5178",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview --port 5178"
+  },
+  "dependencies": {
+    "@fontsource/carlito": "^5.2.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "lenis": "^1.3.29",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.3"
+  }
+}

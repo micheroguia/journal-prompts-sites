@@ -1,0 +1,16 @@
+---
+// Page provisoire (remplacée par la vraie page en phase 3 et 4)
+import Base from '../layouts/Base.astro';
+import { useT, href, type Locale, type RouteKey } from '../i18n';
+interface Props { locale: Locale; route: Exclude<RouteKey, 'home'> }
+const { locale, route } = Astro.props;
+const t = useT(locale);
+const title = t.nav[route];
+---
+<Base locale={locale} route={route} title={`${title} – Atelier Locke`} description={t.meta.homeDescription} noindex>
+  <section class="wrap py-20 lg:py-32">
+    <h1 class="h-display">{title}</h1>
+    <p class="mt-6 max-w-[44ch] text-21 text-ink-soft">{t.stub.text}</p>
+    <a class="btn btn-line mt-8" href={href('home', locale)}>{t.stub.back}</a>
+  </section>
+</Base>

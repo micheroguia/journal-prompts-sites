@@ -1,0 +1,17 @@
+[
+  { "id": "vorlauf", "order": 1,
+    "q": { "de": "Wie lange vorher sollte ich buchen?", "en": "How far ahead should I book?" },
+    "a": { "de": "Für einen Schnitt reichen meist ein paar Tage. Für Farbe und Balayage planen Sie besser ein bis zwei Wochen ein, für Samstage eher mehr.", "en": "For a cut, a few days is usually enough. For colour and balayage, allow one to two weeks, and more for Saturdays." } },
+  { "id": "preis", "order": 2,
+    "q": { "de": "Was kostet meine Farbe genau?", "en": "How much will my colour cost exactly?" },
+    "a": { "de": "Das hängt von Länge und Dichte Ihrer Haare ab. Die Preise auf der Karte sind Startpreise. Den genauen Preis nennen wir Ihnen bei der Beratung, bevor wir anfangen.", "en": "It depends on the length and thickness of your hair. The prices listed are starting prices. We tell you the exact price during the consultation, before we begin." } },
+  { "id": "beratung", "order": 3,
+    "q": { "de": "Kann ich mich erst beraten lassen?", "en": "Can I have a consultation first?" },
+    "a": { "de": "Ja. Eine Farbberatung von 15 Minuten ist kostenlos. Planen Sie sie wie einen Termin, damit sich jemand Zeit für Sie nimmt.", "en": "Yes. A 15-minute colour consultation is free. Book it like an appointment so someone can take the time for you." } },
+  { "id": "absage", "order": 4,
+    "q": { "de": "Wie sage ich einen Termin ab?", "en": "How do I cancel an appointment?" },
+    "a": { "de": "Rufen Sie uns bis 24 Stunden vorher an oder schreiben Sie eine E-Mail. Bei späteren Absagen von Farbterminen berechnen wir 50 % des Startpreises.", "en": "Call us or send an email up to 24 hours before. For colour appointments cancelled later than that, we charge 50% of the starting price." } },
+  { "id": "zahlung", "order": 5,
+    "q": { "de": "Kann ich mit Karte zahlen?", "en": "Can I pay by card?" },
+    "a": { "de": "Ja: Girocard, Kreditkarte, Apple Pay und Google Pay. Bargeld nehmen wir natürlich auch.", "en": "Yes: Girocard, credit card, Apple Pay and Google Pay. Cash is fine too, of course." } }
+]

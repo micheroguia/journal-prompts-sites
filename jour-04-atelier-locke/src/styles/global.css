@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* Carlito seulement, servie par le site (RGPD) : latin et latin-ext, 400 et 700, droit et italique */
+@import "@fontsource/carlito/latin-400.css";
+@import "@fontsource/carlito/latin-700.css";
+@import "@fontsource/carlito/latin-400-italic.css";
+@import "@fontsource/carlito/latin-ext-400.css";
+@import "@fontsource/carlito/latin-ext-700.css";
+
+/* Les variables du site : jamais de couleur, de police ni de taille écrite en dur dans un composant */
+@theme {
+  /* couleurs (voir DESIGN.md) */
+  --color-kalk: #eef0eb;        /* blanc des façades d'Eppendorf : fond */
+  --color-ink: #261c17;         /* brun-noir, nuance 2.0 : texte */
+  --color-ink-soft: #5a4f48;    /* texte secondaire, contraste AA sur Kalk et Lichtblond */
+  --color-gruen: #3e6658;       /* vert-de-gris des toits de Hambourg : actions */
+  --color-gruen-dark: #2f5146;  /* survol des actions */
+  --color-patina: #b9ccc2;      /* traits, éléments choisis */
+  --color-blond: #e4d1ab;       /* nuance 9.3 : la carte de rendez-vous */
+  --color-nacht: #17221e;       /* sections sombres */
+
+  /* police : Carlito partout, Calibri comme secours (mêmes dimensions) */
+  --font-sans: "Carlito", Calibri, "Segoe UI", system-ui, sans-serif;
+
+  /* échelle classique (Elements of Typographic Style) */
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-18: 1.125rem;
+  --text-21: 1.3125rem;
+  --text-24: 1.5rem;
+  --text-36: 2.25rem;
+  --text-48: 3rem;
+  --text-72: 4.5rem;
+  --text-display: clamp(3rem, 1rem + 7.4vw, 9rem);
+
+  --radius-karte: 14px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 88px; }
+  body {
+    @apply bg-kalk font-sans text-ink antialiased;
+    font-size: var(--text-18);
+    line-height: 1.5;
+    overflow-x: clip;
+  }
+  h1, h2, h3 { font-weight: 700; letter-spacing: -0.035em; line-height: .92; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :lang(de) p, :lang(de) li, :lang(de) dd { hyphens: auto; }
+  :focus-visible { outline: 3px solid var(--color-gruen); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-patina); }
+  ::selection { background: var(--color-patina); color: var(--color-ink); }
+  img { max-width: 100%; height: auto; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-10; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* titres */
+  .h-display { font-size: var(--text-display); letter-spacing: -0.045em; line-height: .88; }
+  .h-section { font-size: var(--text-48); }
+  @media (min-width: 64rem) { .h-section { font-size: var(--text-72); } }
+
+  /* boutons en pilule */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 font-bold whitespace-nowrap transition-colors;
+    min-height: 48px;
+    font-size: var(--text-18);
+  }
+  .btn-primary { @apply bg-gruen text-kalk; }
+  .btn-primary:hover { @apply bg-gruen-dark; }
+  .btn-line { @apply border-2 border-ink text-ink; }
+  .btn-line:hover { @apply bg-ink text-kalk; }
+  .on-dark .btn-line { @apply border-kalk text-kalk; }
+  .on-dark .btn-line:hover { @apply bg-kalk text-ink; }
+
+  .link { @apply font-bold text-gruen underline decoration-2 underline-offset-4; }
+  .link:hover { @apply text-gruen-dark; }
+  .on-dark .link { @apply text-patina; }
+
+  /* liste de prix à points de suite */
+  .leader { @apply flex items-baseline gap-3; }
+  .leader::after { content: ""; order: 1; flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--color-ink) 35%, transparent); transform: translateY(-.3em); }
+  .leader > :last-child { order: 2; }
+
+  /* la carte de rendez-vous : fond Lichtblond, bord perforé en haut */
+  .karte {
+    @apply relative bg-blond text-ink;
+    border-radius: var(--radius-karte);
+    --hole: 5px;
+    -webkit-mask: radial-gradient(circle at 9px 0, transparent var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 18px 100% repeat-x;
+    mask: radial-gradient(circle at 9px 0, transparent var(--hole), #000 calc(var(--hole) + .5px)) 0 0 / 18px 100% repeat-x;
+    box-shadow: 0 30px 60px -30px rgb(38 28 23 / .45);
+  }
+  .karte-row { @apply grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 border-b border-ink/15 py-2.5; font-size: var(--text-16); }
+  .karte-row dt { @apply font-bold text-ink-soft; }
+  .karte-row dd { @apply min-w-0; }
+  [data-empty="true"] .karte-filled { display: none; }
+  [data-empty="false"] .karte-placeholder { display: none; }
+
+  /* bouton « sur la carte » */
+  .add {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-gruen text-gruen transition-colors;
+  }
+  .add:hover { @apply bg-gruen text-kalk; }
+  .add[aria-pressed="true"] { @apply border-gruen bg-gruen text-kalk; }
+  .add .i-check { display: none; }
+  .add[aria-pressed="true"] .i-plus { display: none; }
+  .add[aria-pressed="true"] .i-check { display: block; }
+}
+
+/* un seul moment au chargement : les lignes du grand titre */
+.hero-line { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-line { animation: hero-in .7s var(--ease-out) both; animation-delay: calc(var(--i) * 90ms + 80ms); }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(.35em); } }
+
+  /* passage d'une page à l'autre, sans JavaScript ; la mini carte garde sa place */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+  .mini-karte { view-transition-name: terminkarte; }
+
+  .karte-pop { animation: karte-pop .35s var(--ease-out); }
+  @keyframes karte-pop { 40% { transform: scale(1.025); } }
+}
+
+/* questions fréquentes */
+details.faq summary { list-style: none; cursor: pointer; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-icon { transform: rotate(45deg); }
+
+/* menu sur téléphone */
+dialog.menu { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; }
+dialog.menu::backdrop { background: rgb(23 34 30 / .55); }

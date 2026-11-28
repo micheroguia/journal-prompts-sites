@@ -1,0 +1,45 @@
+---
+import { useT, href, NAV, LOCALES, LOCALE_META, type Locale } from '../i18n';
+import { salon } from '../data/salon';
+interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const t = useT(locale);
+---
+<footer class="on-dark bg-nacht pb-28 text-kalk lg:pb-0">
+  <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
+    <div class="lg:col-span-4">
+      <p class="text-36 font-bold tracking-[-0.035em]">Atelier Locke</p>
+      <address class="mt-4 text-18 not-italic text-patina">{salon.street}<br />{salon.postalCode} {salon.city}-{salon.district}</address>
+    </div>
+    <div class="lg:col-span-3">
+      <h2 class="text-18 font-bold tracking-normal">{t.footer.contactTitle}</h2>
+      <ul class="mt-3 space-y-1 text-18">
+        <li><a class="link" href={`tel:${salon.phone}`}>{salon.phoneDisplay}</a></li>
+        <li><a class="link break-all" href={`mailto:${salon.email}`}>{salon.email}</a></li>
+      </ul>
+      <h2 class="mt-6 text-18 font-bold tracking-normal">{t.footer.hoursTitle}</h2>
+      <p class="mt-2 max-w-[28ch] text-18 text-patina">{t.footer.shortHours}</p>
+    </div>
+    <nav class="lg:col-span-2" aria-label={t.nav.main}>
+      <ul class="space-y-1 text-18">
+        {NAV.map((key) => <li><a class="hover:text-patina" href={href(key, locale)}>{t.nav[key]}</a></li>)}
+      </ul>
+    </nav>
+    <div class="lg:col-span-3">
+      <h2 class="text-18 font-bold tracking-normal">{t.footer.legalTitle}</h2>
+      <ul class="mt-3 space-y-1 text-18">
+        <li><a class="hover:text-patina" href={href('imprint', locale)}>{t.nav.imprint}</a></li>
+        <li><a class="hover:text-patina" href={href('privacy', locale)}>{t.nav.privacy}</a></li>
+      </ul>
+      <ul class="mt-6 flex gap-2" aria-label={t.nav.language}>
+        {LOCALES.map((l) => (
+          <li><a href={alternates[l]} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined} class="grid h-11 place-items-center rounded-full border-2 border-kalk/40 px-4 text-16 font-bold aria-[current=true]:border-kalk aria-[current=true]:bg-kalk aria-[current=true]:text-ink">{LOCALE_META[l].label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-col gap-2 border-t border-kalk/15 py-6 text-16 text-patina sm:flex-row sm:justify-between">
+    <p>{t.meta.demo}</p>
+    <p><a class="hover:text-kalk" href="https://unsplash.com" rel="noopener">{t.footer.photos}</a></p>
+  </div>
+</footer>

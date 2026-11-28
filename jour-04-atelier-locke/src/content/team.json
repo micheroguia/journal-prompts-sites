@@ -1,0 +1,22 @@
+[
+  { "id": "lena", "order": 1, "name": "Lena Brandt", "categories": ["schnitt", "farbe"],
+    "photo": "../assets/photos/team-lena.jpg",
+    "role": { "de": "Inhaberin, Schnitt und Balayage", "en": "Owner, cuts and balayage" },
+    "bio": { "de": "Lena hat zwölf Jahre in Salons in Hamburg und London gearbeitet, bevor sie 2019 das Atelier eröffnet hat. Sie schneidet trocken nach, damit die Form auch ohne Föhn sitzt.", "en": "Lena worked in salons in Hamburg and London for twelve years before opening the Atelier in 2019. She finishes every cut dry, so the shape holds even without a blow-dry." },
+    "alt": { "de": "Lena Brandt, lachend, mit lockigem braunem Haar.", "en": "Lena Brandt laughing, with curly brown hair." } },
+  { "id": "jonas", "order": 2, "name": "Jonas Meier", "categories": ["schnitt", "styling"],
+    "photo": "../assets/photos/team-jonas.jpg",
+    "role": { "de": "Schnitt und Hochsteckfrisuren", "en": "Cuts and updos" },
+    "bio": { "de": "Jonas kommt vom Theater: Dort hat er gelernt, dass eine Frisur einen ganzen Abend halten muss. Heute macht er die Brautfrisuren im Atelier.", "en": "Jonas came from the theatre, where he learned that hair has to last a whole evening. Today he does the Atelier’s bridal styling." },
+    "alt": { "de": "Jonas Meier hält eine Friseurschere, Schwarzweißfoto.", "en": "Jonas Meier holding hairdressing scissors, black and white photo." } },
+  { "id": "mira", "order": 3, "name": "Mira Albers", "categories": ["farbe", "pflege"],
+    "photo": "../assets/photos/team-mira.jpg",
+    "role": { "de": "Coloristin, Farbe und Pflege", "en": "Colourist, colour and care" },
+    "bio": { "de": "Mira mischt jede Farbe von Hand und notiert die Rezeptur in Ihrer Kundenkarte. So sieht das Ergebnis beim nächsten Mal genauso aus.", "en": "Mira mixes every colour by hand and notes the formula on your client card, so it looks just the same next time." },
+    "alt": { "de": "Mira Albers mit dunklem Pony vor dunklem Hintergrund.", "en": "Mira Albers with a dark fringe against a dark background." } },
+  { "id": "deniz", "order": 4, "name": "Deniz Yılmaz", "categories": ["herren", "schnitt"],
+    "photo": "../assets/photos/team-deniz.jpg",
+    "role": { "de": "Herrenschnitte und Bart", "en": "Men’s cuts and beards" },
+    "bio": { "de": "Deniz schneidet Fades so sauber, dass Stammkunden ihn alle drei Wochen sehen wollen. Am Donnerstag ist er bis 20 Uhr da.", "en": "Deniz cuts fades so cleanly that regulars come back every three weeks. On Thursdays he’s here until 8 pm." },
+    "alt": { "de": "Deniz Yılmaz im karierten Hemd im Salon.", "en": "Deniz Yılmaz in a checked shirt in the salon." } }
+]

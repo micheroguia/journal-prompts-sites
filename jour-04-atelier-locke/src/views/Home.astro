@@ -1,0 +1,214 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Terminkarte from '../components/Terminkarte.astro';
+import Icon from '../components/Icon.astro';
+import { useT, href, fill, formatPrice, LOCALE_META, type Locale } from '../i18n';
+import { salon, hours, WEEK } from '../data/salon';
+import heroFoto from '../assets/photos/hero-schnitt.jpg';
+import salonFoto from '../assets/photos/salon-licht.jpg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+
+const featured = (await getCollection('services', (s) => s.data.featured)).sort(byOrder);
+const looks = (await getCollection('looks')).sort(byOrder).slice(0, 4);
+const team = (await getCollection('team')).sort(byOrder);
+const teamName = Object.fromEntries(team.map((m) => [m.id, m.data.name]));
+const reviews = (await getCollection('reviews')).sort(byOrder);
+const faq = (await getCollection('faq')).sort(byOrder);
+
+const intl = LOCALE_META[locale].intl;
+// 7 janvier 2024 = un dimanche : sert à nommer les jours dans la langue de la page
+const dayName = (d: number) => new Intl.DateTimeFormat(intl, { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + d)));
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(salon.mapsQuery)}`;
+const planHref = `${href('services', locale)}#planer`;
+---
+<Base locale={locale} route="home" title={t.meta.homeTitle} description={t.meta.homeDescription}>
+  <!-- haut de page -->
+  <section class="wrap grid gap-10 pt-8 pb-16 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:pt-14 lg:pb-28">
+    <div class="lg:col-span-7 lg:pb-4">
+      <h1 class="h-display">
+        {t.home.heroLines.map((line, i) => <span class="hero-line" style={`--i:${i}`}>{line} </span>)}
+      </h1>
+      <p class="mt-6 max-w-[34ch] text-21 text-ink-soft">{t.home.heroText}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+        <a class="btn btn-primary" href={planHref}>{t.cta.plan}</a>
+        <a class="link text-18" href={href('services', locale)}>{t.cta.prices}</a>
+      </div>
+      <p class="mt-7 flex items-center gap-2 text-16 text-ink-soft">
+        <Icon name="clock" size={18} />
+        <span data-status>{t.footer.shortHours}</span>
+      </p>
+    </div>
+    <div class="relative lg:col-span-5">
+      <Picture src={heroFoto} alt={t.home.heroAlt} formats={['avif', 'webp']} widths={[420, 640, 900]} sizes="(min-width: 1024px) 34vw, 100vw" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full object-cover md:aspect-[16/10] lg:aspect-[4/5]" />
+      <Terminkarte locale={locale} class="absolute bottom-10 -left-28 hidden w-[19rem] lg:block xl:-left-36" />
+    </div>
+  </section>
+
+  <!-- le salon -->
+  <section class="wrap grid gap-8 py-16 md:grid-cols-12 md:gap-x-8 lg:py-28">
+    <div class="md:col-span-5">
+      <Picture src={salonFoto} alt={t.home.salonAlt} formats={['avif', 'webp']} widths={[420, 640, 900]} sizes="(min-width: 768px) 38vw, 100vw" class="aspect-[4/5] w-full object-cover" />
+    </div>
+    <div class="md:col-span-7 md:col-start-6 md:self-center lg:col-span-6 lg:col-start-7">
+      <h2 class="h-section">{t.home.salonTitle}</h2>
+      <p class="mt-6 max-w-[48ch] text-21">{t.home.salonText}</p>
+      <p class="mt-6 text-18 text-ink-soft">{salon.street}, {salon.postalCode} {salon.city}-{salon.district}</p>
+    </div>
+  </section>
+
+  <!-- prestations phares, à poser sur la carte -->
+  <section class="wrap py-16 lg:py-28" aria-labelledby="leistungen-titel">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-x-8">
+      <h2 id="leistungen-titel" class="h-section lg:col-span-6">{t.home.servicesTitle}</h2>
+      <p class="max-w-[44ch] text-18 text-ink-soft lg:col-span-5 lg:col-start-8 lg:self-end">{t.home.servicesText}</p>
+    </div>
+    <ul class="mt-10 border-t border-ink/15">
+      {featured.map((s) => (
+        <li class="flex items-center gap-4 border-b border-ink/15 py-5 sm:gap-6">
+          <div class="min-w-0 flex-1">
+            <p class="leader text-21 font-bold sm:text-24"><span class="min-w-0">{s.data.name[locale]}</span><span class="whitespace-nowrap">{fill(t.card.from, { price: formatPrice(s.data.priceFrom, locale) })}</span></p>
+            <p class="mt-1 text-16 text-ink-soft">{s.data.note[locale]} {fill(t.card.minutes, { n: s.data.duration })}</p>
+          </div>
+          <button type="button" class="add" data-add={s.id} aria-pressed="false" aria-label={fill(t.card.add, { name: s.data.name[locale] })}>
+            <Icon name="plus" size={22} /><Icon name="check" size={22} />
+          </button>
+        </li>
+      ))}
+    </ul>
+    <a class="link mt-8 inline-block text-18" href={href('services', locale)}>{t.home.allServices}</a>
+  </section>
+
+  <!-- lookbook -->
+  <section class="wrap py-16 lg:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="h-section">{t.home.lookbookTitle}</h2>
+      <a class="link text-18" href={href('lookbook', locale)}>{t.home.allLooks}</a>
+    </div>
+    <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-x-6">
+      {looks.map((l, i) => (
+        <li class={i % 2 ? 'md:mt-12 lg:mt-20' : ''}>
+          <figure>
+            <Picture src={l.data.photo} alt={l.data.alt[locale]} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 768px) 22vw, 46vw" class="aspect-[4/5] w-full object-cover" />
+            <figcaption class="mt-3 leading-tight">
+              <span class="block text-18 font-bold">{l.data.title[locale]}</span>
+              <span class="text-16 text-ink-soft">{fill(t.home.lookBy, { name: teamName[l.data.by] ?? '' })}</span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- l'équipe -->
+  <section class="wrap py-16 lg:py-28">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="h-section max-w-[16ch]">{t.home.teamTitle}</h2>
+      <a class="link text-18" href={href('team', locale)}>{t.home.allTeam}</a>
+    </div>
+    <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6">
+      {team.map((m) => (
+        <li>
+          <a class="group block" href={`${href('team', locale)}#${m.id}`}>
+            <Picture src={m.data.photo} alt={m.data.alt[locale]} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 768px) 22vw, 46vw" class="aspect-[4/5] w-full object-cover" />
+            <span class="mt-3 block text-21 font-bold leading-tight group-hover:text-gruen">{m.data.name}</span>
+            <span class="block text-16 leading-snug text-ink-soft">{m.data.role[locale]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- le déroulé d'un rendez-vous : une vraie suite, donc numérotée -->
+  <section class="wrap py-16 lg:py-28">
+    <h2 class="h-section max-w-[14ch]">{t.home.stepsTitle}</h2>
+    <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      {t.home.steps.map((s, i) => (
+        <li class="border-t-2 border-ink pt-5">
+          <span class="block text-72 leading-none font-bold tracking-[-0.04em] text-gruen" aria-hidden="true">{i + 1}</span>
+          <h3 class="mt-4 text-24">{s.title}</h3>
+          <p class="mt-2 text-18 text-ink-soft">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- avis -->
+  <section class="wrap py-16 lg:py-28">
+    <h2 class="h-section max-w-[16ch]">{t.home.reviewsTitle}</h2>
+    <ul class="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-8">
+      {reviews.map((r) => (
+        <li>
+          <figure>
+            <blockquote class="text-24 leading-snug italic"><p><q>{r.data.quote[locale]}</q></p></blockquote>
+            <figcaption class="mt-4 text-16"><span class="font-bold">{r.data.name}</span>, <span class="text-ink-soft">{r.data.service[locale]}</span></figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- horaires et adresse -->
+  <section id="oeffnungszeiten" class="on-dark bg-nacht text-kalk">
+    <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-x-8 lg:py-28">
+      <div class="md:col-span-6">
+        <h2 class="h-section">{t.home.hoursTitle}</h2>
+        <p class="mt-6 text-21 text-patina" data-status>{t.footer.shortHours}</p>
+        <table class="mt-8 w-full max-w-md text-18">
+          <tbody>
+            {WEEK.map((d) => {
+              const h = hours[d];
+              return (
+                <tr data-day={d} class="border-b border-kalk/15 data-[today=true]:font-bold data-[today=true]:text-patina">
+                  <th scope="row" class="py-3 text-left font-normal">{dayName(d)}<span data-today-label></span></th>
+                  <td class="py-3 text-right tabular-nums">{h ? fill(t.status.time, { time: `${h.open}–${h.close}` }) : t.home.closed}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div class="md:col-span-6 md:col-start-7 md:self-end lg:col-span-5 lg:col-start-8">
+        <h3 class="text-36">{t.home.addressTitle}</h3>
+        <address class="mt-4 text-21 not-italic">{salon.name}<br />{salon.street}<br />{salon.postalCode} {salon.city}-{salon.district}</address>
+        <ul class="mt-5 space-y-2 text-18">
+          <li class="flex items-center gap-3"><Icon name="phone" size={18} /><a class="link" href={`tel:${salon.phone}`}>{salon.phoneDisplay}</a></li>
+          <li class="flex items-center gap-3"><Icon name="mail" size={18} /><a class="link break-all" href={`mailto:${salon.email}`}>{salon.email}</a></li>
+        </ul>
+        <a class="btn btn-line mt-8" href={mapsUrl} target="_blank" rel="noopener"><Icon name="pin" size={20} />{t.home.route}<span class="sr-only"> ({t.home.routeNote})</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- questions fréquentes -->
+  <section class="wrap grid gap-10 py-16 lg:grid-cols-12 lg:gap-x-8 lg:py-28">
+    <h2 class="h-section lg:col-span-4">{t.home.faqTitle}</h2>
+    <div class="border-t border-ink/15 lg:col-span-7 lg:col-start-6">
+      {faq.map((f) => (
+        <details class="faq border-b border-ink/15">
+          <summary class="flex items-center justify-between gap-6 py-5 text-21 font-bold">
+            <span>{f.data.q[locale]}</span>
+            <span class="faq-icon grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-ink transition-transform"><Icon name="plus" size={18} /></span>
+          </summary>
+          <p class="max-w-[60ch] pb-6 text-18 text-ink-soft">{f.data.a[locale]}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- dernier appel -->
+  <section class="wrap grid gap-10 pt-8 pb-24 md:grid-cols-12 md:items-center md:gap-x-8 lg:pb-32">
+    <div class="md:col-span-6">
+      <h2 class="h-display">{t.home.finalTitle}</h2>
+      <p class="mt-6 max-w-[40ch] text-21 text-ink-soft">{t.home.finalText}</p>
+    </div>
+    <div class="md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8">
+      <Terminkarte locale={locale} class="max-w-md" />
+    </div>
+  </section>
+</Base>

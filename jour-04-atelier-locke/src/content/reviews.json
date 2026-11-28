@@ -1,0 +1,11 @@
+[
+  { "id": "katrin", "order": 1, "name": "Katrin S.",
+    "quote": { "de": "Ich hatte Angst um meine Länge. Lena hat erst zugehört, dann geschnitten, und der Bob sitzt nach vier Wochen immer noch.", "en": "I was worried about losing length. Lena listened first, then cut, and the bob still sits perfectly four weeks later." },
+    "service": { "de": "Damenschnitt", "en": "Women’s cut" } },
+  { "id": "amira", "order": 2, "name": "Amira K.",
+    "quote": { "de": "Endlich jemand, der Locken nicht glättet, sondern versteht.", "en": "Finally, someone who understands curls instead of straightening them." },
+    "service": { "de": "Lockenschnitt", "en": "Curly cut" } },
+  { "id": "tobias", "order": 3, "name": "Tobias R.",
+    "quote": { "de": "Kurzer Termin in der Mittagspause, sauberer Fade, kein Smalltalk-Zwang. Genau so.", "en": "A quick appointment over lunch, a clean fade, no forced small talk. Just right." },
+    "service": { "de": "Herrenschnitt", "en": "Men’s cut" } }
+]

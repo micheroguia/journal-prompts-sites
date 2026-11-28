@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import carlito400 from '@fontsource/carlito/files/carlito-latin-400-normal.woff2?url';
+import { getCollection } from 'astro:content';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MiniKarte from '../components/MiniKarte.astro';
+import { useT, LOCALES, LOCALE_META, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from '../i18n';
+import { salon, hours } from '../data/salon';
+
+interface Props {
+  locale: Locale;
+  route: RouteKey | null; // null : page 404
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { locale, route, title, description, noindex = false } = Astro.props;
+const t = useT(locale);
+const site = Astro.site ?? new URL('https://atelier-locke.vercel.app');
+const abs = (path: string) => new URL(path, site).href;
+
+// adresse de cette page dans chaque langue (sélecteur de langue et hreflang)
+const alternates = Object.fromEntries(LOCALES.map((l) => [l, ROUTES[route ?? 'home'][l]])) as Record<Locale, string>;
+const canonical = route ? abs(ROUTES[route][locale]) : undefined;
+
+// données pour la carte de rendez-vous et le statut en direct (lues par les scripts, jamais exécutées)
+const services = await getCollection('services');
+const team = await getCollection('team');
+const karteData = {
+  locale: LOCALE_META[locale].intl,
+  services: Object.fromEntries(services.map((s) => [s.id, { name: s.data.name[locale], duration: s.data.duration, price: s.data.priceFrom }])),
+  team: Object.fromEntries(team.map((m) => [m.id, m.data.name])),
+  t: { from: t.card.from, minutes: t.card.minutes, hours: t.card.hours, hoursMinutes: t.card.hoursMinutes, countOne: t.card.countOne, countOther: t.card.countOther, mini: t.card.mini, miniEmpty: t.card.miniEmpty, anyone: t.card.anyone, anytime: t.card.anytime },
+};
+const statusData = {
+  locale: LOCALE_META[locale].intl,
+  timeZone: salon.timeZone,
+  hours,
+  t: { ...t.status, today: t.home.today },
+};
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HairSalon',
+  name: salon.name,
+  url: abs(ROUTES.home[locale]),
+  telephone: salon.phone,
+  email: salon.email,
+  priceRange: salon.priceRange,
+  address: { '@type': 'PostalAddress', streetAddress: salon.street, postalCode: salon.postalCode, addressLocality: salon.city, addressCountry: salon.country },
+  geo: { '@type': 'GeoCoordinates', latitude: salon.geo.lat, longitude: salon.geo.lng },
+  openingHoursSpecification: Object.entries(hours)
+    .filter(([, h]) => h)
+    .map(([d, h]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${DAYS[Number(d)]}`, opens: h!.open, closes: h!.close })),
+};
+---
+<!doctype html>
+<html lang={LOCALE_META[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {route && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(ROUTES[route][l])} />)}
+    {route && <link rel="alternate" hreflang="x-default" href={abs(ROUTES[route][DEFAULT_LOCALE])} />}
+    <link rel="preload" href={carlito400} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#eef0eb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={salon.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-kalk">{t.meta.skip}</a>
+    <Header locale={locale} route={route} alternates={alternates} />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer locale={locale} alternates={alternates} />
+    <MiniKarte locale={locale} />
+    <script type="application/json" id="karte-data" set:html={JSON.stringify(karteData)} />
+    <script type="application/json" id="status-data" set:html={JSON.stringify(statusData)} />
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>

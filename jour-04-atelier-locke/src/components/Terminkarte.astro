@@ -1,0 +1,27 @@
+---
+// La carte de rendez-vous : remplie par src/scripts/karte.ts à partir de la sélection
+import { useT, href, type Locale } from '../i18n';
+interface Props { locale: Locale; cta?: boolean; class?: string }
+const { locale, cta = true, class: cls = '' } = Astro.props;
+const t = useT(locale);
+---
+<div class={`karte p-5 pt-7 sm:p-6 sm:pt-8 ${cls}`} data-karte data-empty="true">
+  <div class="flex items-baseline justify-between gap-4">
+    <p class="text-24 font-bold tracking-[-0.02em]">{t.card.title}</p>
+    <p class="text-14 text-ink-soft">Atelier Locke</p>
+  </div>
+  <dl class="mt-3">
+    <div class="karte-row">
+      <dt>{t.card.services}</dt>
+      <dd>
+        <span class="karte-placeholder text-ink-soft">{t.card.empty}</span>
+        <ul class="karte-filled space-y-0.5 font-bold" data-k="list"></ul>
+      </dd>
+    </div>
+    <div class="karte-row"><dt>{t.card.duration}</dt><dd data-k="duration">–</dd></div>
+    <div class="karte-row"><dt>{t.card.price}</dt><dd data-k="price">–</dd></div>
+    <div class="karte-row"><dt>{t.card.with}</dt><dd data-k="with">{t.card.anyone}</dd></div>
+    <div class="karte-row border-b-0"><dt>{t.card.when}</dt><dd data-k="when">{t.card.anytime}</dd></div>
+  </dl>
+  {cta && <a class="btn btn-primary mt-4 w-full" href={`${href('services', locale)}#planer`}>{t.cta.plan}</a>}
+</div>

@@ -1,0 +1,22 @@
+---
+// Page 404 : servie avec le statut 404 par Vercel ; texte en allemand puis en anglais
+import Base from '../layouts/Base.astro';
+import { useT, href } from '../i18n';
+const de = useT('de');
+const en = useT('en');
+---
+<Base locale="de" route={null} title={`404 – Atelier Locke`} description={de.notFound.text} noindex>
+  <section class="wrap grid gap-16 py-20 lg:grid-cols-2 lg:py-32">
+    <div>
+      <p class="text-72 font-bold tracking-[-0.04em] text-gruen" aria-hidden="true">404</p>
+      <h1 class="mt-2 text-48 lg:text-72">{de.notFound.title}</h1>
+      <p class="mt-6 max-w-[40ch] text-21 text-ink-soft">{de.notFound.text}</p>
+      <a class="btn btn-primary mt-8" href={href('home', 'de')}>{de.notFound.back}</a>
+    </div>
+    <div lang="en" class="lg:pt-24">
+      <h2 class="text-36">{en.notFound.title}</h2>
+      <p class="mt-4 max-w-[40ch] text-18 text-ink-soft">{en.notFound.text}</p>
+      <a class="link mt-6 inline-block text-18" href={href('home', 'en')}>{en.notFound.back}</a>
+    </div>
+  </section>
+</Base>
