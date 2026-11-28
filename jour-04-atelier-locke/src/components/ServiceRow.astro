@@ -1,0 +1,19 @@
+---
+// Une ligne de la carte des prix, avec le bouton qui pose la prestation sur la carte de rendez-vous
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { useT, fill, formatPrice, type Locale } from '../i18n';
+interface Props { s: CollectionEntry<'services'>; locale: Locale }
+const { s, locale } = Astro.props;
+const t = useT(locale);
+const name = s.data.name[locale];
+---
+<li class="flex items-center gap-4 border-b border-ink/15 py-5 sm:gap-6">
+  <div class="min-w-0 flex-1">
+    <p class="leader text-21 font-bold sm:text-24"><span class="min-w-0">{name}</span><span class="whitespace-nowrap">{fill(t.card.from, { price: formatPrice(s.data.priceFrom, locale) })}</span></p>
+    <p class="mt-1 text-16 text-ink-soft">{s.data.note[locale]} {fill(t.card.minutes, { n: s.data.duration })}</p>
+  </div>
+  <button type="button" class="add" data-add={s.id} aria-pressed="false" aria-label={fill(t.card.add, { name })}>
+    <Icon name="plus" size={22} /><Icon name="check" size={22} />
+  </button>
+</li>

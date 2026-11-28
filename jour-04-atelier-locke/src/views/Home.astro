@@ -3,8 +3,9 @@ import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Terminkarte from '../components/Terminkarte.astro';
+import ServiceRow from '../components/ServiceRow.astro';
 import Icon from '../components/Icon.astro';
-import { useT, href, fill, formatPrice, LOCALE_META, type Locale } from '../i18n';
+import { useT, href, fill, LOCALE_META, type Locale } from '../i18n';
 import { salon, hours, WEEK } from '../data/salon';
 import heroFoto from '../assets/photos/hero-schnitt.jpg';
 import salonFoto from '../assets/photos/salon-licht.jpg';
@@ -45,8 +46,12 @@ const planHref = `${href('services', locale)}#planer`;
       </p>
     </div>
     <div class="relative lg:col-span-5">
-      <Picture src={heroFoto} alt={t.home.heroAlt} formats={['avif', 'webp']} widths={[420, 640, 900]} sizes="(min-width: 1024px) 34vw, 100vw" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full object-cover md:aspect-[16/10] lg:aspect-[4/5]" />
-      <Terminkarte locale={locale} class="absolute bottom-10 -left-28 hidden w-[19rem] lg:block xl:-left-36" />
+      <div class="hero-photo">
+        <Picture src={heroFoto} alt={t.home.heroAlt} formats={['avif', 'webp']} widths={[420, 640, 900]} sizes="(min-width: 1024px) 34vw, 100vw" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full object-cover md:aspect-[16/10] lg:aspect-[4/5]" />
+      </div>
+      <div class="hero-karte absolute bottom-10 -left-28 hidden w-[19rem] lg:block xl:-left-36">
+        <Terminkarte locale={locale} />
+      </div>
     </div>
   </section>
 
@@ -69,17 +74,7 @@ const planHref = `${href('services', locale)}#planer`;
       <p class="max-w-[44ch] text-18 text-ink-soft lg:col-span-5 lg:col-start-8 lg:self-end">{t.home.servicesText}</p>
     </div>
     <ul class="mt-10 border-t border-ink/15">
-      {featured.map((s) => (
-        <li class="flex items-center gap-4 border-b border-ink/15 py-5 sm:gap-6">
-          <div class="min-w-0 flex-1">
-            <p class="leader text-21 font-bold sm:text-24"><span class="min-w-0">{s.data.name[locale]}</span><span class="whitespace-nowrap">{fill(t.card.from, { price: formatPrice(s.data.priceFrom, locale) })}</span></p>
-            <p class="mt-1 text-16 text-ink-soft">{s.data.note[locale]} {fill(t.card.minutes, { n: s.data.duration })}</p>
-          </div>
-          <button type="button" class="add" data-add={s.id} aria-pressed="false" aria-label={fill(t.card.add, { name: s.data.name[locale] })}>
-            <Icon name="plus" size={22} /><Icon name="check" size={22} />
-          </button>
-        </li>
-      ))}
+      {featured.map((s) => <ServiceRow s={s} locale={locale} />)}
     </ul>
     <a class="link mt-8 inline-block text-18" href={href('services', locale)}>{t.home.allServices}</a>
   </section>

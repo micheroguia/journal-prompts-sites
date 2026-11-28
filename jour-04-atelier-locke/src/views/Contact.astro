@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Field from '../components/Field.astro';
+import MailStatus from '../components/MailStatus.astro';
+import { useT, href, fill, LOCALE_META, type Locale } from '../i18n';
+import { salon, hours, WEEK } from '../data/salon';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const intl = LOCALE_META[locale].intl;
+const dayName = (d: number) => new Intl.DateTimeFormat(intl, { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + d)));
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(salon.mapsQuery)}`;
+const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(salon.mapsQuery)}&output=embed`;
+const contactData = {
+  to: salon.email,
+  t: { greeting: t.form.greeting, thanks: t.form.thanks, subject: t.contact.subject, name: t.form.name, reply: t.contact.reply },
+};
+---
+<Base locale={locale} route="contact" title={t.contact.metaTitle} description={t.contact.metaDescription}>
+  <section class="wrap pt-12 pb-10 lg:pt-20">
+    <h1 class="h-display">{t.contact.title}</h1>
+    <p class="mt-6 max-w-[46ch] text-21 text-ink-soft">{t.contact.intro}</p>
+    <a class="btn btn-primary mt-8" href={`${href('services', locale)}#planer`}>{t.contact.planCta}</a>
+  </section>
+
+  <!-- les moyens de contact, cliquables en entier -->
+  <section class="wrap pb-16">
+    <ul class="grid gap-4 md:grid-cols-3 md:gap-6">
+      <li>
+        <a class="group flex h-full flex-col rounded-[14px] border-2 border-ink/15 p-6 hover:border-gruen" href={`tel:${salon.phone}`}>
+          <Icon name="phone" size={26} class="text-gruen" />
+          <span class="mt-4 text-18 font-bold text-ink-soft">{t.contact.phoneTitle}</span>
+          <span class="text-24 font-bold tracking-[-0.02em] group-hover:text-gruen">{salon.phoneDisplay}</span>
+          <span class="mt-1 text-16 text-ink-soft">{t.contact.phoneNote}</span>
+        </a>
+      </li>
+      <li>
+        <a class="group flex h-full flex-col rounded-[14px] border-2 border-ink/15 p-6 hover:border-gruen" href={`mailto:${salon.email}`}>
+          <Icon name="mail" size={26} class="text-gruen" />
+          <span class="mt-4 text-18 font-bold text-ink-soft">{t.contact.emailTitle}</span>
+          <span class="text-21 font-bold break-all group-hover:text-gruen">{salon.email}</span>
+          <span class="mt-1 text-16 text-ink-soft">{t.contact.emailNote}</span>
+        </a>
+      </li>
+      <li>
+        <a class="group flex h-full flex-col rounded-[14px] border-2 border-ink/15 p-6 hover:border-gruen" href={mapsUrl} target="_blank" rel="noopener">
+          <Icon name="pin" size={26} class="text-gruen" />
+          <span class="mt-4 text-18 font-bold text-ink-soft">{t.home.addressTitle}</span>
+          <span class="text-21 font-bold group-hover:text-gruen">{salon.street}, {salon.postalCode} {salon.city}</span>
+          <span class="mt-1 text-16 text-ink-soft">{t.home.route}<span class="sr-only"> ({t.home.routeNote})</span></span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- horaires et carte -->
+  <section class="on-dark bg-nacht text-kalk">
+    <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-x-8 lg:py-24">
+      <div class="md:col-span-5">
+        <h2 class="h-section">{t.home.hoursTitle}</h2>
+        <p class="mt-6 text-21 text-patina" data-status>{t.footer.shortHours}</p>
+        <table class="mt-8 w-full text-18">
+          <tbody>
+            {WEEK.map((d) => {
+              const h = hours[d];
+              return (
+                <tr data-day={d} class="border-b border-kalk/15 data-[today=true]:font-bold data-[today=true]:text-patina">
+                  <th scope="row" class="py-3 text-left font-normal">{dayName(d)}<span data-today-label></span></th>
+                  <td class="py-3 text-right tabular-nums">{h ? fill(t.status.time, { time: `${h.open}–${h.close}` }) : t.home.closed}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div class="md:col-span-7 md:col-start-6 lg:col-span-6 lg:col-start-7">
+        <h2 class="h-section">{t.contact.mapTitle}</h2>
+        <p class="mt-6 text-18 text-patina">{t.contact.transit}</p>
+        <div class="mt-6 grid aspect-[4/3] w-full place-items-center rounded-[14px] border-2 border-kalk/20 bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(238_240_235/.04)_14px_28px)] p-6 text-center" data-map data-src={embedUrl} data-title={t.contact.mapFrame}>
+          <div>
+            <p class="mx-auto max-w-[36ch] text-16 text-patina">{t.contact.mapText}</p>
+            <button type="button" class="btn btn-line mt-5" data-map-load><Icon name="pin" size={20} />{t.contact.mapButton}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- une question -->
+  <section class="wrap grid gap-10 py-16 md:grid-cols-12 md:gap-x-8 lg:py-24">
+    <div class="md:col-span-5">
+      <h2 class="h-section">{t.contact.questionTitle}</h2>
+      <p class="mt-6 max-w-[40ch] text-18 text-ink-soft">{t.contact.questionIntro}</p>
+    </div>
+    <form id="frage-form" class="space-y-5 md:col-span-7 lg:col-span-6 lg:col-start-7" novalidate data-sending={t.form.sending}>
+      <Field id={`c-name-${locale}`} name="name" label={t.form.name} required requiredLabel={t.form.required} autocomplete="name" error={t.form.nameError} />
+      <Field id={`c-reply-${locale}`} name="reply" label={t.contact.reply} required requiredLabel={t.form.required} autocomplete="email" error={t.contact.replyError} />
+      <Field id={`c-message-${locale}`} name="message" label={t.contact.message} required requiredLabel={t.form.required} error={t.contact.messageError} textarea maxlength={1000} />
+      <p class="max-w-[60ch] text-16 text-ink-soft">{t.form.privacy} <a class="link" href={href('privacy', locale)}>{t.form.privacyLink}</a>.</p>
+      <button type="submit" class="btn btn-primary w-full sm:w-auto">{t.contact.submit}</button>
+      <MailStatus locale={locale} />
+    </form>
+  </section>
+
+  <script type="application/json" id="contact-data" set:html={JSON.stringify(contactData)} />
+  <script src="../scripts/contact.ts"></script>
+</Base>

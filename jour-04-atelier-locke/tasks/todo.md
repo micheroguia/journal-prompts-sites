@@ -37,15 +37,22 @@ Taille : S = 1 à 2 fichiers, M = 3 à 5 fichiers. Chaque tâche suit aussi la d
 - [x] **DE-06b Accueil, milieu** (M) : aperçu du lookbook, équipe, déroulé d'un rendez-vous, avis
 - [x] **DE-06c Accueil, bas de page** (M) : horaires avec statut en direct (heure de Hambourg, format `18:00 Uhr`), questions fréquentes, dernier appel
   - Vérification commune : contrôle à 360, 768 et 1280 px ; animations coupées avec `prefers-reduced-motion`.
+- [x] **DE-06d Ouverture du haut de page** (S), validée par Romiche le 28.11.2026 : une seule séquence d'environ 1,2 s au chargement, puis plus rien ne bouge
+  - la photo s'ouvre depuis une fine ligne horizontale, comme une coupe aux ciseaux (`clip-path`) ;
+  - le titre monte en même temps (déjà en place) ;
+  - la carte de rendez-vous arrive en dernier : elle glisse avec une légère inclinaison, puis se pose ;
+  - CSS seulement, rien avec `prefers-reduced-motion` ; vérifier que le LCP ne se dégrade pas.
+  - Fichiers : `src/views/Home.astro`, `src/styles/global.css`
+  - Le reste de l'accueil ne change pas (décidé : pas de section en plus).
 
 ### Point d'étape B
-- [ ] Branche envoyée, projet Vercel créé, **lien d'aperçu envoyé à Romiche**
-- [ ] Avis de Romiche sur le design reçu et appliqué avant la phase 3
+- [x] Branche envoyée, projet Vercel créé, **lien d'aperçu envoyé à Romiche** (lien de partage valable jusqu'au 29.11.2026 vers 11 h)
+- [x] Avis de Romiche sur le design reçu et appliqué avant la phase 3 : accueil validé, DE-06d faite
 
 ## Phase 3 : pages métier
 
-- [ ] **DE-07a Prestations et prix** (M) — dépend de 05 : prix par catégorie, durées, prix « à partir de » formatés selon la langue
-- [ ] **DE-07b Planificateur** (M) — dépend de 07a
+- [x] **DE-07a Prestations et prix** (M) — dépend de 05 : prix par catégorie, durées, prix « à partir de » formatés selon la langue
+- [x] **DE-07b Planificateur** (M) — dépend de 07a
   - Fait quand :
     - ajouter ou retirer une prestation met à jour la durée et le prix ;
     - on peut choisir un coiffeur ou une coiffeuse et un créneau ;
@@ -54,12 +61,12 @@ Taille : S = 1 à 2 fichiers, M = 3 à 5 fichiers. Chaque tâche suit aussi la d
     - un double envoi est impossible ;
     - les erreurs s'affichent sous chaque champ.
   - Fichiers : `src/views/Services.astro`, `src/components/Planner.astro`, `src/scripts/planner.ts`
-- [ ] **DE-08 Équipe** (M) — dépend de 05 et 07b : cartes cliquables en entier ; « réserver avec » ouvre le planificateur avec la personne déjà choisie
-- [ ] **DE-09 Lookbook** (M) — dépend de 05 : filtres par style ; visionneuse plein écran (clavier, glissement au doigt, Échap)
-- [ ] **DE-10 Contact** (M) — dépend de 07b : formulaire avec états « envoi », « succès » et « erreur » ; mention RGPD ; carte Google après un clic ; horaires
+- [x] **DE-08 Équipe** (M) — dépend de 05 et 07b : cartes cliquables en entier ; « réserver avec » ouvre le planificateur avec la personne déjà choisie
+- [x] **DE-09 Lookbook** (M) — dépend de 05 : filtres par style ; visionneuse plein écran (clavier, glissement au doigt, Échap)
+- [x] **DE-10 Contact** (M) — dépend de 07b : formulaire avec états « envoi », « succès » et « erreur » ; mention RGPD ; carte Google après un clic ; horaires
 
 ### Point d'étape C
-- [ ] Parcours « page Équipe → planificateur → e-mail prêt » validé dans les deux langues
+- [x] Parcours « page Équipe → planificateur → e-mail prêt » validé dans les deux langues (tests/flows.cjs)
 
 ## Phase 4 : finitions
 

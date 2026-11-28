@@ -1,0 +1,81 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { STYLES } from '../content.config';
+import { useT, href, fill, type Locale } from '../i18n';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const looks = (await getCollection('looks')).sort((a, b) => a.data.order - b.data.order);
+const team = await getCollection('team');
+const teamName = Object.fromEntries(team.map((m) => [m.id, m.data.name]));
+
+// la prestation proposée quand on demande un look
+const serviceFor: Record<(typeof STYLES)[number], string> = { schnitt: 'damenschnitt', farbe: 'balayage', locken: 'damenschnitt', herren: 'herrenschnitt' };
+
+// grande version de chaque photo pour la visionneuse
+const viewer = await Promise.all(looks.map(async (l) => {
+  const big = await getImage({ src: l.data.photo, width: 1200, format: 'webp' });
+  return {
+    src: big.src,
+    alt: l.data.alt[locale],
+    title: l.data.title[locale],
+    by: fill(t.home.lookBy, { name: teamName[l.data.by] ?? '' }),
+    ask: `${href('services', locale)}?s=${serviceFor[l.data.style]}&with=${l.data.by}#planer`,
+  };
+}));
+const usedStyles = STYLES.filter((s) => looks.some((l) => l.data.style === s));
+---
+<Base locale={locale} route="lookbook" title={t.lookbook.metaTitle} description={t.lookbook.metaDescription}>
+  <section class="wrap pt-12 pb-8 lg:pt-20">
+    <h1 class="h-display">{t.lookbook.title}</h1>
+    <p class="mt-6 max-w-[44ch] text-21 text-ink-soft">{t.lookbook.intro}</p>
+    <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label={t.lookbook.filter}>
+      <button type="button" class="choice-btn" data-filter="all" aria-pressed="true">{t.lookbook.all}</button>
+      {usedStyles.map((s) => <button type="button" class="choice-btn" data-filter={s} aria-pressed="false">{t.styles[s]}</button>)}
+    </div>
+  </section>
+
+  <section class="wrap pb-20 lg:pb-28">
+    <ul class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6" data-looks>
+      {looks.map((l, i) => (
+        <li data-style={l.data.style}>
+          <button type="button" class="group block w-full text-left" data-open={i} aria-label={fill(t.lookbook.open, { title: l.data.title[locale] })}>
+            <Picture src={l.data.photo} alt={l.data.alt[locale]} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw" loading={i < 4 ? 'eager' : 'lazy'} class="aspect-[4/5] w-full object-cover transition-opacity group-hover:opacity-90" />
+            <span class="mt-3 block text-18 leading-tight font-bold group-hover:text-gruen">{l.data.title[locale]}</span>
+            <span class="text-16 text-ink-soft">{fill(t.home.lookBy, { name: teamName[l.data.by] ?? '' })}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <dialog id="viewer" class="viewer bg-nacht text-kalk on-dark" closedby="any" aria-label={t.lookbook.title}>
+    <div class="flex h-full flex-col">
+      <div class="flex shrink-0 items-center justify-between px-4 py-3 sm:px-6">
+        <p class="text-16 text-patina" data-v="counter"></p>
+        <button type="button" class="grid h-12 w-12 place-items-center rounded-full border-2 border-kalk/40" data-v="close" autofocus>
+          <Icon name="close" size={24} /><span class="sr-only">{t.lookbook.close}</span>
+        </button>
+      </div>
+      <div class="relative flex min-h-0 flex-1 items-center justify-center px-4 touch-pan-y" data-v="stage">
+        <img data-v="img" alt="" class="max-h-full max-w-full object-contain" />
+        <button type="button" class="absolute top-1/2 left-2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-nacht/70 text-24 sm:left-6" data-v="prev" aria-label={t.lookbook.prev}>‹</button>
+        <button type="button" class="absolute top-1/2 right-2 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-nacht/70 text-24 sm:right-6" data-v="next" aria-label={t.lookbook.next}>›</button>
+      </div>
+      <div class="flex shrink-0 flex-wrap items-center justify-between gap-4 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
+        <div>
+          <p class="text-24 font-bold tracking-[-0.02em]" data-v="title"></p>
+          <p class="text-16 text-patina" data-v="by"></p>
+        </div>
+        <a class="btn btn-primary" data-v="ask" href={href('services', locale)}>{t.lookbook.ask}</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="looks-data" set:html={JSON.stringify({ looks: viewer, counter: t.lookbook.counter })} />
+  <script src="../scripts/lookbook.ts"></script>
+</Base>

@@ -108,6 +108,7 @@ export const getState = () => state;
 export const onChange = (fn: (s: KarteState) => void) => listeners.add(fn);
 
 export function initKarte() {
+  if (data) return; // déjà prête (appelée par app.ts et par les scripts de page)
   const el = document.getElementById('karte-data');
   if (!el?.textContent) return;
   data = JSON.parse(el.textContent) as KarteData;

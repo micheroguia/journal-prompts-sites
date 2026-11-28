@@ -1,0 +1,127 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ServiceRow from '../components/ServiceRow.astro';
+import Terminkarte from '../components/Terminkarte.astro';
+import Field from '../components/Field.astro';
+import MailStatus from '../components/MailStatus.astro';
+import { CATEGORIES } from '../content.config';
+import { useT, href, LOCALE_META, type Locale } from '../i18n';
+import { salon, hours } from '../data/salon';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const services = (await getCollection('services')).sort(byOrder);
+const groups = CATEGORIES.map((c) => ({ c, items: services.filter((s) => s.data.category === c) })).filter((g) => g.items.length);
+const team = (await getCollection('team')).sort(byOrder);
+
+// jours d'ouverture (mardi à samedi), nommés dans la langue de la page
+const intl = LOCALE_META[locale].intl;
+const day = (d: number, weekday: 'long' | 'short') =>
+  new Intl.DateTimeFormat(intl, { weekday, timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + d)));
+const openDays = [2, 3, 4, 5, 6].filter((d) => hours[d]);
+
+const plannerData = {
+  to: salon.email,
+  team: team.map((m) => m.id),
+  t: {
+    greeting: t.form.greeting, intro: t.planner.intro2, thanks: t.form.thanks, subject: t.planner.subject,
+    services: t.card.services, duration: t.card.duration, price: t.card.price, with: t.card.with, when: t.card.when,
+    name: t.form.name, phone: t.planner.phone, note: t.planner.note.replace(/\s*\(.*\)$/, ''), remove: t.planner.remove,
+  },
+};
+---
+<Base locale={locale} route="services" title={t.services.metaTitle} description={t.services.metaDescription}>
+  <section class="wrap pt-12 pb-6 lg:pt-20">
+    <h1 class="h-display max-w-[11ch]">{t.services.title}</h1>
+    <p class="mt-6 max-w-[48ch] text-21 text-ink-soft">{t.home.servicesText}</p>
+    <nav class="mt-8" aria-label={t.services.jump}>
+      <ul class="flex flex-wrap gap-2">
+        {groups.map((g) => <li><a class="inline-flex min-h-11 items-center rounded-full border-2 border-ink/25 px-4 font-bold hover:border-ink" href={`#${g.c}`}>{t.categories[g.c]}</a></li>)}
+        <li><a class="inline-flex min-h-11 items-center rounded-full border-2 border-gruen bg-gruen px-4 font-bold text-kalk hover:bg-gruen-dark" href="#planer">{t.planner.title}</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <section class="wrap pb-12 lg:pb-20" id="preise">
+    {groups.map((g) => (
+      <div id={g.c} class="grid gap-4 border-t-2 border-ink py-8 md:grid-cols-12 md:gap-x-8 lg:py-12">
+        <h2 class="text-48 md:col-span-4">{t.categories[g.c]}</h2>
+        <ul class="border-t border-ink/15 md:col-span-8">
+          {g.items.map((s) => <ServiceRow s={s} locale={locale} />)}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <!-- le planificateur : la carte se remplit pendant qu'on choisit -->
+  <section id="planer" class="border-t-2 border-ink bg-white/35">
+    <div class="wrap grid gap-10 py-16 lg:grid-cols-12 lg:gap-x-8 lg:py-24">
+      <div class="lg:col-span-7">
+        <h2 class="h-section">{t.planner.title}</h2>
+        <p class="mt-6 max-w-[52ch] text-18 text-ink-soft">{t.planner.intro}</p>
+
+        <form id="planer-form" class="mt-10 space-y-10" novalidate data-sending={t.form.sending}>
+          <fieldset>
+            <legend class="text-24 font-bold tracking-[-0.02em]">{t.planner.servicesLegend}</legend>
+            <ul class="mt-3 divide-y divide-ink/15 border-y border-ink/15" data-chosen></ul>
+            <p class="mt-3 text-18 text-ink-soft" data-chosen-empty>{t.card.empty}. <a class="link" href="#preise">{t.planner.choose}</a></p>
+            <p id="leistungen-fehler" class="mt-3 text-16 font-bold text-fehler" tabindex="-1" hidden data-services-error>{t.planner.servicesError} <a class="link" href="#preise">{t.planner.choose}</a></p>
+          </fieldset>
+
+          <fieldset>
+            <legend class="text-24 font-bold tracking-[-0.02em]">{t.planner.withLegend}</legend>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <label class="choice"><input type="radio" name="with" value="" checked /><span>{t.card.anyone}</span></label>
+              {team.map((m) => <label class="choice"><input type="radio" name="with" value={m.id} /><span>{m.data.name}</span></label>)}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="text-24 font-bold tracking-[-0.02em]">{t.planner.whenLegend}</legend>
+            <fieldset class="mt-3">
+              <legend class="text-18 font-bold">{t.planner.days}</legend>
+              <p class="text-16 text-ink-soft">{t.planner.daysHint}</p>
+              <div class="mt-2 flex flex-wrap gap-2">
+                {openDays.map((d) => <label class="choice"><input type="checkbox" name="tag" value={String(d)} data-short={day(d, 'short')} /><span>{day(d, 'long')}</span></label>)}
+              </div>
+            </fieldset>
+            <fieldset class="mt-5">
+              <legend class="text-18 font-bold">{t.planner.daytime}</legend>
+              <div class="mt-2 flex flex-wrap gap-2">
+                <label class="choice"><input type="radio" name="zeit" value="" checked /><span>{t.planner.anytime}</span></label>
+                <label class="choice"><input type="radio" name="zeit" value="morning" data-label={t.planner.morning} /><span>{t.planner.morning}</span></label>
+                <label class="choice"><input type="radio" name="zeit" value="afternoon" data-label={t.planner.afternoon} /><span>{t.planner.afternoon}</span></label>
+                <label class="choice"><input type="radio" name="zeit" value="evening" data-label={t.planner.evening} /><span>{t.planner.evening}</span></label>
+              </div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset class="space-y-5">
+            <legend class="text-24 font-bold tracking-[-0.02em]">{t.planner.contactLegend}</legend>
+            <Field id={`p-name-${locale}`} name="name" label={t.form.name} required requiredLabel={t.form.required} autocomplete="name" error={t.form.nameError} />
+            <Field id={`p-phone-${locale}`} name="phone" type="tel" label={t.planner.phone} required requiredLabel={t.form.required} autocomplete="tel" hint={t.planner.phoneHint} error={t.planner.phoneError} />
+            <Field id={`p-note-${locale}`} name="note" label={t.planner.note} hint={t.planner.noteHint} textarea maxlength={600} />
+          </fieldset>
+
+          <div>
+            <p class="max-w-[60ch] text-16 text-ink-soft">{t.form.privacy} <a class="link" href={href('privacy', locale)}>{t.form.privacyLink}</a>.</p>
+            <button type="submit" class="btn btn-primary mt-5 w-full sm:w-auto">{t.planner.submit}</button>
+            <MailStatus locale={locale} />
+          </div>
+        </form>
+      </div>
+
+      <div class="lg:col-span-4 lg:col-start-9">
+        <div class="lg:sticky lg:top-28">
+          <Terminkarte locale={locale} cta={false} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script type="application/json" id="planner-data" set:html={JSON.stringify(plannerData)} />
+  <script src="../scripts/planner.ts"></script>
+</Base>
