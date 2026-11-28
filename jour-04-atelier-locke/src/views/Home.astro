@@ -1,131 +1,201 @@
 ---
+// Accueil, construit sur le modèle de la référence (SPEC-niveau-reference.md) : bandes qui alternent,
+// grandes photos avec parallaxe douce, fiche posée sur la photo, chiffres, tuiles, avis en carrousel.
+import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Terminkarte from '../components/Terminkarte.astro';
 import ServiceRow from '../components/ServiceRow.astro';
+import MailStatus from '../components/MailStatus.astro';
 import Icon from '../components/Icon.astro';
 import { useT, href, fill, LOCALE_META, type Locale } from '../i18n';
 import { salon, hours, WEEK } from '../data/salon';
-import heroFoto from '../assets/photos/hero-schnitt.jpg';
-import salonFoto from '../assets/photos/salon-licht.jpg';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useT(locale);
+const h = t.home;
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
 
+// toutes les photos, par nom de fichier
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const photo = (name: string) => {
+  const f = files[`../assets/photos/${name}.jpg`];
+  if (!f) throw new Error(`Photo manquante : ${name}`);
+  return f.default;
+};
+
 const featured = (await getCollection('services', (s) => s.data.featured)).sort(byOrder);
-const looks = (await getCollection('looks')).sort(byOrder).slice(0, 4);
+const looks = (await getCollection('looks')).sort(byOrder);
 const team = (await getCollection('team')).sort(byOrder);
 const teamName = Object.fromEntries(team.map((m) => [m.id, m.data.name]));
+const lena = team.find((m) => m.id === 'lena')!;
 const reviews = (await getCollection('reviews')).sort(byOrder);
 const faq = (await getCollection('faq')).sort(byOrder);
 
+const colourLooks = ['balayage', 'wellen-blond', 'lob-wellen', 'bob-blond'].map((id) => looks.find((l) => l.id === id)!).filter(Boolean);
+const newLooks = ['pony-bob', 'bart-fade', 'locken'].map((id) => looks.find((l) => l.id === id)!).filter(Boolean);
+const tilePhotos = ['look-wellen-blond', 'look-herren-tolle', 'styling-hochsteckfrisur'];
+
 const intl = LOCALE_META[locale].intl;
-// 7 janvier 2024 = un dimanche : sert à nommer les jours dans la langue de la page
+const num = (n: { value: number; decimals: number; suffix: string }) =>
+  new Intl.NumberFormat(intl, { minimumFractionDigits: n.decimals, maximumFractionDigits: n.decimals }).format(n.value) + n.suffix;
 const dayName = (d: number) => new Intl.DateTimeFormat(intl, { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2024, 0, 7 + d)));
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(salon.mapsQuery)}`;
-const planHref = `${href('services', locale)}#planer`;
+const services = href('services', locale);
+const planHref = `${services}#planer`;
+const callbackData = { to: salon.email, t: { greeting: t.form.greeting, thanks: t.form.thanks, subject: h.callbackSubject, name: t.form.name, phone: t.planner.phone, time: h.callbackTime } };
 ---
 <Base locale={locale} route="home" title={t.meta.homeTitle} description={t.meta.homeDescription}>
-  <!-- haut de page -->
-  <section class="wrap grid gap-10 pt-8 pb-16 lg:grid-cols-12 lg:items-end lg:gap-x-8 lg:pt-14 lg:pb-28">
-    <div class="lg:col-span-7 lg:pb-4">
-      <h1 class="h-display">
-        {t.home.heroLines.map((line, i) => <span class="hero-line" style={`--i:${i}`}>{line} </span>)}
-      </h1>
-      <p class="mt-6 max-w-[34ch] text-21 text-ink-soft">{t.home.heroText}</p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
-        <a class="btn btn-primary" href={planHref}>{t.cta.plan}</a>
-        <a class="link text-18" href={href('services', locale)}>{t.cta.prices}</a>
-      </div>
-      <p class="mt-7 flex items-center gap-2 text-16 text-ink-soft">
-        <Icon name="clock" size={18} />
-        <span data-status>{t.footer.shortHours}</span>
-      </p>
+  <!-- 1. haut de page pleine largeur -->
+  <section class="on-dark relative isolate overflow-clip bg-nacht text-kalk">
+    <div class="hero-photo absolute inset-0 -z-10" data-parallax>
+      <Picture src={photo('hero-schnitt')} alt={h.heroAlt} formats={['avif', 'webp']} widths={[480, 800, 1100, 1400]} sizes="100vw" quality={62} loading="eager" fetchpriority="high" pictureAttributes={{ class: 'parallax-layer block h-full' }} class="h-full w-full object-cover object-[50%_38%]" />
     </div>
-    <div class="relative lg:col-span-5">
-      <div class="hero-photo">
-        <Picture src={heroFoto} alt={t.home.heroAlt} formats={['avif', 'webp']} widths={[420, 640, 900]} sizes="(min-width: 1024px) 34vw, 100vw" loading="eager" fetchpriority="high" class="aspect-[4/5] w-full object-cover md:aspect-[16/10] lg:aspect-[4/5]" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-nacht/90 via-nacht/45 to-nacht/15 lg:bg-gradient-to-r lg:from-nacht/85 lg:via-nacht/45 lg:to-nacht/5"></div>
+    <div class="wrap grid min-h-[calc(100svh-4rem)] content-end gap-10 pt-28 pb-14 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-12 lg:content-center lg:items-end lg:pb-20">
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-patina">{h.eyebrow}</p>
+        <h1 class="h-display mt-5"><span class="hero-line" style="--i:0">{h.heroBefore} <em>{h.heroItalic}</em>{h.heroAfter}</span></h1>
+        <p class="mt-6 max-w-[36ch] text-21 text-kalk/85">{h.heroText}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-cream" href={planHref}>{t.cta.plan}</a>
+          <a class="btn btn-line" href={href('lookbook', locale)}>{h.toLookbook}</a>
+        </div>
+        <p class="mt-7 flex items-center gap-2 text-16 text-kalk/80"><Icon name="clock" size={18} /><span data-status>{t.footer.shortHours}</span></p>
       </div>
-      <div class="hero-karte absolute bottom-10 -left-28 hidden w-[19rem] lg:block xl:-left-36">
+      <div class="hero-karte hidden lg:col-span-4 lg:col-start-9 lg:block">
         <Terminkarte locale={locale} />
       </div>
     </div>
   </section>
 
-  <!-- le salon -->
-  <section class="wrap grid gap-8 py-16 md:grid-cols-12 md:gap-x-8 lg:py-28">
-    <div class="md:col-span-5">
-      <Picture src={salonFoto} alt={t.home.salonAlt} formats={['avif', 'webp']} widths={[420, 640, 900]} sizes="(min-width: 768px) 38vw, 100vw" class="aspect-[4/5] w-full object-cover" />
+  <!-- 2. la signature : grande photo et fiche posée dessus -->
+  <section class="relative bg-kalk">
+    <div class="relative h-[58svh] min-h-[360px] lg:h-[92vh]" data-parallax>
+      <Picture src={photo('farbe-folien')} alt={h.signatureAlt} formats={['avif', 'webp']} widths={[480, 800, 1100, 1400]} sizes="100vw" quality={62} pictureAttributes={{ class: 'parallax-layer block h-full' }} class="h-full w-full object-cover object-[50%_40%]" />
     </div>
-    <div class="md:col-span-7 md:col-start-6 md:self-center lg:col-span-6 lg:col-start-7">
-      <h2 class="h-section">{t.home.salonTitle}</h2>
-      <p class="mt-6 max-w-[48ch] text-21">{t.home.salonText}</p>
-      <p class="mt-6 text-18 text-ink-soft">{salon.street}, {salon.postalCode} {salon.city}-{salon.district}</p>
+    <div class="wrap relative z-10 -mt-24 lg:pointer-events-none lg:absolute lg:inset-x-0 lg:top-0 lg:mt-0 lg:flex lg:h-[92vh] lg:items-center">
+      <div class="bg-kalk p-6 shadow-[0_30px_60px_-30px_rgb(23_34_30/.5)] sm:p-10 lg:pointer-events-auto lg:max-w-[31rem]" data-reveal>
+        <p class="eyebrow text-gruen">{h.signatureEyebrow}</p>
+        <h2 class="mt-3 text-36 lg:text-48">{h.signatureTitle}</h2>
+        <p class="mt-4 text-18 text-ink-soft">{h.signatureText}</p>
+        <dl class="mt-6 grid grid-cols-2 gap-x-6 border-t border-ink/15">
+          {h.signatureFacts.map((f) => (
+            <div class="border-b border-ink/15 py-3"><dt class="eyebrow text-ink-soft">{f.k}</dt><dd class="mt-1 text-18 font-bold">{f.v}</dd></div>
+          ))}
+        </dl>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={`${services}?s=balayage#planer`}>{h.signatureCta}</a>
+          <a class="btn btn-line" href={href('lookbook', locale)}>{h.signatureMore}</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap pt-6 pb-16 lg:pt-8 lg:pb-24">
+      <ul class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        {colourLooks.map((l) => (
+          <li data-reveal-img><Picture src={l.data.photo} alt={l.data.alt[locale]} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 768px) 23vw, 46vw" pictureAttributes={{ class: 'block' }} class="aspect-[4/3] w-full object-cover" /></li>
+        ))}
+      </ul>
+      <p class="mt-3 text-14 text-ink-soft">{h.signatureNote}</p>
     </div>
   </section>
 
-  <!-- prestations phares, à poser sur la carte -->
-  <section class="wrap py-16 lg:py-28" aria-labelledby="leistungen-titel">
-    <div class="grid gap-6 lg:grid-cols-12 lg:gap-x-8">
-      <h2 id="leistungen-titel" class="h-section lg:col-span-6">{t.home.servicesTitle}</h2>
-      <p class="max-w-[44ch] text-18 text-ink-soft lg:col-span-5 lg:col-start-8 lg:self-end">{t.home.servicesText}</p>
+  <!-- 3. nouveautés du lookbook -->
+  <section class="cv bg-nebel py-16 lg:py-24">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+        <h2 class="h-section">{h.newTitle}</h2>
+        <a class="link text-18" href={href('lookbook', locale)}>{h.allLooks}</a>
+      </div>
+      <ul class="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-3">
+        {newLooks.map((l) => (
+          <li>
+            <a class="group block" href={href('lookbook', locale)}>
+              <div data-reveal-img><Picture src={l.data.photo} alt={l.data.alt[locale]} formats={['avif', 'webp']} widths={[360, 560, 760]} sizes="(min-width: 640px) 31vw, 100vw" pictureAttributes={{ class: 'block' }} class="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /></div>
+              <span class="mt-4 block font-serif text-24 group-hover:text-gruen">{l.data.title[locale]}</span>
+              <span class="mt-1 block text-16 text-ink-soft">{fill(h.lookBy, { name: teamName[l.data.by] ?? '' })}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-    <ul class="mt-10 border-t border-ink/15">
-      {featured.map((s) => <ServiceRow s={s} locale={locale} />)}
-    </ul>
-    <a class="link mt-8 inline-block text-18" href={href('services', locale)}>{t.home.allServices}</a>
   </section>
 
-  <!-- lookbook -->
-  <section class="wrap py-16 lg:py-28">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 class="h-section">{t.home.lookbookTitle}</h2>
-      <a class="link text-18" href={href('lookbook', locale)}>{t.home.allLooks}</a>
+  <!-- 4. la fondatrice -->
+  <section class="cv wrap grid gap-10 py-16 md:grid-cols-12 md:items-center md:gap-x-10 lg:py-28">
+    <div class="bg-nebel p-4 md:col-span-5 lg:p-6" data-reveal-img>
+      <Picture src={lena.data.photo} alt={lena.data.alt[locale]} formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 768px) 38vw, 100vw" pictureAttributes={{ class: 'block' }} class="aspect-[4/5] w-full object-cover" />
     </div>
-    <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 lg:gap-x-6">
-      {looks.map((l, i) => (
-        <li class={i % 2 ? 'md:mt-12 lg:mt-20' : ''}>
-          <figure>
-            <Picture src={l.data.photo} alt={l.data.alt[locale]} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 768px) 22vw, 46vw" class="aspect-[4/5] w-full object-cover" />
-            <figcaption class="mt-3 leading-tight">
-              <span class="block text-18 font-bold">{l.data.title[locale]}</span>
-              <span class="text-16 text-ink-soft">{fill(t.home.lookBy, { name: teamName[l.data.by] ?? '' })}</span>
-            </figcaption>
-          </figure>
-        </li>
-      ))}
-    </ul>
+    <div class="md:col-span-6 md:col-start-7" data-reveal>
+      <h2 class="text-48 lg:text-72">{h.lenaTitle}</h2>
+      <p class="eyebrow mt-4 text-gruen">{h.lenaEyebrow}</p>
+      <p class="mt-6 max-w-[52ch] text-18">{h.lenaText}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={`${services}?with=lena#planer`}>{h.lenaBook}</a>
+        <a class="btn btn-line" href={href('team', locale)}>{h.allTeam}</a>
+      </div>
+    </div>
   </section>
 
-  <!-- l'équipe -->
-  <section class="wrap py-16 lg:py-28">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <h2 class="h-section max-w-[16ch]">{t.home.teamTitle}</h2>
-      <a class="link text-18" href={href('team', locale)}>{t.home.allTeam}</a>
+  <!-- 5. les chiffres -->
+  <section class="cv on-dark bg-nacht py-16 text-kalk lg:py-24" style="--cv-h:480px">
+    <div class="wrap">
+      <h2 class="h-section h-section-center" data-reveal>{h.numbersTitle}</h2>
+      <dl class="mt-12 grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-kalk/20">
+        {h.numbers.map((n) => (
+          <div class="flex flex-col-reverse items-center px-4 text-center" data-reveal>
+            <dt class="eyebrow mt-3 max-w-[18ch] tracking-[.08em] text-patina hyphens-auto [overflow-wrap:anywhere] sm:tracking-[.18em]">{n.label}</dt>
+            <dd class="font-serif text-48 leading-none lg:text-72" data-count={n.value} data-decimals={n.decimals} data-suffix={n.suffix}>{num(n)}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
-    <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 lg:gap-x-6">
-      {team.map((m) => (
-        <li>
-          <a class="group block" href={`${href('team', locale)}#${m.id}`}>
-            <Picture src={m.data.photo} alt={m.data.alt[locale]} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 768px) 22vw, 46vw" class="aspect-[4/5] w-full object-cover" />
-            <span class="mt-3 block text-21 font-bold leading-tight group-hover:text-gruen">{m.data.name}</span>
-            <span class="block text-16 leading-snug text-ink-soft">{m.data.role[locale]}</span>
+  </section>
+
+  <!-- 6. tuiles photo -->
+  <section class="cv wrap py-16 lg:py-24">
+    <ul class="grid gap-4 md:grid-cols-3 md:gap-6">
+      {h.tiles.map((tile, i) => (
+        <li data-reveal>
+          <a class="group relative block overflow-clip" href={`${services}#${tile.anchor}`}>
+            <Picture src={photo(tilePhotos[i])} alt={h.tileAlts[i]} formats={['avif', 'webp']} widths={[360, 560, 760]} sizes="(min-width: 768px) 31vw, 100vw" pictureAttributes={{ class: 'block' }} class="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105 md:aspect-[3/4]" />
+            <span class="absolute inset-0 bg-gradient-to-t from-nacht/85 via-nacht/15 to-transparent"></span>
+            <span class="absolute inset-x-0 bottom-0 p-6 text-kalk">
+              <span class="eyebrow block text-kalk/85">{tile.eyebrow}</span>
+              <span class="mt-2 block font-serif text-48 leading-none">{tile.title}</span>
+            </span>
           </a>
         </li>
       ))}
     </ul>
   </section>
 
-  <!-- le déroulé d'un rendez-vous : une vraie suite, donc numérotée -->
-  <section class="wrap py-16 lg:py-28">
-    <h2 class="h-section max-w-[14ch]">{t.home.stepsTitle}</h2>
+  <!-- 7. prestations phares et carte de rendez-vous -->
+  <section class="cv bg-nebel py-16 lg:py-24" aria-labelledby="leistungen-titel">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-x-10">
+      <div class="lg:col-span-8">
+        <h2 id="leistungen-titel" class="h-section" data-reveal>{h.servicesTitle}</h2>
+        <p class="mt-4 max-w-[52ch] text-18 text-ink-soft">{h.servicesText}</p>
+        <ul class="mt-8 border-t border-ink/15">
+          {featured.map((s) => <ServiceRow s={s} locale={locale} />)}
+        </ul>
+        <a class="link mt-8 inline-block text-18" href={services}>{h.allServices}</a>
+      </div>
+      <div class="hidden lg:col-span-4 lg:block">
+        <div class="sticky top-28"><Terminkarte locale={locale} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. le déroulé d'un rendez-vous : une vraie suite, donc numérotée -->
+  <section class="cv wrap py-16 lg:py-28" style="--cv-h:560px">
+    <h2 class="h-section h-section-center" data-reveal>{h.stepsTitle}</h2>
     <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-      {t.home.steps.map((s, i) => (
-        <li class="border-t-2 border-ink pt-5">
-          <span class="block text-72 leading-none font-bold tracking-[-0.04em] text-gruen" aria-hidden="true">{i + 1}</span>
+      {h.steps.map((s, i) => (
+        <li class="border-t border-ink pt-5" data-reveal>
+          <span class="block font-serif text-48 leading-none text-gruen" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3 class="mt-4 text-24">{s.title}</h3>
           <p class="mt-2 text-18 text-ink-soft">{s.text}</p>
         </li>
@@ -133,56 +203,115 @@ const planHref = `${href('services', locale)}#planer`;
     </ol>
   </section>
 
-  <!-- avis -->
-  <section class="wrap py-16 lg:py-28">
-    <h2 class="h-section max-w-[16ch]">{t.home.reviewsTitle}</h2>
-    <ul class="mt-10 grid gap-10 lg:grid-cols-3 lg:gap-8">
-      {reviews.map((r) => (
-        <li>
+  <!-- 9. avis en carrousel -->
+  <section class="cv bg-nebel py-16 lg:py-24">
+    <div class="wrap">
+      <h2 class="h-section h-section-center" data-reveal>{h.reviewsTitle}</h2>
+      <div class="mx-auto mt-10 max-w-3xl" data-reviews>
+        <div class="reviews-track grid gap-6">
+          {reviews.map((r, i) => (
+            <figure class="review bg-kalk p-8 text-center sm:p-12" data-review={i}>
+              <span class="block font-serif text-72 leading-[.6] text-gruen" aria-hidden="true">“</span>
+              <blockquote class="mt-4 font-serif text-24 leading-snug italic lg:text-36"><p>{r.data.quote[locale]}</p></blockquote>
+              <figcaption class="eyebrow mt-6 text-ink-soft">{r.data.name} | {r.data.service[locale]}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="reviews-nav mt-6 hidden items-center justify-center gap-4">
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full border-2 border-ink text-24 leading-none" data-review-prev aria-label={h.reviewPrev}>‹</button>
+          <div class="flex gap-1">
+            {reviews.map((_, i) => (
+              <button type="button" class="grid h-11 w-8 place-items-center" data-review-dot={i} aria-label={fill(h.reviewDot, { n: i + 1, total: reviews.length })} aria-current={i === 0 ? 'true' : undefined}><span class="h-2.5 w-2.5 rounded-full border-2 border-ink"></span></button>
+            ))}
+          </div>
+          <button type="button" class="grid h-11 w-11 place-items-center rounded-full border-2 border-ink text-24 leading-none" data-review-next aria-label={h.reviewNext}>›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. le salon en photos -->
+  <section class="cv wrap py-16 lg:py-24">
+    <div class="text-center" data-reveal>
+      <h2 class="h-section">{h.salonTitle}</h2>
+      <p class="mx-auto mt-4 max-w-[46ch] text-18 text-ink-soft">{h.salonText}</p>
+    </div>
+    <ul class="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+      {h.salonShots.map((s, i) => (
+        <li class={i % 2 ? 'lg:mt-16' : ''}>
           <figure>
-            <blockquote class="text-24 leading-snug italic"><p><q>{r.data.quote[locale]}</q></p></blockquote>
-            <figcaption class="mt-4 text-16"><span class="font-bold">{r.data.name}</span>, <span class="text-ink-soft">{r.data.service[locale]}</span></figcaption>
+            <div data-reveal-img><Picture src={photo(s.photo)} alt={s.alt} formats={['avif', 'webp']} widths={[320, 480, 640]} sizes="(min-width: 1024px) 23vw, 46vw" pictureAttributes={{ class: 'block' }} class="aspect-[4/5] w-full object-cover" /></div>
+            <figcaption class="mt-2 text-14 text-ink-soft">{s.caption}</figcaption>
           </figure>
         </li>
       ))}
     </ul>
   </section>
 
-  <!-- horaires et adresse -->
-  <section id="oeffnungszeiten" class="on-dark bg-nacht text-kalk">
-    <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-x-8 lg:py-28">
-      <div class="md:col-span-6">
-        <h2 class="h-section">{t.home.hoursTitle}</h2>
-        <p class="mt-6 text-21 text-patina" data-status>{t.footer.shortHours}</p>
-        <table class="mt-8 w-full max-w-md text-18">
+  <!-- 11. bandeau d'appel -->
+  <section class="cv border-y border-ink/15" style="--cv-h:200px">
+    <div class="wrap flex flex-col items-center gap-6 py-12 text-center md:flex-row md:justify-center md:gap-10" data-reveal>
+      <p class="font-serif text-24 lg:text-36"><em>{h.ctaItalic}</em> {h.ctaText}</p>
+      <a class="btn btn-primary" href={`${services}?s=brautstyling#planer`}>{h.ctaButton}</a>
+    </div>
+  </section>
+
+  <!-- 12. horaires, adresse et demande de rappel -->
+  <section id="oeffnungszeiten" class="cv on-dark bg-nacht text-kalk" style="--cv-h:1000px">
+    <div class="wrap grid gap-14 py-16 md:grid-cols-12 md:gap-x-10 lg:py-24">
+      <div class="md:col-span-6 lg:col-span-5" data-reveal>
+        <h2 class="h-section">{h.hoursTitle}</h2>
+        <p class="mt-5 text-21 text-patina" data-status>{t.footer.shortHours}</p>
+        <table class="mt-6 w-full text-18">
           <tbody>
             {WEEK.map((d) => {
-              const h = hours[d];
+              const o = hours[d];
               return (
                 <tr data-day={d} class="border-b border-kalk/15 data-[today=true]:font-bold data-[today=true]:text-patina">
                   <th scope="row" class="py-3 text-left font-normal">{dayName(d)}<span data-today-label></span></th>
-                  <td class="py-3 text-right tabular-nums">{h ? fill(t.status.time, { time: `${h.open}–${h.close}` }) : t.home.closed}</td>
+                  <td class="py-3 text-right tabular-nums">{o ? fill(t.status.time, { time: `${o.open}–${o.close}` }) : h.closed}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
-      </div>
-      <div class="md:col-span-6 md:col-start-7 md:self-end lg:col-span-5 lg:col-start-8">
-        <h3 class="text-36">{t.home.addressTitle}</h3>
-        <address class="mt-4 text-21 not-italic">{salon.name}<br />{salon.street}<br />{salon.postalCode} {salon.city}-{salon.district}</address>
-        <ul class="mt-5 space-y-2 text-18">
+        <address class="mt-8 text-18 not-italic">{salon.street}, {salon.postalCode} {salon.city}-{salon.district}</address>
+        <ul class="mt-3 space-y-2 text-18">
           <li class="flex items-center gap-3"><Icon name="phone" size={18} /><a class="link" href={`tel:${salon.phone}`}>{salon.phoneDisplay}</a></li>
-          <li class="flex items-center gap-3"><Icon name="mail" size={18} /><a class="link break-all" href={`mailto:${salon.email}`}>{salon.email}</a></li>
+          <li class="flex items-center gap-3"><Icon name="pin" size={18} /><a class="link" href={mapsUrl} target="_blank" rel="noopener">{h.route}<span class="sr-only"> ({h.routeNote})</span></a></li>
         </ul>
-        <a class="btn btn-line mt-8" href={mapsUrl} target="_blank" rel="noopener"><Icon name="pin" size={20} />{t.home.route}<span class="sr-only"> ({t.home.routeNote})</span></a>
+      </div>
+      <div class="md:col-span-6 lg:col-span-6 lg:col-start-7" data-reveal>
+        <h2 class="h-section">{h.callbackTitle}</h2>
+        <p class="mt-5 max-w-[44ch] text-18 text-kalk/80">{h.callbackText}</p>
+        <form id="rueckruf-form" class="mt-8 space-y-6" novalidate data-sending={t.form.sending}>
+          <div>
+            <label for={`r-name-${locale}`} class="eyebrow block text-patina">{t.form.name}</label>
+            <input id={`r-name-${locale}`} name="name" class="input-line" required maxlength="120" autocomplete="name" data-error={`r-name-${locale}-error`} />
+            <p id={`r-name-${locale}-error`} class="field-error mt-2 text-16 font-bold text-[#f0a08f]">{t.form.nameError}</p>
+          </div>
+          <div>
+            <label for={`r-phone-${locale}`} class="eyebrow block text-patina">{t.planner.phone}</label>
+            <input id={`r-phone-${locale}`} name="phone" type="tel" class="input-line" required maxlength="40" autocomplete="tel" data-error={`r-phone-${locale}-error`} />
+            <p id={`r-phone-${locale}-error`} class="field-error mt-2 text-16 font-bold text-[#f0a08f]">{t.planner.phoneError}</p>
+          </div>
+          <div>
+            <label for={`r-time-${locale}`} class="eyebrow block text-patina">{h.callbackTime}</label>
+            <select id={`r-time-${locale}`} name="time" class="input-line">
+              {h.callbackTimes.map((o) => <option>{o}</option>)}
+            </select>
+          </div>
+          <p class="max-w-[60ch] text-16 text-kalk/75">{t.form.privacy} <a class="link" href={href('privacy', locale)}>{t.form.privacyLink}</a>.</p>
+          <button type="submit" class="btn btn-cream w-full sm:w-auto">{h.callbackSubmit}</button>
+          <div class="text-ink"><MailStatus locale={locale} /></div>
+        </form>
       </div>
     </div>
   </section>
 
-  <!-- questions fréquentes -->
-  <section class="wrap grid gap-10 py-16 lg:grid-cols-12 lg:gap-x-8 lg:py-28">
-    <h2 class="h-section lg:col-span-4">{t.home.faqTitle}</h2>
+  <!-- 13. questions fréquentes -->
+  <section class="cv wrap grid gap-10 py-16 lg:grid-cols-12 lg:gap-x-8 lg:py-24" style="--cv-h:600px">
+    <h2 class="h-section lg:col-span-4" data-reveal>{h.faqTitle}</h2>
     <div class="border-t border-ink/15 lg:col-span-7 lg:col-start-6">
       {faq.map((f) => (
         <details class="faq border-b border-ink/15">
@@ -196,14 +325,6 @@ const planHref = `${href('services', locale)}#planer`;
     </div>
   </section>
 
-  <!-- dernier appel -->
-  <section class="wrap grid gap-10 pt-8 pb-24 md:grid-cols-12 md:items-center md:gap-x-8 lg:pb-32">
-    <div class="md:col-span-6">
-      <h2 class="h-display">{t.home.finalTitle}</h2>
-      <p class="mt-6 max-w-[40ch] text-21 text-ink-soft">{t.home.finalText}</p>
-    </div>
-    <div class="md:col-span-6 md:col-start-7 lg:col-span-5 lg:col-start-8">
-      <Terminkarte locale={locale} class="max-w-md" />
-    </div>
-  </section>
+  <script type="application/json" id="callback-data" set:html={JSON.stringify(callbackData)} />
+  <script src="../scripts/home.ts"></script>
 </Base>

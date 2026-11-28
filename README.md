@@ -16,6 +16,7 @@ Pour chaque jour, vous trouverez :
 | 01 | [Romiche et Père](jour-01-romiche-et-pere/) | Restaurant camerounais, livraison dans 5 villes | [romiche-et-pere.vercel.app](https://romiche-et-pere.vercel.app) | [PROMPTS.md](jour-01-romiche-et-pere/PROMPTS.md) |
 | 02 | [Romiche & Père, version pro](jour-02-romiche-pro/) | Le même restaurant, refait avec des règles de pro (téléphone d'abord, 2 polices, 3 couleurs) | [romiche-pro.vercel.app](https://romiche-pro.vercel.app) | [PROMPTS.md](jour-02-romiche-pro/PROMPTS.md) |
 | 03 | [Romiche & Père, édition signature](jour-03-romiche-signature/) | Inspiré de mes expériences passées, échecs comme succès : le modèle de base des sites suivants | [romiche-signature.vercel.app](https://romiche-signature.vercel.app) | [PROMPTS.md](jour-03-romiche-signature/PROMPTS.md) |
+| 04 | [Atelier Locke](jour-04-atelier-locke/) | Salon de coiffure à Hambourg, en allemand et en anglais, avec un planificateur de rendez-vous et des apparitions au défilement | [atelier-locke.vercel.app](https://atelier-locke.vercel.app) | [PROMPTS.md](jour-04-atelier-locke/PROMPTS.md) |
 
 ## Ma méthode de prompt
 

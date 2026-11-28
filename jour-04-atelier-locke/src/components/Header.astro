@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { useT, href, NAV, LOCALES, LOCALE_META, type Locale, type RouteKey } from '../i18n';
+import { salon } from '../data/salon';
 interface Props { locale: Locale; route: RouteKey | null; alternates: Record<Locale, string> }
 const { locale, route, alternates } = Astro.props;
 const t = useT(locale);
@@ -8,7 +9,7 @@ const planHref = `${href('services', locale)}#planer`;
 ---
 <header class="sticky top-0 z-30 border-b border-ink/10 bg-kalk/95 backdrop-blur-sm">
   <div class="wrap flex h-16 items-center gap-6 lg:h-20">
-    <a href={href('home', locale)} class="text-24 font-bold tracking-[-0.03em] whitespace-nowrap" aria-label={t.nav.homeLink}>Atelier Locke</a>
+    <a href={href('home', locale)} class="font-serif text-24 whitespace-nowrap" aria-label={t.nav.homeLink}>Atelier Locke</a>
 
     <nav aria-label={t.nav.main} class="ml-auto hidden lg:block">
       <ul class="flex items-center gap-7">
@@ -24,6 +25,7 @@ const planHref = `${href('services', locale)}#planer`;
       ))}
     </ul>
 
+    <a class="hidden text-16 font-bold whitespace-nowrap hover:text-gruen xl:inline" href={`tel:${salon.phone}`}>{salon.phoneDisplay}</a>
     <a class="btn btn-primary hidden lg:inline-flex" href={planHref}>
       {t.cta.plan}
       <span class="hidden min-w-6 rounded-full bg-blond px-1.5 text-center text-14 leading-6 text-ink" data-karte-count aria-hidden="true"></span>
@@ -39,7 +41,7 @@ const planHref = `${href('services', locale)}#planer`;
 <dialog id="menu" class="menu bg-kalk text-ink" aria-label={t.nav.main}>
   <div class="flex h-full flex-col">
     <div class="wrap flex h-16 shrink-0 items-center justify-between">
-      <a href={href('home', locale)} class="text-24 font-bold tracking-[-0.03em]">Atelier Locke</a>
+      <a href={href('home', locale)} class="font-serif text-24">Atelier Locke</a>
       <button type="button" class="-mr-2 grid h-12 w-12 place-items-center" data-menu-close>
         <Icon name="close" size={26} />
         <span class="sr-only">{t.nav.close}</span>
@@ -48,7 +50,7 @@ const planHref = `${href('services', locale)}#planer`;
     <nav class="wrap mt-6" aria-label={t.nav.main}>
       <ul class="space-y-1">
         {(['home', ...NAV] as RouteKey[]).map((key) => (
-          <li><a href={href(key, locale)} class="block py-2 text-48 font-bold tracking-[-0.035em] aria-[current=page]:text-gruen" aria-current={route === key ? 'page' : undefined}>{t.nav[key as keyof typeof t.nav]}</a></li>
+          <li><a href={href(key, locale)} class="block py-2 font-serif text-48 aria-[current=page]:text-gruen" aria-current={route === key ? 'page' : undefined}>{t.nav[key as keyof typeof t.nav]}</a></li>
         ))}
       </ul>
     </nav>

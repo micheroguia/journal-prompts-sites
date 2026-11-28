@@ -17,6 +17,10 @@ const PAGES = ['/', '/leistungen', '/team', '/lookbook', '/kontakt', '/impressum
     const page = await (await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })).newPage();
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
+      // les sections en content-visibility: auto ne sont peintes qu'à l'écran et axe se tromperait sur
+      // leurs couleurs de fond : pour l'audit seulement, on les affiche toutes (en restant en haut de page,
+      // pour que l'en-tête fixe ne recouvre rien)
+      await page.addStyleTag({ content: '.cv { content-visibility: visible !important; }' });
       await page.addScriptTag({ content: axeSource });
       const res = await page.evaluate(() => window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }));
       for (const v of res.violations) {

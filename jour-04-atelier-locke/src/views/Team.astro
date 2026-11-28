@@ -12,21 +12,21 @@ const planHref = (id: string) => `${href('services', locale)}?with=${id}#planer`
 ---
 <Base locale={locale} route="team" title={t.team.metaTitle} description={t.team.metaDescription}>
   <section class="wrap pt-12 pb-8 lg:pt-20">
-    <h1 class="h-display">{t.team.title}</h1>
+    <h1 class="h-display" data-reveal>{t.team.title}</h1>
     <p class="mt-6 max-w-[44ch] text-21 text-ink-soft">{t.team.intro}</p>
   </section>
 
   <section class="wrap pb-20 lg:pb-28">
     {team.map((m, i) => (
-      <article id={m.id} class="grid gap-6 border-t-2 border-ink py-10 md:grid-cols-12 md:gap-x-8 lg:py-16">
-        <div class={`md:col-span-5 ${i % 2 ? 'md:order-2 md:col-start-8' : ''}`}>
-          <Picture src={m.data.photo} alt={m.data.alt[locale]} formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 768px) 40vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} class="aspect-[4/5] w-full object-cover" />
+      <article id={m.id} class="grid gap-6 border-t border-ink/30 py-10 md:grid-cols-12 md:gap-x-8 lg:py-16">
+        <div class={`md:col-span-5 ${i % 2 ? 'md:order-2 md:col-start-8' : ''}`} data-reveal-img>
+          <Picture src={m.data.photo} alt={m.data.alt[locale]} formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 768px) 40vw, 100vw" loading={i === 0 ? 'eager' : 'lazy'} pictureAttributes={{ class: 'block' }} class="aspect-[4/5] w-full object-cover" />
         </div>
-        <div class={`md:col-span-6 md:self-center ${i % 2 ? 'md:order-1 md:col-start-1' : 'md:col-start-7'}`}>
+        <div class={`md:col-span-6 md:self-center ${i % 2 ? 'md:order-1 md:col-start-1' : 'md:col-start-7'}`} data-reveal>
           <h2 class="text-48 lg:text-72">{m.data.name}</h2>
-          <p class="mt-3 text-21 font-bold text-gruen">{m.data.role[locale]}</p>
+          <p class="eyebrow mt-4 text-gruen">{m.data.role[locale]}</p>
           <p class="mt-5 max-w-[52ch] text-18">{m.data.bio[locale]}</p>
-          <h3 class="mt-6 text-18 tracking-normal">{t.team.focus}</h3>
+          <h3 class="eyebrow mt-6 font-sans text-ink-soft">{t.team.focus}</h3>
           <ul class="mt-2 flex flex-wrap gap-2">
             {m.data.categories.map((c) => <li class="rounded-full bg-patina/60 px-3 py-1 text-16 font-bold">{t.categories[c]}</li>)}
           </ul>

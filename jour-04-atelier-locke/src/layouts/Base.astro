@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import carlito400 from '@fontsource/carlito/files/carlito-latin-400-normal.woff2?url';
+import bodoni400 from '@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2?url';
 import { getCollection } from 'astro:content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -74,6 +75,7 @@ const jsonLd = {
     {route && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(ROUTES[route][l])} />)}
     {route && <link rel="alternate" hreflang="x-default" href={abs(ROUTES[route][DEFAULT_LOCALE])} />}
     <link rel="preload" href={carlito400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodoni400} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#eef0eb" />
     <meta property="og:type" content="website" />

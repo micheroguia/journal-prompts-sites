@@ -1,0 +1,16 @@
+---
+// Sceau « Meisterbetrieb » dessiné pour le site (aucune image externe)
+import type { Locale } from '../i18n';
+interface Props { locale: Locale; class?: string }
+const { locale, class: cls = '' } = Astro.props;
+const [line1, line2, label] = locale === 'de' ? ['Meister', 'BETRIEB', 'Meisterbetrieb'] : ['Master', 'SALON', 'Master salon'];
+const ring = (locale === 'de' ? 'Atelier Locke · Hamburg · seit 2019 · ' : 'Atelier Locke · Hamburg · since 2019 · ').toUpperCase();
+---
+<svg class={cls} viewBox="0 0 120 120" role="img" aria-label={label}>
+  <defs><path id={`ring-${locale}`} d="M60 60 m-45 0 a45 45 0 1 1 90 0 a45 45 0 1 1 -90 0" /></defs>
+  <circle cx="60" cy="60" r="58" fill="none" stroke="currentColor" stroke-width="2" />
+  <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1" />
+  <text font-size="8.6" letter-spacing="1.9" fill="currentColor" font-family="Carlito, Calibri, sans-serif" font-weight="700"><textPath href={`#ring-${locale}`}>{ring}</textPath></text>
+  <text x="60" y="60" text-anchor="middle" font-size="15" fill="currentColor" font-family="'Bodoni Moda', Georgia, serif" font-style="italic">{line1}</text>
+  <text x="60" y="75" text-anchor="middle" font-size="8.5" letter-spacing="2" fill="currentColor" font-family="Carlito, Calibri, sans-serif" font-weight="700">{line2}</text>
+</svg>

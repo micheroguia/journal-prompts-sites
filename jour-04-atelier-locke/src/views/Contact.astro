@@ -20,14 +20,14 @@ const contactData = {
 ---
 <Base locale={locale} route="contact" title={t.contact.metaTitle} description={t.contact.metaDescription}>
   <section class="wrap pt-12 pb-10 lg:pt-20">
-    <h1 class="h-display">{t.contact.title}</h1>
+    <h1 class="h-display" data-reveal>{t.contact.title}</h1>
     <p class="mt-6 max-w-[46ch] text-21 text-ink-soft">{t.contact.intro}</p>
     <a class="btn btn-primary mt-8" href={`${href('services', locale)}#planer`}>{t.contact.planCta}</a>
   </section>
 
   <!-- les moyens de contact, cliquables en entier -->
   <section class="wrap pb-16">
-    <ul class="grid gap-4 md:grid-cols-3 md:gap-6">
+    <ul class="grid gap-4 md:grid-cols-3 md:gap-6" data-reveal>
       <li>
         <a class="group flex h-full flex-col rounded-[14px] border-2 border-ink/15 p-6 hover:border-gruen" href={`tel:${salon.phone}`}>
           <Icon name="phone" size={26} class="text-gruen" />
@@ -90,7 +90,7 @@ const contactData = {
 
   <!-- une question -->
   <section class="wrap grid gap-10 py-16 md:grid-cols-12 md:gap-x-8 lg:py-24">
-    <div class="md:col-span-5">
+    <div class="md:col-span-5" data-reveal>
       <h2 class="h-section">{t.contact.questionTitle}</h2>
       <p class="mt-6 max-w-[40ch] text-18 text-ink-soft">{t.contact.questionIntro}</p>
     </div>

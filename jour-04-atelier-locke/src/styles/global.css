@@ -4,8 +4,11 @@
 @import "@fontsource/carlito/latin-400.css";
 @import "@fontsource/carlito/latin-700.css";
 @import "@fontsource/carlito/latin-400-italic.css";
-@import "@fontsource/carlito/latin-ext-400.css";
-@import "@fontsource/carlito/latin-ext-700.css";
+/* pas de latin-ext tant que la troisième langue n'est pas choisie : 161 Ko pour la seule lettre « ı »
+   de « Yılmaz », que la police de secours affiche très bien */
+/* exception validée par Romiche pour ce site : une serif pour les titres (Bodoni Moda, OFL), latin seulement */
+@import "@fontsource/bodoni-moda/latin-400.css";
+@import "@fontsource/bodoni-moda/latin-400-italic.css";
 
 /* Les variables du site : jamais de couleur, de police ni de taille écrite en dur dans un composant */
 @theme {
@@ -19,9 +22,11 @@
   --color-blond: #e4d1ab;       /* nuance 9.3 : la carte de rendez-vous */
   --color-nacht: #17221e;       /* sections sombres */
   --color-fehler: #9b2c1f;      /* erreurs de formulaire (contraste AA sur Kalk) */
+  --color-nebel: #e2e6e0;       /* brume de l'Alster : bandes gris clair et pied de page */
 
-  /* police : Carlito partout, Calibri comme secours (mêmes dimensions) */
+  /* polices : Carlito pour le texte (Calibri en secours, mêmes dimensions), Bodoni Moda pour les titres */
   --font-sans: "Carlito", Calibri, "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
 
   /* échelle classique (Elements of Typographic Style) */
   --text-14: 0.875rem;
@@ -46,8 +51,9 @@
     line-height: 1.5;
     overflow-x: clip;
   }
-  h1, h2, h3 { font-weight: 700; letter-spacing: -0.035em; line-height: .92; text-wrap: balance; }
-  p { text-wrap: pretty; }
+  /* pas de text-wrap: balance : mesuré à 700 ms de blocage sur téléphone (Lighthouse), pour un gain minime */
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.015em; line-height: 1.02; }
+  h1 em, h2 em, h3 em { font-style: italic; }
   :lang(de) p, :lang(de) li, :lang(de) dd { hyphens: auto; }
   :focus-visible { outline: 3px solid var(--color-gruen); outline-offset: 3px; border-radius: 4px; }
   .on-dark :focus-visible { outline-color: var(--color-patina); }
@@ -62,20 +68,27 @@
   .grid { grid-template-columns: minmax(0, 1fr); }
 
   /* titres */
-  .h-display { font-size: var(--text-display); letter-spacing: -0.045em; line-height: .88; }
-  .h-section { font-size: var(--text-48); }
-  @media (min-width: 64rem) { .h-section { font-size: var(--text-72); } }
+  .h-display { font-size: var(--text-display); letter-spacing: -0.03em; line-height: .95; }
+  .h-section { font-size: var(--text-36); }
+  @media (min-width: 64rem) { .h-section { font-size: var(--text-48); } }
+  .h-section-center { @apply mx-auto max-w-[22ch] text-center; }
 
-  /* boutons en pilule */
+  /* petite ligne d'annonce au-dessus ou au-dessous d'un titre, comme la référence */
+  .eyebrow { @apply font-sans font-bold uppercase; font-size: var(--text-14); letter-spacing: .18em; line-height: 1.4; }
+
+  /* boutons rectangulaires, texte en capitales espacées */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 font-bold whitespace-nowrap transition-colors;
+    @apply inline-flex items-center justify-center gap-2 px-6 font-bold whitespace-nowrap uppercase transition-colors;
     min-height: 48px;
-    font-size: var(--text-18);
+    font-size: var(--text-14);
+    letter-spacing: .14em;
   }
   .btn-primary { @apply bg-gruen text-kalk; }
   .btn-primary:hover { @apply bg-gruen-dark; }
   .btn-line { @apply border-2 border-ink text-ink; }
   .btn-line:hover { @apply bg-ink text-kalk; }
+  .btn-cream { @apply bg-kalk text-ink; }
+  .btn-cream:hover { @apply bg-white; }
   .on-dark .btn-line { @apply border-kalk text-kalk; }
   .on-dark .btn-line:hover { @apply bg-kalk text-ink; }
 
@@ -114,6 +127,53 @@
   .add[aria-pressed="true"] .i-check { display: block; }
 }
 
+/* champs soulignés (formulaire sur fond sombre, comme la référence) */
+.input-line {
+  display: block; width: 100%; min-height: 48px; padding: .6rem 0; background: transparent; color: inherit;
+  border: 0; border-bottom: 2px solid rgb(238 240 235 / .45); border-radius: 0; font-size: var(--text-18);
+}
+.input-line:focus-visible { outline: none; border-bottom-color: var(--color-patina); box-shadow: 0 2px 0 var(--color-patina); }
+:is(.input-line:user-invalid, form.submitted .input-line:invalid) { border-bottom-color: #f0a08f; }
+:is(.input-line:user-invalid, form.submitted .input-line:invalid) ~ .field-error { display: block; }
+.input-line option { color: var(--color-ink); }
+
+/* apparitions au défilement, liées à la position (CSS seulement) ; sans prise en charge ou avec les
+   animations réduites, rien ne bouge et tout reste visible */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 5% entry 75%; }
+    @keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } }
+
+    /* image dévoilée de bas en haut : un « rideau » de la couleur du fond se retire (transform seulement,
+       animé par la carte graphique) pendant que la photo se resserre légèrement */
+    [data-reveal-img] { position: relative; overflow: clip; }
+    [data-reveal-img]::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transform-origin: top;
+      background: var(--reveal-bg, var(--color-kalk));
+      animation: reveal-curtain linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
+    }
+    [data-reveal-img] > * { animation: reveal-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes reveal-curtain { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+    @keyframes reveal-zoom { from { transform: scale(1.08); } }
+    .bg-nebel [data-reveal-img], [data-reveal-img].bg-nebel { --reveal-bg: var(--color-nebel); }
+    .bg-nacht [data-reveal-img] { --reveal-bg: var(--color-nacht); }
+
+    [data-parallax] { overflow: clip; view-timeline: --parallax block; }
+    [data-parallax] > .parallax-layer { height: 118%; margin-top: -9%; animation: parallax linear both; animation-timeline: --parallax; animation-range: cover 0% cover 100%; }
+    @keyframes parallax { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
+  }
+}
+
+/* sections hors de l'écran au chargement : le navigateur ne les calcule qu'à l'approche du défilement
+   (taille estimée pour que la page ne saute pas ; jamais sur le haut de page) */
+.cv { content-visibility: auto; contain-intrinsic-size: auto var(--cv-h, 900px); }
+
+/* avis : listés sans JavaScript, un seul à la fois avec */
+.is-carousel .review { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease; }
+.is-carousel .review.is-active { opacity: 1; visibility: visible; }
+.is-carousel .reviews-nav { display: flex; }
+.reviews-nav [aria-current="true"] span { background: var(--color-ink); }
+
 /* un seul moment au chargement : les lignes du grand titre */
 .hero-line { display: block; }
 .hero-karte { transform: rotate(-2deg); }
@@ -123,8 +183,14 @@
 
   /* ouverture du haut de page, une seule fois : la photo s'ouvre depuis une ligne fine (coupe aux ciseaux),
      puis la carte de rendez-vous arrive et se pose. Pas d'opacité sur la photo : elle reste l'image LCP. */
-  .hero-photo { animation: hero-cut .85s var(--ease-out) .12s both; }
-  @keyframes hero-cut { from { clip-path: inset(49.6% 0 49.6% 0); } to { clip-path: inset(0); } }
+  /* deux volets sombres s'écartent depuis une ligne au milieu (transform seulement) */
+  .hero-photo::before, .hero-photo::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 50.5%; z-index: 1; pointer-events: none;
+    background: var(--color-nacht); animation: hero-cut .85s var(--ease-out) .12s both;
+  }
+  .hero-photo::before { top: 0; transform-origin: top; }
+  .hero-photo::after { bottom: 0; transform-origin: bottom; }
+  @keyframes hero-cut { from { transform: scaleY(1); } to { transform: scaleY(0); } }
   .hero-karte { animation: karte-in .8s var(--ease-out) .8s both; }
   @keyframes karte-in { from { opacity: 0; transform: translate(-28px, 48px) rotate(-9deg); } }
 

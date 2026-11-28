@@ -132,3 +132,11 @@ Sur téléphone, elle vit dans la barre collée en bas de l'écran. Grâce aux t
 - Une seule construction, appliquée partout : jamais « éclaté ».
 - Lisible en plein soleil sur téléphone : contraste AA, texte en 18 px.
 - Une idée forte, la carte de rendez-vous, qui sert à prendre rendez-vous et ne décore pas.
+
+## Mise à jour du 28.11.2026 : le niveau d'un site de référence
+
+Romiche a choisi un site de référence vu en vidéo (voir [SPEC-niveau-reference.md](SPEC-niveau-reference.md)). Deux règles de ce plan sont levées **à sa demande** :
+- **Police** : une serif (Bodoni Moda) pour les titres, Carlito pour le texte. C'est une exception à « Carlito partout », pour ce site seulement.
+- **Mouvement** : on ne garde plus un seul moment orchestré. Les blocs apparaissent au défilement, les photos se dévoilent, et les grandes images ont une parallaxe douce.
+
+Ce qui reste : la palette, la carte de rendez-vous, l'ouverture du haut de page et le respect de « réduire les animations ». S'ajoutent des bandes claires, grises (`#E2E6E0`, la « brume de l'Alster ») et sombres en alternance, ainsi que des petites lignes en capitales espacées et des boutons rectangulaires, repris de la référence.
