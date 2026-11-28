@@ -5,7 +5,7 @@ const playwright = require(process.env.PLAYWRIGHT_PATH || 'playwright');
 
 const BASE = process.argv[2] || 'http://127.0.0.1:5178';
 const PAGES = ['/', '/leistungen', '/team', '/lookbook', '/kontakt', '/impressum', '/datenschutz',
-  '/en/', '/en/services', '/en/team', '/en/lookbook', '/en/contact', '/en/imprint', '/en/privacy'];
+  '/en', '/en/services', '/en/team', '/en/lookbook', '/en/contact', '/en/imprint', '/en/privacy'];
 const WIDTHS = [360, 768, 1280];
 
 (async () => {

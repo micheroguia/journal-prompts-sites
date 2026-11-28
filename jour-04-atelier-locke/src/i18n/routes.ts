@@ -3,7 +3,7 @@ import type { Locale } from './locales';
 // Chaque page et son adresse dans chaque langue : sert au menu, au sélecteur de langue,
 // aux balises hreflang et au plan du site.
 export const ROUTES = {
-  home: { de: '/', en: '/en/' },
+  home: { de: '/', en: '/en' },
   services: { de: '/leistungen', en: '/en/services' },
   team: { de: '/team', en: '/en/team' },
   lookbook: { de: '/lookbook', en: '/en/lookbook' },

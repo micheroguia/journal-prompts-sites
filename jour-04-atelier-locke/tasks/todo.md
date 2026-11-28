@@ -70,8 +70,8 @@ Taille : S = 1 à 2 fichiers, M = 3 à 5 fichiers. Chaque tâche suit aussi la d
 
 ## Phase 4 : finitions
 
-- [ ] **DE-11 Pages légales et 404** (S) : Impressum et Datenschutz en allemand et en anglais (modèles à faire valider) ; page 404 en `noindex`
-- [ ] **DE-12 SEO technique** (S) : sitemap avec les deux langues, `robots.txt`, image Open Graph, titre et description uniques
+- [x] **DE-11 Pages légales et 404** (S) : Impressum et Datenschutz en allemand et en anglais (modèles à faire valider) ; page 404 en `noindex`
+- [x] **DE-12 SEO technique** (S) : sitemap avec les deux langues, `robots.txt`, image Open Graph, titre et description uniques
 - [ ] **DE-13 Contrôle qualité** (M) : `tests/qa.cjs` passe ; Lighthouse mobile (performance ≥ 90, accessibilité ≥ 95, bonnes pratiques ≥ 95, SEO ≥ 95) ; `/a11y`, `/webperf` et `/review` faits, avec leurs corrections
 - [ ] **DE-14 Mise en ligne** (S) : aperçu final envoyé ; `PROMPTS.md` et `README.md` écrits ; fusion sur `main` et production **seulement après l'accord de Romiche**
 

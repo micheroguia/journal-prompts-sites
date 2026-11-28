@@ -1,5 +1,5 @@
 import { defineCollection, z } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { LOCALES, type Locale } from './i18n/locales';
 
 // Un texte traduit : une chaîne non vide par langue. Une traduction manquante fait échouer la construction.
@@ -62,4 +62,15 @@ const reviews = defineCollection({
   schema: z.object({ id: z.string(), order: z.number().int(), quote: localized(), name: z.string(), service: localized() }),
 });
 
-export const collections = { services, team, looks, faq, reviews };
+// pages légales : un fichier Markdown par page et par langue (src/content/legal/<langue>/<page>.md)
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    locale: z.enum(LOCALES),
+    page: z.enum(['imprint', 'privacy']),
+  }),
+});
+
+export const collections = { services, team, looks, faq, reviews, legal };

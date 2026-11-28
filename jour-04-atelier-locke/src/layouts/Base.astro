@@ -41,11 +41,17 @@ const statusData = {
 };
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const ogImage = abs('/og.jpg');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
+  '@id': `${abs('/')}#salon`,
   name: salon.name,
   url: abs(ROUTES.home[locale]),
+  image: ogImage,
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(salon.mapsQuery)}`,
+  areaServed: { '@type': 'City', name: 'Hamburg' },
+  inLanguage: LOCALE_META[locale].htmlLang,
   telephone: salon.phone,
   email: salon.email,
   priceRange: salon.priceRange,
@@ -76,6 +82,11 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
     {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.home.heroAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
