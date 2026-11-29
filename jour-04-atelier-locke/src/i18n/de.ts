@@ -23,7 +23,6 @@ export const de = {
   },
   cta: {
     plan: 'Termin planen',
-    prices: 'Preise ansehen',
     call: 'Anrufen',
   },
   status: {
@@ -51,7 +50,6 @@ export const de = {
     countOne: '1 Leistung',
     countOther: '{n} Leistungen',
     add: '{name} zur Terminkarte hinzufügen',
-    onCard: 'Auf der Terminkarte',
     mini: 'Ihre Terminkarte',
     miniEmpty: 'Noch leer',
   },
@@ -99,10 +97,8 @@ export const de = {
     servicesTitle: 'Was wir machen',
     servicesText: 'Alle Preise sind Startpreise. Den genauen Preis nennen wir Ihnen vor dem ersten Schnitt.',
     allServices: 'Alle Leistungen und Preise',
-    lookbookTitle: 'Aus dem Lookbook',
     allLooks: 'Alle Looks ansehen',
     lookBy: 'von {name}',
-    teamTitle: 'Wer Ihnen die Haare macht',
     allTeam: 'Das ganze Team',
     stepsTitle: 'So läuft Ihr Termin',
     steps: [
@@ -234,10 +230,6 @@ export const de = {
     messageError: 'Bitte schreiben Sie Ihre Nachricht.',
     submit: 'Frage per E-Mail senden',
     subject: 'Frage von {name}',
-  },
-  stub: {
-    text: 'Diese Seite entsteht gerade. Bis dahin finden Sie alles Wichtige auf der Startseite.',
-    back: 'Zur Startseite',
   },
   notFound: {
     title: 'Diese Seite gibt es nicht.',

@@ -24,7 +24,6 @@ export const en: Dict = {
   },
   cta: {
     plan: 'Plan an appointment',
-    prices: 'See prices',
     call: 'Call',
   },
   status: {
@@ -52,7 +51,6 @@ export const en: Dict = {
     countOne: '1 service',
     countOther: '{n} services',
     add: 'Add {name} to the appointment card',
-    onCard: 'On the appointment card',
     mini: 'Your appointment card',
     miniEmpty: 'Still empty',
   },
@@ -100,10 +98,8 @@ export const en: Dict = {
     servicesTitle: 'What we do',
     servicesText: 'All prices are starting prices. We tell you the exact price before the first cut.',
     allServices: 'All services and prices',
-    lookbookTitle: 'From the lookbook',
     allLooks: 'See all looks',
     lookBy: 'by {name}',
-    teamTitle: 'Who does your hair',
     allTeam: 'Meet the whole team',
     stepsTitle: 'How your appointment goes',
     steps: [
@@ -235,10 +231,6 @@ export const en: Dict = {
     messageError: 'Please write your message.',
     submit: 'Send question by email',
     subject: 'Question from {name}',
-  },
-  stub: {
-    text: 'This page is being built. Until then, you’ll find everything important on the home page.',
-    back: 'Go to the home page',
   },
   notFound: {
     title: 'This page doesn’t exist.',

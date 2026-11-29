@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../lib/json';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Field from '../components/Field.astro';
@@ -104,6 +105,6 @@ const contactData = {
     </form>
   </section>
 
-  <script type="application/json" id="contact-data" set:html={JSON.stringify(contactData)} />
+  <script type="application/json" id="contact-data" set:html={safeJson(contactData)} />
   <script src="../scripts/contact.ts"></script>
 </Base>

@@ -27,6 +27,8 @@ if (form && raw) {
   params.get('s')?.split(',').forEach((id) => { if (!getState().s.includes(id)) toggle(id); });
   const withParam = params.get('with');
   if (withParam && d.team.includes(withParam)) update({ with: withParam });
+  // une fois lus, on retire ces paramètres : sinon un rechargement reposerait une prestation retirée entre-temps
+  if (params.has('s') || params.has('with')) history.replaceState(null, '', window.location.pathname + window.location.hash);
   if (getState().when) update({ when: undefined }); // les cases « wann » repartent vides à chaque visite
 
   // la liste des prestations choisies, avec un bouton pour retirer chacune

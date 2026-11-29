@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../lib/json';
 import '../styles/global.css';
 import carlito400 from '@fontsource/carlito/files/carlito-latin-400-normal.woff2?url';
 import bodoni400 from '@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2?url';
@@ -89,7 +90,7 @@ const jsonLd = {
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={t.home.heroAlt} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={safeJson(jsonLd)} />
   </head>
   <body>
     <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-kalk">{t.meta.skip}</a>
@@ -99,8 +100,8 @@ const jsonLd = {
     </main>
     <Footer locale={locale} alternates={alternates} />
     <MiniKarte locale={locale} />
-    <script type="application/json" id="karte-data" set:html={JSON.stringify(karteData)} />
-    <script type="application/json" id="status-data" set:html={JSON.stringify(statusData)} />
+    <script type="application/json" id="karte-data" set:html={safeJson(karteData)} />
+    <script type="application/json" id="status-data" set:html={safeJson(statusData)} />
     <script src="../scripts/app.ts"></script>
   </body>
 </html>

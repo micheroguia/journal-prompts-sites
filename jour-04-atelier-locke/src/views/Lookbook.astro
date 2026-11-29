@@ -1,4 +1,5 @@
 ---
+import { safeJson } from '../lib/json';
 import { Picture, getImage } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -76,6 +77,6 @@ const usedStyles = STYLES.filter((s) => looks.some((l) => l.data.style === s));
     </div>
   </dialog>
 
-  <script type="application/json" id="looks-data" set:html={JSON.stringify({ looks: viewer, counter: t.lookbook.counter })} />
+  <script type="application/json" id="looks-data" set:html={safeJson({ looks: viewer, counter: t.lookbook.counter })} />
   <script src="../scripts/lookbook.ts"></script>
 </Base>

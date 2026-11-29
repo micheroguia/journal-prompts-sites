@@ -1,6 +1,6 @@
 # Jour 4 — Atelier Locke, salon de coiffure à Hambourg
 
-> Aperçu : branche `romiche/locke-01-site`, projet Vercel `atelier-locke`. Le site passe en production quand la branche est fusionnée.
+> Site en ligne : **https://atelier-locke.vercel.app** (allemand) et **https://atelier-locke.vercel.app/en** (anglais).
 >
 > La démarche est dans [PROMPTS.md](PROMPTS.md), le cahier des charges dans [SPEC.md](SPEC.md) et [SPEC-niveau-reference.md](SPEC-niveau-reference.md), le design dans [DESIGN.md](DESIGN.md).
 
