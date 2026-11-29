@@ -244,8 +244,8 @@
 }
 
 /* visionneuse du lookbook et menu : boîtes de dialogue natives ; le défilement reste dans la boîte */
-dialog.menu, dialog.viewer { overscroll-behavior: contain; }
-dialog.menu::backdrop, dialog.viewer::backdrop { overflow: hidden; overscroll-behavior: contain; }
+dialog.sheet-menu, dialog.viewer { overscroll-behavior: contain; }
+dialog.sheet-menu::backdrop, dialog.viewer::backdrop { overflow: hidden; overscroll-behavior: contain; }
 dialog.viewer { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; }
 dialog.viewer::backdrop { background: rgb(23 34 30 / .9); }
 
@@ -264,6 +264,38 @@ details.faq summary { list-style: none; cursor: pointer; }
 details.faq summary::-webkit-details-marker { display: none; }
 details.faq[open] .faq-icon { transform: rotate(45deg); }
 
-/* menu sur téléphone */
-dialog.menu { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; }
-dialog.menu::backdrop { background: rgb(23 34 30 / .55); }
+/* menu sur téléphone : feuille qui monte du bas (dialog natif) */
+dialog.sheet-menu {
+  margin: auto 0 0; width: 100%; max-width: 100%; max-height: min(88dvh, 680px); padding: 0; border: 0;
+  border-radius: 22px 22px 0 0; background: var(--color-kalk); color: var(--color-ink); overflow-y: auto;
+  box-shadow: 0 -20px 60px -20px rgb(23 34 30 / .45);
+}
+dialog.sheet-menu::backdrop { background: rgb(23 34 30 / .55); backdrop-filter: blur(3px); }
+/* entrée et sortie animées : transform, display et overlay (sortie pilotée par data-closing, voir app.ts) */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet-menu {
+    transform: translateY(100%);
+    transition-property: transform, display, overlay; transition-duration: .38s; transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+  dialog.sheet-menu::backdrop {
+    opacity: 0; transition-property: opacity, display, overlay; transition-duration: .38s;
+    transition-behavior: allow-discrete;
+  }
+  dialog.sheet-menu:is([open]):where(:not([data-closing])) { transform: translateY(var(--drag, 0px)); }
+  dialog.sheet-menu:is([open]):where(:not([data-closing]))::backdrop { opacity: 1; }
+  @starting-style {
+    dialog.sheet-menu:is([open]):where(:not([data-closing])) { transform: translateY(100%); }
+    dialog.sheet-menu:is([open]):where(:not([data-closing]))::backdrop { opacity: 0; }
+  }
+  dialog.sheet-menu[data-dragging] { transition-duration: 0s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet-menu, dialog.sheet-menu::backdrop {
+    opacity: 0; transition-property: opacity, display, overlay; transition-duration: .12s; transition-behavior: allow-discrete;
+  }
+  dialog.sheet-menu:is([open]):where(:not([data-closing])), dialog.sheet-menu:is([open]):where(:not([data-closing]))::backdrop { opacity: 1; }
+  @starting-style {
+    dialog.sheet-menu:is([open]):where(:not([data-closing])), dialog.sheet-menu:is([open]):where(:not([data-closing]))::backdrop { opacity: 0; }
+  }
+}

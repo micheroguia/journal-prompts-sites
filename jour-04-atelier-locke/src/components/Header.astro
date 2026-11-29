@@ -38,29 +38,41 @@ const planHref = `${href('services', locale)}#planer`;
   </div>
 </header>
 
-<dialog id="menu" class="menu bg-kalk text-ink" aria-label={t.nav.main}>
-  <div class="flex h-full flex-col">
-    <div class="wrap flex h-16 shrink-0 items-center justify-between">
-      <a href={href('home', locale)} class="font-serif text-24">Atelier Locke</a>
-      <button type="button" class="-mr-2 grid h-12 w-12 place-items-center" data-menu-close>
-        <Icon name="close" size={26} />
-        <span class="sr-only">{t.nav.close}</span>
-      </button>
+<!-- menu sur téléphone : une feuille qui monte du bas, à portée du pouce ; le site reste visible derrière -->
+<dialog id="menu" class="sheet-menu" closedby="any" aria-label={t.nav.main}>
+  <div class="relative">
+    <div class="flex h-10 cursor-grab touch-none items-center justify-center select-none" data-sheet-handle aria-hidden="true">
+      <span class="block h-1.5 w-12 rounded-full bg-ink/25"></span>
     </div>
-    <nav class="wrap mt-6" aria-label={t.nav.main}>
-      <ul class="space-y-1">
-        {(['home', ...NAV] as RouteKey[]).map((key) => (
-          <li><a href={href(key, locale)} class="block py-2 font-serif text-48 aria-[current=page]:text-gruen" aria-current={route === key ? 'page' : undefined}>{t.nav[key as keyof typeof t.nav]}</a></li>
-        ))}
-      </ul>
-    </nav>
-    <div class="wrap mt-auto pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-      <a class="btn btn-primary w-full" href={planHref}>{t.cta.plan}</a>
-      <ul class="mt-6 flex gap-2" aria-label={t.nav.language}>
+    <button type="button" class="absolute top-1 right-2 grid h-11 w-11 place-items-center" data-menu-close autofocus>
+      <Icon name="close" size={24} />
+      <span class="sr-only">{t.nav.close}</span>
+    </button>
+  </div>
+  <nav class="px-6" aria-label={t.nav.main}>
+    <ul class="divide-y divide-ink/10 border-b border-ink/10">
+      {(['home', ...NAV] as RouteKey[]).map((key) => (
+        <li>
+          <a href={href(key, locale)} class="flex items-center gap-3 py-2.5 font-serif text-36 aria-[current=page]:text-gruen" aria-current={route === key ? 'page' : undefined}>
+            {t.nav[key as keyof typeof t.nav]}
+            {route === key && <span class="mt-1 h-2 w-2 rounded-full bg-gruen" aria-hidden="true"></span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <div class="grid grid-cols-2 gap-3">
+      <a class="btn btn-line px-3" href={`tel:${salon.phone}`}><Icon name="phone" size={18} />{t.cta.call}</a>
+      <a class="btn btn-primary px-3" href={planHref}>{t.cta.plan}</a>
+    </div>
+    <div class="mt-5 flex items-center justify-between gap-4">
+      <ul class="flex gap-2" aria-label={t.nav.language}>
         {LOCALES.map((l) => (
-          <li><a href={alternates[l]} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined} class="grid h-12 place-items-center rounded-full border-2 border-ink px-5 font-bold aria-[current=true]:bg-ink aria-[current=true]:text-kalk">{LOCALE_META[l].label}</a></li>
+          <li><a href={alternates[l]} hreflang={l} lang={l} aria-label={LOCALE_META[l].label} aria-current={l === locale ? 'true' : undefined} class="grid h-11 min-w-11 place-items-center border-2 border-ink/25 px-3 text-14 font-bold tracking-[.14em] aria-[current=true]:border-ink aria-[current=true]:bg-ink aria-[current=true]:text-kalk">{LOCALE_META[l].short}</a></li>
         ))}
       </ul>
+      <p class="text-right text-14 leading-snug text-ink-soft" data-status>{t.footer.shortHours}</p>
     </div>
   </div>
 </dialog>
