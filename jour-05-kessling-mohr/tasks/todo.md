@@ -44,27 +44,28 @@ Pour chaque tâche, la définition de « terminé » des sites allemands s'appli
 - [x] **DE-07 Accueil** (L) — dépend de 05 et 06 : les 11 sections du cahier des charges, sur le modèle de la référence
 
 ### Point d'étape B
-- [ ] Aperçu Vercel envoyé à Romiche, avis reçu et appliqué
+- [x] Aperçu Vercel envoyé à Romiche, avis reçu et appliqué (30.11.2026 : « Design OK, continue »)
   - 30.11.2026 : `qa` (25 pages × 3 largeurs), `flows` (28 contrôles), `a11y` (axe-core, 0 violation) et `motion` passent. Lighthouse mobile, médiane de 3 : accueil 97, liste 93, fiche 98 ; accessibilité, bonnes pratiques et SEO à 100.
   - Pages « Vendre » et « L'agence » en version d'étape : complétées en phase 3 (DE-08, DE-09). Pages légales déjà écrites (modèles marqués « à valider »).
 
 ## Phase 3 : le reste
 
-- [ ] **DE-08 Vendre et estimer** (M)
+- [x] **DE-08 Vendre et estimer** (M)
   - Fait quand :
     - chaque étape est validée avant de passer à la suivante ;
     - on peut revenir en arrière ;
     - la fourchette indicative est marquée « valeurs d'exemple » ;
     - la demande prépare un e-mail ;
     - tout fonctionne dans les 3 langues.
-- [ ] **DE-09 L'agence, l'équipe et le contact** (M) : la carte Google ne se charge qu'après un clic, et le formulaire de contact est repris du jour 4.
-- [ ] **DE-10 Pages légales** (S) : Impressum (avec § 34c GewO et l'autorité de contrôle) et Datenschutz, dans les 3 langues ; ce sont des modèles marqués « à valider ».
+- [x] **DE-09 L'agence, l'équipe et le contact** (M) : la carte Google ne se charge qu'après un clic, et le formulaire de contact est repris du jour 4.
+- [x] **DE-10 Pages légales** (S) : Impressum (avec § 34c GewO et l'autorité de contrôle) et Datenschutz, dans les 3 langues ; ce sont des modèles marqués « à valider ».
 
 ### Point d'étape C
-- [ ] Les parcours « filtrer → fiche → demande » et « estimer → demande » sont validés dans les 3 langues
+- [x] Les parcours « filtrer → fiche → demande » et « estimer → demande » sont validés dans les 3 langues (`flows` : 42 contrôles ; axe-core sur les 3 étapes de l'estimation)
 
 ## Phase 4 : finitions
 
-- [ ] **DE-11 SEO** (S) : titres et descriptions uniques ; données structurées `RealEstateAgent` et `RealEstateListing` ; plan du site avec les fiches et les 3 langues.
-- [ ] **DE-12 Contrôles** (M) : `qa`, `flows`, `a11y` et `motion` passent ; Lighthouse mobile ≥ 90 (médiane de 3 mesures) sur l'accueil, la liste et une fiche.
+- [x] **DE-11 SEO** (S) : titres et descriptions uniques ; données structurées `RealEstateAgent` et `RealEstateListing` ; plan du site avec les fiches et les 3 langues.
+- [x] **DE-12 Contrôles** (M) : `qa`, `flows`, `a11y` et `motion` passent ; Lighthouse mobile ≥ 90 (médiane de 3 mesures) sur l'accueil, la liste et une fiche.
+  - 30.11.2026 : accueil 96, liste 93, fiche 97, vendre 98, agence 97 ; accessibilité, bonnes pratiques et SEO à 100 partout.
 - [ ] **DE-13 Mise en ligne** (S) : aperçu final, `PROMPTS.md`, `README.md` et le tableau principal mis à jour ; la production seulement après l'accord de Romiche.

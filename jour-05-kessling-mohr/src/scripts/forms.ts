@@ -18,8 +18,9 @@ function getAnnouncer() {
   return announcer;
 }
 
+// invalide et à signaler : après interaction, après une tentative d'envoi, ou après « Suivant » dans une étape
 const isInvalid = (el: Field) =>
-  el.matches(':user-invalid') || (!!el.form?.classList.contains('submitted') && el.matches(':invalid'));
+  el.matches(':user-invalid') || (!!el.closest('form.submitted, fieldset.tried') && el.matches(':invalid'));
 
 // relie le message d'erreur (id dans data-error) au champ, seulement quand il est visible
 function linkError(el: Field, shown: boolean) {

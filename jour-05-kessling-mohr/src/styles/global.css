@@ -157,8 +157,10 @@
     .bg-stein [data-reveal-img] { --reveal-bg: var(--color-stein); }
     .bg-tinte [data-reveal-img] { --reveal-bg: var(--color-tinte); }
 
+    /* la couche dépasse de 9 % en haut et en bas ; décalée avec top (en % de la hauteur) et non avec une marge
+       négative : celle-ci « s'échapperait » du bloc (fusion des marges) et le ferait remonter sur le texte au-dessus */
     [data-parallax] { overflow: clip; view-timeline: --parallax block; }
-    [data-parallax] > .parallax-layer { height: 118%; margin-top: -9%; animation: parallax linear both; animation-timeline: --parallax; animation-range: cover 0% cover 100%; }
+    [data-parallax] > .parallax-layer { position: relative; top: -9%; height: 118%; animation: parallax linear both; animation-timeline: --parallax; animation-range: cover 0% cover 100%; }
     @keyframes parallax { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
   }
 }
@@ -200,9 +202,9 @@
   }
   .input:hover { @apply border-tinte/60; }
   .input:focus-visible { outline: 2px solid var(--color-tinte); outline-offset: 2px; border-color: var(--color-tinte); }
-  :is(.input:user-invalid, form.submitted .input:invalid) { border-color: var(--color-fehler); border-width: 2px; }
+  :is(.input:user-invalid, form.submitted .input:invalid, fieldset.tried .input:invalid) { border-color: var(--color-fehler); border-width: 2px; }
   .field-error { display: none; }
-  :is(.input:user-invalid, form.submitted .input:invalid) ~ .field-error { display: block; }
+  :is(.input:user-invalid, form.submitted .input:invalid, fieldset.tried .input:invalid) ~ .field-error { display: block; }
 
   /* choix exclusif en onglets carrés (de vrais boutons radio, accessibles au clavier) */
   .choice { @apply relative inline-flex; }

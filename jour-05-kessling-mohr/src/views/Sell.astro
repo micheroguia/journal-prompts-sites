@@ -1,30 +1,216 @@
 ---
-// Vendre et estimer. Version d'étape (point B) : l'estimation en plusieurs étapes arrive en phase 3 (DE-08).
+// Vendre et estimer : une estimation en trois étapes (une étape visible à la fois, validée avant la suivante,
+// retour possible sans rien perdre), une fourchette indicative marquée « valeurs d'exemple », puis la demande
+// d'estimation sur place qui prépare un e-mail. Ensuite : la méthode de vente, et le contact direct.
 import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Rich from '../components/Rich.astro';
 import Icon from '../components/Icon.astro';
-import { useT, href, type Locale } from '../i18n';
-import { agency } from '../data/agency';
+import Field from '../components/Field.astro';
+import MailStatus from '../components/MailStatus.astro';
+import { safeJson } from '../lib/json';
+import { useT, href, LOCALE_META, type Locale } from '../i18n';
+import { TYPES } from '../data/enums';
+import { agency, MUNICH_AVERAGE_SQM } from '../data/agency';
 import sellPhoto from '../assets/photos/verkauf-villa.jpg';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useT(locale);
+const s = t.sell;
+const districts = (await getCollection('districts')).sort((a, b) => a.data.order - b.data.order);
+const team = (await getCollection('team')).filter((m) => m.data.partner).sort((a, b) => a.data.order - b.data.order);
+const id = (name: string) => `v-${name}-${locale}`;
+const ROOMS = [1, 2, 3, 4, 5, 6, 7];
+const CONDITIONS = ['neu', 'gepflegt', 'renovieren'] as const;
+
+// données lues par valuation.ts : prix moyens d'exemple et libellés pour l'e-mail
+const valuationData = {
+  to: agency.email,
+  locale: LOCALE_META[locale].intl,
+  sqm: { ...Object.fromEntries(districts.map((d) => [d.id, d.data.sqm])), other: MUNICH_AVERAGE_SQM },
+  labels: {
+    types: t.types,
+    districts: { ...Object.fromEntries(districts.map((d) => [d.id, d.data.name])), other: s.districtOther },
+    conditions: s.conditions,
+    roomsMore: s.roomsMore,
+  },
+  t: {
+    stepOf: s.stepOf, steps: s.steps, resultRange: s.resultRange, resultSqm: s.resultSqm,
+    subject: s.subject, mailIntro: s.mailIntro, mailRange: s.mailRange,
+    greeting: t.form.greeting, thanks: t.form.thanks, name: t.form.name, email: t.form.email, phone: t.form.phone,
+    type: s.type, district: s.district, area: s.area, rooms: s.rooms, year: s.year, condition: s.condition,
+  },
+};
 ---
-<Base locale={locale} route="sell" title={t.sell.metaTitle} description={t.sell.metaDescription}>
+<Base locale={locale} route="sell" title={s.metaTitle} description={s.metaDescription}>
   <section class="wrap grid items-center gap-12 py-12 md:grid-cols-12 lg:py-20">
     <div class="md:col-span-6">
-      <h1 class="h-display"><Rich text={t.sell.title} /></h1>
-      <p class="mt-6 max-w-[44ch] text-21 text-grau">{t.sell.intro}</p>
-      <p class="mt-8 max-w-[48ch] border-l-2 border-messing pl-5 text-18">{t.sell.soon}</p>
+      <h1 class="h-display"><Rich text={s.title} /></h1>
+      <p class="mt-6 max-w-[44ch] text-21 text-grau">{s.intro}</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a class="btn btn-primary" href={`tel:${agency.phone}`}><Icon name="phone" size={18} />{agency.phoneDisplay}</a>
-        <a class="btn btn-line" href={href('contact', locale)}>{t.nav.contact}</a>
+        <a class="btn btn-primary" href="#bewertung">{s.start}</a>
+        <a class="btn btn-line" href={`tel:${agency.phone}`}><Icon name="phone" size={18} />{agency.phoneDisplay}</a>
       </div>
     </div>
     <div class="aspect-[4/5] md:col-span-5 md:col-start-8">
       <Picture src={sellPhoto} alt="" widths={[480, 800]} sizes="(min-width: 768px) 40vw, 100vw" formats={['avif', 'webp']} quality={68} loading="eager" class="h-full w-full object-cover" />
     </div>
   </section>
+
+  <!-- l'estimation en trois étapes -->
+  <section id="bewertung" class="bg-stein" aria-labelledby="bewertung-titel">
+    <div class="wrap grid gap-12 py-16 md:grid-cols-12 md:gap-x-10 lg:py-24">
+      <div class="md:col-span-5">
+        <h2 id="bewertung-titel" class="h-section"><Rich text={t.home.valuationTitle} /></h2>
+        <p class="mt-6 max-w-[42ch] text-18 text-grau">{s.valuationIntro}</p>
+        <p class="mt-6 max-w-[42ch] border-l-2 border-messing pl-5 text-16">{s.resultNote}</p>
+      </div>
+
+      <form id="bewertung-form" class="md:col-span-7 lg:col-span-6 lg:col-start-7" novalidate aria-labelledby="bewertung-titel" data-sending={t.form.sending}>
+        <nav aria-label={s.progress}>
+          <ol class="grid grid-cols-3 border-b border-tinte/20" data-steps>
+            {s.steps.map((name, i) => (
+              <li class="group/step -mb-px border-b-2 border-transparent pb-3 text-14 aria-[current=step]:border-tinte data-[done]:text-tinte" aria-current={i === 0 ? 'step' : undefined} data-step-tab={i + 1}>
+                <span class="figure block text-24 leading-none text-grau group-aria-[current=step]/step:text-tinte">{i + 1}</span>
+                <span class="label mt-2 block text-grau group-aria-[current=step]/step:text-tinte">{name}</span>
+                <span class="sr-only" data-step-done hidden>({s.done})</span>
+              </li>
+            ))}
+          </ol>
+        </nav>
+        <p class="sr-only" aria-live="polite" data-step-live></p>
+
+        <!-- étape 1 : le bien -->
+        <fieldset class="mt-8 space-y-6" data-step="1">
+          <legend class="font-serif text-36">{s.steps[0]}</legend>
+          <fieldset class="pt-2" data-radio-group>
+            <legend class="text-18 font-bold">{s.type} <span class="ml-1 text-14 font-normal text-grau">({t.form.required})</span></legend>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {TYPES.map((type) => <label class="choice"><input type="radio" name="type" value={type} required /><span>{t.types[type]}</span></label>)}
+            </div>
+            <p id={id('type-error')} class="mt-2 text-16 font-bold text-fehler" data-group-error hidden>{s.typeError}</p>
+          </fieldset>
+          <div class="field">
+            <label for={id('district')} class="block text-18 font-bold">{s.district} <span class="ml-2 text-14 font-normal text-grau">({t.form.required})</span></label>
+            <select id={id('district')} name="district" class="input mt-2" required data-error={id('district-error')}>
+              <option value="">{s.districtChoose}</option>
+              {districts.map((d) => <option value={d.id}>{d.data.name}</option>)}
+              <option value="other">{s.districtOther}</option>
+            </select>
+            <p id={id('district-error')} class="field-error mt-2 text-16 font-bold text-fehler">{s.districtError}</p>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" class="btn btn-primary" data-step-next>{s.next}</button>
+          </div>
+        </fieldset>
+
+        <!-- étape 2 : surface et état -->
+        <fieldset class="mt-8 space-y-6" data-step="2" hidden>
+          <legend class="font-serif text-36">{s.steps[1]}</legend>
+          <div class="grid gap-6 sm:grid-cols-2">
+            <div class="field">
+              <label for={id('area')} class="block text-18 font-bold">{s.area} <span class="ml-2 text-14 font-normal text-grau">({t.form.required})</span></label>
+              <p id={id('area-hint')} class="mt-1 text-16 text-grau">{s.areaHint}</p>
+              <input id={id('area')} name="area" type="text" inputmode="numeric" pattern="[0-9]{2,4}" maxlength="4" enterkeyhint="next" required class="input mt-2" aria-describedby={id('area-hint')} data-error={id('area-error')} data-min="20" data-max="2000" />
+              <p id={id('area-error')} class="field-error mt-2 text-16 font-bold text-fehler">{s.areaError}</p>
+            </div>
+            <div class="field">
+              <label for={id('rooms')} class="block text-18 font-bold">{s.rooms} <span class="ml-2 text-14 font-normal text-grau">({t.form.required})</span></label>
+              <p class="mt-1 text-16 text-grau" aria-hidden="true">&nbsp;</p>
+              <select id={id('rooms')} name="rooms" class="input mt-2" required data-error={id('rooms-error')}>
+                <option value="">{s.districtChoose}</option>
+                {ROOMS.map((n) => <option value={n}>{n}</option>)}
+                <option value="8">{s.roomsMore}</option>
+              </select>
+              <p id={id('rooms-error')} class="field-error mt-2 text-16 font-bold text-fehler">{s.roomsError}</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for={id('year')} class="block text-18 font-bold">{s.year} <span class="ml-2 text-14 font-normal text-grau">({t.form.required})</span></label>
+            <p id={id('year-hint')} class="mt-1 text-16 text-grau">{s.yearHint}</p>
+            <input id={id('year')} name="year" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" enterkeyhint="next" required class="input mt-2 sm:max-w-[12rem]" aria-describedby={id('year-hint')} data-error={id('year-error')} data-min="1800" data-max="2027" />
+            <p id={id('year-error')} class="field-error mt-2 text-16 font-bold text-fehler">{s.yearError}</p>
+          </div>
+          <fieldset data-radio-group>
+            <legend class="text-18 font-bold">{s.condition} <span class="ml-1 text-14 font-normal text-grau">({t.form.required})</span></legend>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {CONDITIONS.map((c) => <label class="choice"><input type="radio" name="condition" value={c} required /><span>{s.conditions[c]}</span></label>)}
+            </div>
+            <p id={id('condition-error')} class="mt-2 text-16 font-bold text-fehler" data-group-error hidden>{s.conditionError}</p>
+          </fieldset>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" class="btn btn-line" data-step-back>{s.back}</button>
+            <button type="button" class="btn btn-primary" data-step-next>{s.showResult}</button>
+          </div>
+        </fieldset>
+
+        <!-- étape 3 : la fourchette, puis la demande d'estimation sur place -->
+        <fieldset class="mt-8 space-y-6" data-step="3" hidden>
+          <legend class="font-serif text-36">{s.steps[2]}</legend>
+          <div class="border border-tinte bg-papier p-6 sm:p-8" tabindex="-1" data-result>
+            <p class="label text-grau">{s.resultLabel}</p>
+            <p class="figure mt-2 text-36 leading-tight lg:text-48" data-result-range>–</p>
+            <p class="mt-2 text-18 text-grau" data-result-sqm></p>
+            <p class="mt-5 border-t border-linie pt-4 text-16">{s.resultNote}</p>
+          </div>
+          <h3 class="pt-4 text-24">{s.requestTitle}</h3>
+          <p class="text-18 text-grau">{s.requestIntro}</p>
+          <Field id={id('name')} name="name" label={t.form.name} required requiredLabel={t.form.required} autocomplete="name" error={t.form.nameError} />
+          <Field id={id('email')} name="email" type="email" label={t.form.email} required requiredLabel={t.form.required} autocomplete="email" error={t.form.emailError} />
+          <Field id={id('phone')} name="phone" type="tel" label={t.form.phone} autocomplete="tel" />
+          <Field id={id('message')} name="message" label={s.message} textarea maxlength={1000} />
+          <p class="max-w-[60ch] text-16 text-grau">{t.form.privacy} <a class="link" href={href('privacy', locale)}>{t.form.privacyLink}</a>.</p>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" class="btn btn-line" data-step-back>{s.back}</button>
+            <button type="submit" class="btn btn-primary">{s.submit}</button>
+          </div>
+          <MailStatus locale={locale} id={`bewertung-${locale}`} />
+        </fieldset>
+        <!-- sans JavaScript, les trois étapes restent visibles l'une sous l'autre -->
+        <noscript><style>[data-step][hidden]{display:block}</style></noscript>
+      </form>
+    </div>
+  </section>
+
+  <!-- la méthode : une vraie suite d'étapes, d'où la numérotation -->
+  <section class="cv wrap py-20 lg:py-28" style="--cv-h: 640px" aria-labelledby="ablauf">
+    <h2 id="ablauf" class="h-section h-center"><Rich text={s.processTitle} /></h2>
+    <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      {s.process.map((p, i) => (
+        <li class="border-t border-tinte pt-6" data-reveal>
+          <span class="figure block text-48 leading-none text-grau" aria-hidden="true">{i + 1}</span>
+          <h3 class="mt-4 text-24">{p.title}</h3>
+          <p class="mt-3 text-18 text-grau">{p.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- le contact direct, sur fond d'encre -->
+  <section class="on-dark cv bg-tinte text-papier" style="--cv-h: 520px" aria-labelledby="persoenlich">
+    <div class="wrap grid items-center gap-12 py-20 md:grid-cols-12 lg:py-24">
+      <div class="md:col-span-6">
+        <h2 id="persoenlich" class="h-section"><Rich text={s.personalTitle} /></h2>
+        <p class="mt-6 max-w-[44ch] text-18 text-papier/80">{s.personalText}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={`tel:${agency.phone}`}><Icon name="phone" size={18} />{agency.phoneDisplay}</a>
+          <a class="btn btn-line" href={href('contact', locale)}>{t.nav.contact}</a>
+        </div>
+      </div>
+      <ul class="grid grid-cols-2 gap-4 md:col-span-5 md:col-start-8">
+        {team.map((m) => (
+          <li>
+            <Picture src={m.data.photo} alt={m.data.alt[locale]} widths={[240, 400]} sizes="(min-width: 768px) 20vw, 45vw" formats={['avif', 'webp']} quality={68} class="aspect-[4/5] w-full object-cover object-top" />
+            <p class="mt-3 font-bold">{m.data.name}</p>
+            <p class="text-16 text-papier/75">{m.data.role[locale]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <script type="application/json" id="valuation-data" set:html={safeJson(valuationData)} />
+  <script src="../scripts/valuation.ts"></script>
 </Base>

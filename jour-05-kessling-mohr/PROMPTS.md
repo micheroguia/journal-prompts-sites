@@ -1,7 +1,5 @@
 # Jour 5 — la démarche
 
-Journal en cours : il sera complété à la fin du jour (estimation, agence, mise en ligne).
-
 ## Le brief
 
 > Ok, on va lancer le jour 5 […]. Et aussi, il va falloir qu'on trouve un autre domaine. Donc, je te laisse choisir le domaine sur lequel on peut basculer et on continue à travailler.
@@ -45,9 +43,57 @@ Au lieu d'un panneau de filtres comme sur tous les portails, la recherche se lit
 - Lighthouse comptait le petit texte en cercle du sceau comme illisible (8 px) : le sceau est redessiné sans ce texte.
 - « Start » était jugé trop vague comme texte de lien : il devient « Startseite ».
 
-## Contrôles à cette étape
+## Contrôles au point d'étape (avant l'avis de Romiche)
 
 - `qa` : 25 pages × 3 largeurs, aucun débordement ni erreur ;
 - `flows` : 28 contrôles (recherche, filtres, visionneuse, demande de visite, français, sans JavaScript) ;
 - `a11y` : aucune violation axe-core ;
 - Lighthouse mobile, médiane de 3 : accueil 97, liste 93, fiche 98 ; accessibilité, bonnes pratiques et SEO à 100.
+
+## Le point d'étape
+
+Un lien d'aperçu Vercel, puis une seule question : « Que pensez-vous du design ? ». Réponse :
+
+> Design OK, continue
+
+## Deuxième phase : vendre, l'agence, les finitions
+
+**L'estimation en trois étapes** (page Vendre), d'après le guide des formulaires de Modern Web Guidance :
+- une étape visible à la fois, les autres cachées (hors du parcours au clavier) ;
+- la progression marquée `aria-current="step"`, le focus sur le premier champ de l'étape suivante ;
+- « Retour » garde tout ce qui a été saisi ;
+- une fourchette calculée dans le navigateur à partir de prix moyens d'exemple par quartier, toujours marquée « valeurs d'exemple, sans engagement » ;
+- la demande d'estimation sur place prépare un e-mail dans la langue de la page.
+
+**Deux pièges trouvés par les tests, et ce qu'ils apprennent :**
+- **« Weiter » en bouton d'envoi** : chaque clic comptait comme un envoi du formulaire, et le navigateur marquait alors tous les champs comme « touchés ». La dernière étape s'ouvrait donc déjà en rouge. « Weiter » est devenu un simple bouton de navigation, et la touche Entrée fait passer à l'étape suivante.
+- **Le message d'erreur qui fait rater un clic** : une année invalide affichait son erreur au moment où l'on cliquait plus bas. La page bougeait et le clic tombait à côté. La plage (1800 à 2027) n'est donc vérifiée qu'au clic sur « Weiter », et l'erreur s'efface dès que la valeur est corrigée.
+
+**Un défaut de mise en page corrigé partout** : la couche des photos en parallaxe utilisait une marge négative. Cette marge « sortait » du bloc et le faisait remonter sur le texte au-dessus (visible sur la page de l'agence). La couche est maintenant décalée avec `top`.
+
+**La page de l'agence** : une grande photo de la ville en noir et blanc, trois principes de travail (sans numéros : ce n'est pas une suite d'étapes), l'équipe, le bureau et les questions fréquentes.
+
+**SEO** (searchfit-seo) : un audit de toutes les pages construites.
+- Titres et descriptions sont uniques.
+- Les trois langues et `x-default` sont présentes partout.
+- Les données structurées sont valides : agence avec un point de contact, annonces, fil d'Ariane, liste des biens, questions fréquentes.
+- Le plan du site contient 39 adresses.
+
+## Contrôles finaux
+
+- `qa` : 25 pages × 3 largeurs, aucun débordement ni erreur ;
+- `flows` : 42 contrôles, dont l'estimation complète (erreurs, retour, touche Entrée, fourchette, e-mail) ;
+- `a11y` : aucune violation axe-core, y compris sur les trois étapes de l'estimation ;
+- Lighthouse mobile, médiane de 3 mesures :
+
+| Page | Performance | Accessibilité, bonnes pratiques, SEO |
+|---|---|---|
+| Accueil | 96 | 100 |
+| Liste | 93 | 100 |
+| Fiche d'un bien | 97 | 100 |
+| Vendre | 98 | 100 |
+| L'agence | 97 | 100 |
+
+## Le connecteur Vercel : une leçon
+
+Pour créer l'aperçu, un premier lancement via l'API est parti en **production** sans qu'on le demande. Il a été annulé avant la fin de la construction : rien n'a été mis en ligne. Depuis, les aperçus passent uniquement par un envoi sur la branche, que Vercel construit toujours en aperçu.

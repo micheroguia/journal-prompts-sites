@@ -1,6 +1,6 @@
 ---
 title: Imprint
-description: Legal notice of Kessling & Mohr Immobilien, estate agents in Munich.
+description: "Legal notice of Kessling & Mohr Immobilien, estate agents in Munich: company details, licence under § 34c GewO and contact."
 locale: en
 page: imprint
 ---

@@ -75,7 +75,45 @@ const check = (ok, label) => { if (!ok) fails.push(label); console.log(`${ok ? '
   check((await page.textContent('[data-results-count]')).includes('3 biens'), 'compteur en français');
   check((await page.getAttribute('html', 'lang')) === 'fr-FR', 'lang="fr-FR"');
 
-  // 6. sans JavaScript, tous les biens restent affichés
+  // 6. estimation en trois étapes : validation par étape, retour sans perte, fourchette, e-mail préparé
+  await page.goto(BASE + '/verkaufen', { waitUntil: 'networkidle' });
+  const stepVisible = (n) => page.isVisible(`fieldset[data-step="${n}"]`);
+  await page.click('fieldset[data-step="1"] [data-step-next]');
+  check(await stepVisible(1) && !(await stepVisible(2)), 'étape 1 vide : on reste sur l\'étape 1');
+  check(await page.isVisible('#v-type-error-de') && await page.isVisible('#v-district-error-de'), 'étape 1 : les deux erreurs s\'affichent');
+  check(await page.evaluate(() => document.activeElement?.getAttribute('name') === 'type'), 'le focus va sur le premier champ en erreur');
+  await page.check('input[name="type"][value="wohnung"]');
+  await page.selectOption('#v-district-de', 'schwabing');
+  check(!(await page.isVisible('#v-type-error-de')), 'l\'erreur du type disparaît une fois corrigée');
+  await page.click('fieldset[data-step="1"] [data-step-next]');
+  check(await stepVisible(2) && !(await stepVisible(1)), 'étape 2 affichée');
+  check((await page.getAttribute('[data-step-tab="2"]', 'aria-current')) === 'step', 'progression : étape 2 marquée en cours');
+  await page.fill('#v-area-de', '150');
+  await page.selectOption('#v-rooms-de', '4');
+  await page.fill('#v-year-de', '1700');
+  await page.check('input[name="condition"][value="gepflegt"]');
+  await page.click('fieldset[data-step="2"] [data-step-next]');
+  check(await stepVisible(2) && (await page.getAttribute('#v-year-de', 'aria-invalid')) === 'true', 'année 1700 refusée');
+  await page.fill('#v-year-de', '1905');
+  await page.click('fieldset[data-step="2"] [data-step-next]');
+  check(await stepVisible(3), 'étape 3 affichée');
+  check(!(await page.isVisible('#v-name-de-error')), 'étape 3 : aucun champ en erreur avant d’avoir été rempli');
+  const range = await page.textContent('[data-result-range]');
+  check(range.includes('1.760.000') && range.includes('2.070.000'), `fourchette calculée : ${range}`);
+  await page.click('fieldset[data-step="3"] [data-step-back]');
+  check(await stepVisible(2) && (await page.inputValue('#v-area-de')) === '150', 'retour : la surface saisie est gardée');
+  await page.press('#v-year-de', 'Enter');
+  check(await stepVisible(3), 'touche Entrée : passage à l’étape suivante');
+  await page.fill('#v-name-de', 'Erika Muster');
+  await page.fill('#v-email-de', 'erika@beispiel.de');
+  await page.click('fieldset[data-step="3"] button[type="submit"]');
+  await page.waitForTimeout(800);
+  const valuationMail = await page.inputValue('#bewertung-form [data-form-text]');
+  check(valuationMail.includes('Schwabing') && valuationMail.includes('1.760.000') && valuationMail.includes('Beispielwerte'), 'e-mail d\'estimation préparé avec la fourchette');
+  await page.goto(BASE + '/fr/vendre', { waitUntil: 'networkidle' });
+  check((await page.textContent('[data-step-tab="1"]')).includes('Le bien'), 'estimation en français');
+
+  // 7. sans JavaScript, tous les biens restent affichés
   const nojs = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await nojs.goto(BASE + '/immobilien?angebot=miete', { waitUntil: 'networkidle' });
   check((await nojs.$$('[data-item]:not([hidden])')).length === 8, 'sans JavaScript : 8 biens affichés');

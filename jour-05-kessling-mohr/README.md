@@ -2,7 +2,7 @@
 
 Site d'une agence immobilière haut de gamme **fictive** à Munich, en allemand (par défaut), anglais et français.
 
-**État (30.11.2026) :** le cœur du site est fait (accueil, liste des biens avec la recherche en phrase, 8 fiches de biens). Il attend l'avis de Romiche sur un aperçu avant la suite : estimation en plusieurs étapes, pages de l'agence et de contact complètes, finitions.
+**État (30.11.2026) :** site complet dans les trois langues, sur un aperçu Vercel. Le design a été validé par Romiche au point d'étape. La mise en production attend son accord.
 
 ## Ce qui est nouveau par rapport au jour 4
 
@@ -10,6 +10,7 @@ Site d'une agence immobilière haut de gamme **fictive** à Munich, en allemand 
 - **Une page par bien**, générée depuis une collection de contenus, avec le même identifiant dans les trois langues.
 - **La recherche en phrase** : « Ich suche eine *Wohnung* zum *Kauf* in *Schwabing*… », où chaque mot en italique est une vraie liste déroulante ; le bouton annonce le nombre de biens, la recherche reste dans l'adresse.
 - **Le certificat énergétique** obligatoire en Allemagne (GEG § 87) sur chaque fiche, avec une échelle en noir et blanc et un repère laiton.
+- **Une estimation en trois étapes** (page Vendre) : chaque étape est validée avant la suivante, on peut revenir en arrière sans rien perdre, et la fourchette est marquée « valeurs d'exemple ».
 
 ## Technique
 

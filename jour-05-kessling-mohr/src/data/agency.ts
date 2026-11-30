@@ -19,6 +19,9 @@ export const agency = {
   buyerCommission: '3,57 %',
 };
 
+/** Prix moyen d'exemple au m² pour un quartier de Munich non listé (estimation en ligne). */
+export const MUNICH_AVERAGE_SQM = 9800;
+
 /** Jour de la semaine (0 = dimanche) → heures de bureau, ou null si fermé. */
 export const hours: Record<number, { open: string; close: string } | null> = {
   1: { open: '09:00', close: '18:00' },

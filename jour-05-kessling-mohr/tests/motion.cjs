@@ -6,7 +6,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:5179';
   const bad = [];
   for (const [w, h] of [[1280, 860], [390, 844]]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage();
-    for (const path of ['/', '/immobilien', '/immobilien/herzogpark-penthouse', '/ueber-uns', '/fr']) {
+    for (const path of ['/', '/immobilien', '/immobilien/herzogpark-penthouse', '/verkaufen', '/ueber-uns', '/fr']) {
       await p.goto(BASE + path, { waitUntil: 'networkidle' });
       const H = await p.evaluate(() => document.documentElement.scrollHeight);
       for (let y = 0; y <= H; y += Math.round(h * 0.6)) {

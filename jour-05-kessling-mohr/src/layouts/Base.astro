@@ -54,6 +54,7 @@ const agencySchema = {
   knowsLanguage: ['de', 'en', 'fr', 'it'],
   telephone: agency.phone,
   email: agency.email,
+  contactPoint: { '@type': 'ContactPoint', telephone: agency.phone, email: agency.email, contactType: 'customer service', areaServed: 'DE', availableLanguage: ['German', 'English', 'French', 'Italian'] },
   address: { '@type': 'PostalAddress', streetAddress: agency.street, postalCode: agency.postalCode, addressLocality: agency.city, addressCountry: agency.country },
   geo: { '@type': 'GeoCoordinates', latitude: agency.geo.lat, longitude: agency.geo.lng },
   openingHoursSpecification: Object.entries(hours)
