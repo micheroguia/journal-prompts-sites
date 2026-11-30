@@ -1,0 +1,17 @@
+[
+  { "id": "kessling", "order": 1, "partner": true, "name": "Clara Kessling", "photo": "../assets/photos/team-kessling.jpg",
+    "role": { "de": "Gründerin, Verkauf", "en": "Founder, sales", "fr": "Fondatrice, vente" },
+    "bio": { "de": "Clara Kessling hat die Agentur 2009 gegründet, nach acht Jahren in der Projektentwicklung. Sie begleitet Verkäufe von der ersten Bewertung bis zum Notartermin.", "en": "Clara Kessling founded the agency in 2009 after eight years in property development. She guides sales from the first valuation to the notary appointment.", "fr": "Clara Kessling a fondé l’agence en 2009, après huit ans dans la promotion immobilière. Elle accompagne les ventes de la première estimation jusqu’au rendez-vous chez le notaire." },
+    "languages": { "de": "Deutsch, Englisch", "en": "German, English", "fr": "allemand, anglais" },
+    "alt": { "de": "Clara Kessling im schwarzen Blazer, lächelnd.", "en": "Clara Kessling in a black blazer, smiling.", "fr": "Clara Kessling en blazer noir, souriante." } },
+  { "id": "mohr", "order": 2, "partner": true, "name": "Maximilian Mohr", "photo": "../assets/photos/team-mohr.jpg",
+    "role": { "de": "Partner, Verkauf und Bewertung", "en": "Partner, sales and valuation", "fr": "Associé, vente et estimation" },
+    "bio": { "de": "Maximilian Mohr ist seit 2014 Partner. Als zertifizierter Sachverständiger für Immobilienbewertung erstellt er die Wertermittlungen der Agentur.", "en": "Maximilian Mohr has been a partner since 2014. A certified property valuer, he prepares the agency’s valuations.", "fr": "Maximilian Mohr est associé depuis 2014. Expert certifié en évaluation immobilière, il réalise les estimations de l’agence." },
+    "languages": { "de": "Deutsch, Englisch, Italienisch", "en": "German, English, Italian", "fr": "allemand, anglais, italien" },
+    "alt": { "de": "Maximilian Mohr im dunklen Anzug mit Krawatte.", "en": "Maximilian Mohr in a dark suit and tie.", "fr": "Maximilian Mohr en costume sombre et cravate." } },
+  { "id": "lambert", "order": 3, "partner": false, "name": "Sophie Lambert", "photo": "../assets/photos/team-lambert.jpg",
+    "role": { "de": "Vermietung", "en": "Lettings", "fr": "Location" },
+    "bio": { "de": "Sophie Lambert kam aus Lyon nach München und betreut die Vermietung, besonders für Mieterinnen und Mieter, die neu in der Stadt sind.", "en": "Sophie Lambert moved to Munich from Lyon and looks after lettings, especially for tenants who are new to the city.", "fr": "Sophie Lambert est arrivée de Lyon à Munich ; elle s’occupe de la location, en particulier pour les locataires qui découvrent la ville." },
+    "languages": { "de": "Französisch, Deutsch, Englisch", "en": "French, German, English", "fr": "français, allemand, anglais" },
+    "alt": { "de": "Sophie Lambert im schwarzen Blazer vor einer hellen Wand.", "en": "Sophie Lambert in a black blazer in front of a pale wall.", "fr": "Sophie Lambert en blazer noir devant un mur clair." } }
+]

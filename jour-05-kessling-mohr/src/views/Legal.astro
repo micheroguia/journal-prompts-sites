@@ -1,0 +1,20 @@
+---
+// Impressum et Datenschutz : textes en Markdown (src/content/legal/<langue>/), pages non indexées
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { Locale } from '../i18n';
+
+interface Props { locale: Locale; page: 'imprint' | 'privacy' }
+const { locale, page } = Astro.props;
+const [entry] = await getCollection('legal', (e) => e.data.locale === locale && e.data.page === page);
+if (!entry) throw new Error(`Texte légal manquant : ${locale}/${page}`);
+const { Content } = await render(entry);
+---
+<Base locale={locale} route={page} title={`${entry.data.title} – Kessling & Mohr`} description={entry.data.description} noindex>
+  <article class="wrap py-12 lg:py-20">
+    <h1 class="h-display">{entry.data.title}</h1>
+    <div class="legal mt-10 max-w-[68ch]">
+      <Content />
+    </div>
+  </article>
+</Base>

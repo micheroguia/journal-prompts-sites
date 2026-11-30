@@ -1,0 +1,242 @@
+[
+  {
+    "id": "schwabing-penthouse-miete", "order": 1, "number": "KM-115", "deal": "miete", "type": "penthouse", "district": "schwabing",
+    "title": { "de": "Penthouse am Englischen Garten", "en": "Penthouse by the English Garden", "fr": "Penthouse près du Jardin anglais" },
+    "teaser": {
+      "de": "Teilmöbliertes Penthouse mit 64 m² Dachterrasse, fünf Minuten vom Englischen Garten.",
+      "en": "Part-furnished penthouse with a 64 m² roof terrace, five minutes from the English Garden.",
+      "fr": "Penthouse en partie meublé, 64 m² de toit-terrasse, à cinq minutes du Jardin anglais."
+    },
+    "description": {
+      "de": "Das Penthouse liegt im sechsten Stock eines 2021 fertiggestellten Hauses an einer ruhigen Seitenstraße. Wohnen, Essen und Kochen teilen sich einen offenen Raum mit Fensterfront zur Terrasse; ein Arbeitszimmer und zwei Schlafzimmer mit eigenen Bädern liegen im ruhigen Flügel.\n\nDie Wohnung wird teilmöbliert vermietet: Küche, Einbauschränke, Sofalandschaft und Leuchten bleiben. Geheizt und gekühlt wird über eine Wärmepumpe, der Strom kommt zum Teil vom eigenen Dach.",
+      "en": "The penthouse sits on the sixth floor of a building completed in 2021, on a quiet side street. Living, dining and cooking share one open room with glazing onto the terrace; a study and two bedrooms, each with its own bathroom, are in the quiet wing.\n\nIt is let part-furnished: the kitchen, built-in wardrobes, sofa and lighting stay. A heat pump heats and cools the flat, and part of the electricity comes from panels on the roof.",
+      "fr": "Le penthouse occupe le sixième étage d’un immeuble achevé en 2021, dans une rue calme. Séjour, salle à manger et cuisine forment une seule pièce ouverte sur la terrasse ; un bureau et deux chambres, chacune avec sa salle de bains, sont regroupés dans l’aile calme.\n\nIl est loué en partie meublé : la cuisine, les placards, le canapé et les luminaires restent. Une pompe à chaleur chauffe et rafraîchit l’appartement, et une partie de l’électricité vient des panneaux du toit."
+    },
+    "highlights": {
+      "de": ["Dachterrasse 64 m² mit Blick über Schwabing", "Teilmöbliert, Einbauküche mit Weinkühlschrank", "Zwei Schlafzimmer mit eigenen Bädern", "Wärmepumpe und Photovoltaik"],
+      "en": ["64 m² roof terrace over Schwabing", "Part-furnished, fitted kitchen with wine fridge", "Two bedrooms with their own bathrooms", "Heat pump and solar panels"],
+      "fr": ["Toit-terrasse de 64 m² sur Schwabing", "En partie meublé, cuisine équipée avec cave à vin", "Deux chambres avec salle de bains privative", "Pompe à chaleur et panneaux solaires"]
+    },
+    "price": 7900, "serviceCharge": 620, "area": 176, "rooms": 4, "bedrooms": 2, "bathrooms": 2, "year": 2021,
+    "floor": { "de": "6. OG (Dachgeschoss), Aufzug", "en": "6th floor (top floor), lift", "fr": "6e étage (dernier étage), ascenseur" },
+    "outdoor": { "de": "Dachterrasse 64 m²", "en": "Roof terrace 64 m²", "fr": "Toit-terrasse 64 m²" },
+    "available": { "de": "ab 1. Januar 2027", "en": "from 1 January 2027", "fr": "à partir du 1er janvier 2027" },
+    "energy": { "certificate": "bedarf", "value": 27, "source": "waermepumpe", "year": 2021, "class": "A+" },
+    "photos": [
+      { "src": "../assets/photos/schwabing-penthouse-miete-1.jpg", "alt": { "de": "Dachterrasse mit Holzboden und Blumen, dahinter die Stadt in der Abenddämmerung.", "en": "Roof terrace with wooden decking and flowers, the city at dusk behind it.", "fr": "Toit-terrasse au sol en bois et fleuri, la ville au crépuscule en arrière-plan." } },
+      { "src": "../assets/photos/schwabing-penthouse-miete-2.jpg", "alt": { "de": "Wohnbereich in Creme mit großer Sofalandschaft.", "en": "Cream living area with a large sectional sofa.", "fr": "Séjour crème avec un grand canapé d’angle." } },
+      { "src": "../assets/photos/schwabing-penthouse-miete-3.jpg", "alt": { "de": "Schlafzimmer in Grau und Weiß mit Polsterbett und Sessel.", "en": "Grey and white bedroom with an upholstered bed and an armchair.", "fr": "Chambre gris et blanc, lit capitonné et fauteuil." } },
+      { "src": "../assets/photos/schwabing-penthouse-miete-4.jpg", "alt": { "de": "Bad mit Holzwand, frei stehender Wanne und rundem Spiegel.", "en": "Bathroom with a timber wall, freestanding bath and round mirror.", "fr": "Salle de bains avec mur en bois, baignoire îlot et miroir rond." } }
+    ]
+  },
+  {
+    "id": "maxvorstadt-wohnung", "order": 2, "number": "KM-113", "deal": "miete", "type": "wohnung", "district": "maxvorstadt",
+    "title": { "de": "Stadtwohnung bei den Pinakotheken", "en": "City flat by the Pinakotheken", "fr": "Appartement près des Pinacothèques" },
+    "teaser": {
+      "de": "Drei Zimmer mit Loggia, zwischen Museen, Universität und Cafés. Sofort frei.",
+      "en": "Three rooms with a loggia, between museums, the university and cafés. Available now.",
+      "fr": "Trois pièces avec loggia, entre musées, université et cafés. Libre tout de suite."
+    },
+    "description": {
+      "de": "Die Wohnung liegt im vierten Stock eines Neubaus von 2016, mitten im Kunstareal. Der Wohnraum mit offener Küche öffnet sich auf eine Loggia zum ruhigen Innenhof; die beiden Schlafzimmer liegen zur Straße mit Schallschutzfenstern.\n\nEichenparkett, Fußbodenheizung und ein Bad mit bodengleicher Dusche. Ein Kellerabteil und ein Fahrradraum gehören dazu, ein Tiefgaragenplatz kann für 180 € im Monat dazugemietet werden.",
+      "en": "The flat is on the fourth floor of a 2016 building in the heart of the museum quarter. The living room and open kitchen lead onto a loggia over the quiet courtyard; both bedrooms face the street, behind soundproof windows.\n\nOak parquet, underfloor heating and a bathroom with a walk-in shower. A cellar and a bike room are included, and a garage space can be rented for €180 a month.",
+      "fr": "L’appartement est au quatrième étage d’un immeuble de 2016, au cœur du quartier des musées. Le séjour avec cuisine ouverte donne sur une loggia côté cour, au calme ; les deux chambres sont côté rue, derrière des fenêtres isolantes.\n\nParquet en chêne, chauffage au sol et salle de bains avec douche à l’italienne. Une cave et un local à vélos sont inclus ; une place de parking peut être louée en plus pour 180 € par mois."
+    },
+    "highlights": {
+      "de": ["Loggia zum ruhigen Innenhof", "Fußbodenheizung und Eichenparkett", "Fünf Gehminuten zur U-Bahn", "Tiefgaragenplatz optional"],
+      "en": ["Loggia over a quiet courtyard", "Underfloor heating and oak parquet", "Five minutes’ walk to the U-Bahn", "Garage space optional"],
+      "fr": ["Loggia sur une cour calme", "Chauffage au sol et parquet en chêne", "Métro à cinq minutes à pied", "Place de parking en option"]
+    },
+    "price": 3150, "serviceCharge": 290, "area": 94, "rooms": 3, "bedrooms": 2, "bathrooms": 1, "year": 2016,
+    "floor": { "de": "4. OG, Aufzug", "en": "4th floor, lift", "fr": "4e étage, ascenseur" },
+    "outdoor": { "de": "Loggia 8 m²", "en": "Loggia 8 m²", "fr": "Loggia 8 m²" },
+    "available": { "de": "ab sofort", "en": "now", "fr": "tout de suite" },
+    "energy": { "certificate": "bedarf", "value": 42, "source": "fernwaerme", "year": 2016, "class": "A" },
+    "photos": [
+      { "src": "../assets/photos/maxvorstadt-wohnung-1.jpg", "alt": { "de": "Wohnzimmer mit grauem Sofa, Couchtisch aus Holz und zwei Lederhockern.", "en": "Living room with a grey sofa, a wooden coffee table and two leather pouffes.", "fr": "Séjour avec canapé gris, table basse en bois et deux poufs en cuir." } },
+      { "src": "../assets/photos/maxvorstadt-wohnung-2.jpg", "alt": { "de": "Küche in Weiß und Grau mit Rückwand aus Marmor.", "en": "White and grey kitchen with a marble splashback.", "fr": "Cuisine blanche et grise, crédence en marbre." } },
+      { "src": "../assets/photos/maxvorstadt-wohnung-3.jpg", "alt": { "de": "Schlafzimmer mit blauer Wand und Papierleuchte über dem Bett.", "en": "Bedroom with a blue wall and a paper lantern above the bed.", "fr": "Chambre au mur bleu, suspension en papier au-dessus du lit." } },
+      { "src": "../assets/photos/maxvorstadt-wohnung-4.jpg", "alt": { "de": "Bad mit Glasdusche und Waschtisch in Anthrazit.", "en": "Bathroom with a glass shower and a charcoal vanity unit.", "fr": "Salle de bains avec douche vitrée et meuble vasque anthracite." } }
+    ]
+  },
+  {
+    "id": "schwabing-altbau", "order": 3, "number": "KM-111", "deal": "kauf", "type": "wohnung", "district": "schwabing",
+    "title": { "de": "Jugendstil-Altbau in Schwabing", "en": "Art Nouveau flat in Schwabing", "fr": "Appartement Art nouveau à Schwabing" },
+    "teaser": {
+      "de": "3,40 m Deckenhöhe, Stuck und Kamin: 168 m² in einem Haus von 1902, 2021 saniert.",
+      "en": "3.4 m ceilings, plasterwork and a fireplace: 168 m² in a 1902 building, renovated in 2021.",
+      "fr": "3,40 m sous plafond, moulures et cheminée : 168 m² dans un immeuble de 1902, rénové en 2021."
+    },
+    "description": {
+      "de": "Die Wohnung im dritten Stock eines denkmalgeschützten Jugendstilhauses verbindet den Charakter von 1902 mit Technik von heute. Stuckdecken, Flügeltüren und Fischgrätparkett wurden 2021 aufgearbeitet, Leitungen, Bäder und Küche komplett erneuert.\n\nVier Zimmer liegen an einem langen Flur: der Salon mit Kamin, ein Esszimmer, das sich zur Küche öffnet, und zwei Schlafzimmer. Der Balkon geht zum begrünten Hof. Für Denkmal-Abschreibungen bitte steuerlich beraten lassen.",
+      "en": "This third-floor flat in a listed Art Nouveau building combines the character of 1902 with today’s comfort. Plaster ceilings, double doors and herringbone parquet were restored in 2021; wiring, bathrooms and kitchen are all new.\n\nFour rooms open off a long hallway: the drawing room with its fireplace, a dining room that opens to the kitchen, and two bedrooms. The balcony faces the green courtyard. For tax relief on listed buildings, please ask a tax adviser.",
+      "fr": "Au troisième étage d’un immeuble Art nouveau classé, cet appartement allie le charme de 1902 au confort d’aujourd’hui. Moulures, portes doubles et parquet à bâtons rompus ont été restaurés en 2021 ; électricité, salles de bains et cuisine sont neuves.\n\nQuatre pièces s’ouvrent sur un long couloir : le salon avec cheminée, une salle à manger ouverte sur la cuisine et deux chambres. Le balcon donne sur la cour arborée. Pour les avantages fiscaux liés aux monuments classés, consultez un conseiller fiscal."
+    },
+    "highlights": {
+      "de": ["Deckenhöhe 3,40 m, Stuck und Flügeltüren", "Holzkamin im Salon", "Fischgrätparkett, 2021 aufgearbeitet", "Denkmalschutz"],
+      "en": ["3.4 m ceilings, plasterwork and double doors", "Wood-burning fireplace in the drawing room", "Herringbone parquet, restored in 2021", "Listed building"],
+      "fr": ["3,40 m sous plafond, moulures et portes doubles", "Cheminée à bois dans le salon", "Parquet à bâtons rompus restauré en 2021", "Immeuble classé"]
+    },
+    "price": 2480000, "area": 168, "rooms": 4, "bedrooms": 2, "bathrooms": 2, "year": 1902, "renovated": 2021,
+    "floor": { "de": "3. OG, Aufzug", "en": "3rd floor, lift", "fr": "3e étage, ascenseur" },
+    "outdoor": { "de": "Balkon zum Hof, 9 m²", "en": "Balcony over the courtyard, 9 m²", "fr": "Balcon sur cour, 9 m²" },
+    "available": { "de": "nach Vereinbarung", "en": "by arrangement", "fr": "à convenir" },
+    "energy": { "certificate": "verbrauch", "value": 112, "source": "gas", "year": 1902, "class": "D" },
+    "photos": [
+      { "src": "../assets/photos/schwabing-altbau-1.jpg", "alt": { "de": "Wohnzimmer mit Kassettendecke, Einbauregalen und Kamin.", "en": "Living room with a coffered ceiling, built-in shelves and a fireplace.", "fr": "Salon avec plafond à caissons, bibliothèques encastrées et cheminée." } },
+      { "src": "../assets/photos/schwabing-altbau-2.jpg", "alt": { "de": "Weiße Altbaufassade mit Stuck, von unten gesehen.", "en": "White period façade with plaster ornaments, seen from below.", "fr": "Façade ancienne blanche à moulures, vue d’en bas." } },
+      { "src": "../assets/photos/schwabing-altbau-3.jpg", "alt": { "de": "Schlafzimmer mit Holzdielen, gemustertem Teppich und großem Fenster.", "en": "Bedroom with floorboards, a patterned rug and a large window.", "fr": "Chambre au parquet ancien, tapis à motifs et grande fenêtre." } },
+      { "src": "../assets/photos/schwabing-altbau-4.jpg", "alt": { "de": "Weiße Küche mit Arbeitsplatte aus Marmor und Gasherd.", "en": "White kitchen with a marble worktop and a gas hob.", "fr": "Cuisine blanche, plan de travail en marbre et plaque au gaz." } }
+    ]
+  },
+  {
+    "id": "lehel-loft", "order": 4, "number": "KM-108", "deal": "miete", "type": "wohnung", "district": "altstadt-lehel",
+    "title": { "de": "Loft im ehemaligen Hofatelier", "en": "Loft in a former courtyard studio", "fr": "Loft dans un ancien atelier sur cour" },
+    "teaser": {
+      "de": "Sechs Meter Raumhöhe, Galerie und eigene Hofterrasse, zwei Straßen von der Isar.",
+      "en": "Six-metre ceilings, a gallery and a private courtyard terrace, two streets from the Isar.",
+      "fr": "Six mètres sous plafond, une mezzanine et une terrasse sur cour, à deux rues de l’Isar."
+    },
+    "description": {
+      "de": "Das Atelier eines Bildhauers von 1911 wurde 2018 zu einem Loft umgebaut. Der Hauptraum ist sechs Meter hoch und bekommt sein Licht durch eine Stahlfensterfront nach Norden, wie früher die Werkstatt. Auf der Galerie liegen die beiden Schlafzimmer.\n\nDie Küche ist mit Geräten von Gaggenau ausgestattet, das Bad hat eine Regendusche. Vor dem Eingang liegt eine eigene Terrasse im ruhigen Innenhof.",
+      "en": "A sculptor’s studio from 1911 was converted into a loft in 2018. The main room is six metres high and lit by a north-facing steel window wall, just like the old workshop. The two bedrooms are up on the gallery.\n\nThe kitchen has Gaggenau appliances and the bathroom a rain shower. In front of the entrance is a private terrace in the quiet courtyard.",
+      "fr": "L’atelier d’un sculpteur, construit en 1911, a été transformé en loft en 2018. La pièce principale fait six mètres de haut et reçoit la lumière du nord par une verrière en acier, comme l’ancien atelier. Les deux chambres sont sur la mezzanine.\n\nLa cuisine est équipée d’appareils Gaggenau et la salle de bains d’une douche pluie. Devant l’entrée, une terrasse privative donne sur une cour calme."
+    },
+    "highlights": {
+      "de": ["Raumhöhe sechs Meter, Stahlfensterfront", "Galerie mit zwei Schlafzimmern", "Eigene Terrasse im Innenhof", "Küche mit Gaggenau-Geräten"],
+      "en": ["Six-metre ceilings, steel window wall", "Gallery with two bedrooms", "Private courtyard terrace", "Kitchen with Gaggenau appliances"],
+      "fr": ["Six mètres sous plafond, verrière en acier", "Mezzanine avec deux chambres", "Terrasse privative sur cour", "Cuisine équipée Gaggenau"]
+    },
+    "price": 5400, "serviceCharge": 480, "area": 132, "rooms": 3, "bedrooms": 2, "bathrooms": 1, "year": 1911, "renovated": 2018,
+    "floor": { "de": "Erdgeschoss und Galerie", "en": "Ground floor and gallery", "fr": "Rez-de-chaussée et mezzanine" },
+    "outdoor": { "de": "Hofterrasse 18 m²", "en": "Courtyard terrace 18 m²", "fr": "Terrasse sur cour 18 m²" },
+    "available": { "de": "ab 1. Februar 2027", "en": "from 1 February 2027", "fr": "à partir du 1er février 2027" },
+    "energy": { "certificate": "verbrauch", "value": 88, "source": "fernwaerme", "year": 1911, "class": "C" },
+    "photos": [
+      { "src": "../assets/photos/lehel-loft-1.jpg", "alt": { "de": "Loft mit Galerie, Holzboden und langem Esstisch im Abendlicht.", "en": "Loft with a gallery, wooden floor and a long dining table in evening light.", "fr": "Loft avec mezzanine, sol en bois et longue table dans la lumière du soir." } },
+      { "src": "../assets/photos/lehel-loft-2.jpg", "alt": { "de": "Loft mit Backsteinwänden, Stahlträgern und einem Sofa im Vordergrund.", "en": "Loft with brick walls, steel beams and a sofa in the foreground.", "fr": "Loft aux murs de brique et poutres en acier, un canapé au premier plan." } },
+      { "src": "../assets/photos/lehel-loft-3.jpg", "alt": { "de": "Küche in Anthrazit mit Einbaugeräten und Arbeitsplatte aus Stein.", "en": "Charcoal kitchen with built-in appliances and a stone worktop.", "fr": "Cuisine anthracite, appareils encastrés et plan de travail en pierre." } },
+      { "src": "../assets/photos/lehel-loft-4.jpg", "alt": { "de": "Bad mit indirekt beleuchteten Wandnischen.", "en": "Bathroom with softly lit wall niches.", "fr": "Salle de bains aux niches murales éclairées." } }
+    ]
+  },
+  {
+    "id": "herzogpark-penthouse", "order": 5, "number": "KM-104", "featured": true, "deal": "kauf", "type": "penthouse", "district": "bogenhausen",
+    "title": { "de": "Penthouse am Herzogpark", "en": "Penthouse by the Herzogpark", "fr": "Penthouse au Herzogpark" },
+    "teaser": {
+      "de": "Fünf Zimmer über den Baumkronen, 86 m² Dachterrasse und an Föhntagen die Alpen im Blick.",
+      "en": "Five rooms above the treetops, an 86 m² roof terrace and, on clear föhn days, the Alps in view.",
+      "fr": "Cinq pièces au-dessus des arbres, 86 m² de toit-terrasse et, les jours de foehn, les Alpes à l’horizon."
+    },
+    "description": {
+      "de": "Das Penthouse nimmt das ganze oberste Geschoss eines 2019 fertiggestellten Stadthauses am Herzogpark ein. Der Aufzug öffnet direkt in die Diele; von dort reicht der Blick durch den 60 m² großen Wohn- und Essbereich bis auf die Terrasse.\n\nDie Dachterrasse umläuft die Wohnung auf drei Seiten. Nach Süden geht der Blick über die Isarauen, an Föhntagen bis zu den Alpen. Zwei Tiefgaragenplätze mit Ladestation und ein Kellerabteil gehören dazu.",
+      "en": "The penthouse takes up the entire top floor of a townhouse completed in 2019 by the Herzogpark. The lift opens straight into the hall, from where the view runs through the 60 m² living and dining area out to the terrace.\n\nThe roof terrace wraps around three sides of the flat. To the south you look over the Isar meadows and, on föhn days, all the way to the Alps. Two garage spaces with a charging point and a cellar are included.",
+      "fr": "Le penthouse occupe tout le dernier étage d’une maison de ville achevée en 2019, au bord du Herzogpark. L’ascenseur s’ouvre directement sur l’entrée ; de là, le regard traverse les 60 m² du séjour jusqu’à la terrasse.\n\nLe toit-terrasse entoure l’appartement sur trois côtés. Au sud, la vue passe au-dessus des prairies de l’Isar et, les jours de foehn, jusqu’aux Alpes. Deux places de parking avec borne de recharge et une cave sont comprises."
+    },
+    "highlights": {
+      "de": ["Aufzug direkt in die Wohnung", "Dachterrasse 86 m² auf drei Seiten", "Fußbodenheizung, elektrische Außenjalousien", "Zwei Tiefgaragenplätze mit Ladestation"],
+      "en": ["Lift opening straight into the flat", "86 m² roof terrace on three sides", "Underfloor heating, electric blinds", "Two garage spaces with charging point"],
+      "fr": ["Ascenseur privatif jusque dans l’appartement", "Toit-terrasse de 86 m² sur trois côtés", "Chauffage au sol, stores électriques", "Deux places de parking avec borne de recharge"]
+    },
+    "price": 3950000, "area": 214, "rooms": 5, "bedrooms": 3, "bathrooms": 2, "year": 2019,
+    "floor": { "de": "5. OG (Dachgeschoss), Aufzug", "en": "5th floor (top floor), lift", "fr": "5e étage (dernier étage), ascenseur" },
+    "outdoor": { "de": "Dachterrasse 86 m²", "en": "Roof terrace 86 m²", "fr": "Toit-terrasse 86 m²" },
+    "available": { "de": "nach Vereinbarung", "en": "by arrangement", "fr": "à convenir" },
+    "energy": { "certificate": "bedarf", "value": 38, "source": "fernwaerme", "year": 2019, "class": "A" },
+    "photos": [
+      { "src": "../assets/photos/herzogpark-penthouse-1.jpg", "alt": { "de": "Dachterrasse mit Lounge-Möbeln und einem Baum im Pflanzkübel unter dem Abendhimmel.", "en": "Roof terrace with lounge furniture and a tree in a planter under the evening sky.", "fr": "Toit-terrasse avec salon d’extérieur et arbre en bac, sous le ciel du soir." } },
+      { "src": "../assets/photos/herzogpark-penthouse-2.jpg", "alt": { "de": "Wohnbereich mit hellem Sofa vor raumhohen Fenstern.", "en": "Living area with a pale sofa in front of floor-to-ceiling windows.", "fr": "Séjour avec canapé clair devant des baies vitrées." } },
+      { "src": "../assets/photos/herzogpark-penthouse-3.jpg", "alt": { "de": "Dunkle Küche mit Kochinsel, zwei Barhockern und Pendelleuchten.", "en": "Dark kitchen with an island, two bar stools and pendant lights.", "fr": "Cuisine sombre avec îlot, deux tabourets et suspensions." } },
+      { "src": "../assets/photos/herzogpark-penthouse-4.jpg", "alt": { "de": "Bad mit frei stehender Wanne vor einer Wand aus Naturstein.", "en": "Bathroom with a freestanding bath against a natural stone wall.", "fr": "Salle de bains avec baignoire îlot devant un mur en pierre." } }
+    ]
+  },
+  {
+    "id": "nymphenburg-stadthaus", "order": 6, "number": "KM-102", "deal": "kauf", "type": "haus", "district": "nymphenburg",
+    "title": { "de": "Stadthaus nahe dem Schlosspark", "en": "Townhouse near the palace park", "fr": "Maison de ville près du parc du château" },
+    "teaser": {
+      "de": "Sechs Zimmer auf vier Ebenen, eigener Garten, drei Minuten zum Nymphenburger Schlosspark.",
+      "en": "Six rooms over four levels, a private garden, three minutes from the Nymphenburg palace park.",
+      "fr": "Six pièces sur quatre niveaux, un jardin privatif, à trois minutes du parc du château de Nymphenburg."
+    },
+    "description": {
+      "de": "Das Reihenendhaus von 1928 wurde 2020 von einem Münchner Architekturbüro behutsam erneuert. Im Erdgeschoss liegen Wohnzimmer und Küche mit Zugang zur Terrasse, darüber zwei Kinderzimmer und ein Bad, unter dem Dach das Elternschlafzimmer mit eigenem Bad.\n\nHolzvertäfelungen und Treppe sind original, Fenster, Dach und Leitungen neu. Der Garten ist nach Westen ausgerichtet. Kindergärten, Schulen und die Tram liegen in Gehweite.",
+      "en": "This 1928 end-of-terrace house was carefully renewed in 2020 by a Munich architecture practice. The ground floor holds the living room and kitchen, opening onto the terrace; above are two children’s rooms and a bathroom, and under the roof the main bedroom with its own bathroom.\n\nThe panelling and staircase are original; windows, roof and wiring are new. The garden faces west. Nurseries, schools and the tram are all within walking distance.",
+      "fr": "Cette maison de ville de 1928, en bout de rangée, a été rénovée avec soin en 2020 par un cabinet d’architectes munichois. Au rez-de-chaussée, le séjour et la cuisine ouvrent sur la terrasse ; à l’étage, deux chambres d’enfant et une salle de bains ; sous le toit, la chambre parentale avec sa salle de bains.\n\nBoiseries et escalier sont d’origine ; fenêtres, toiture et réseaux sont neufs. Le jardin est orienté à l’ouest. Crèches, écoles et tramway sont accessibles à pied."
+    },
+    "highlights": {
+      "de": ["Eigener Westgarten mit Terrasse", "Originale Holzvertäfelung und Treppe", "Dach, Fenster und Leitungen 2020 erneuert", "Schlosspark in drei Gehminuten"],
+      "en": ["Private west-facing garden and terrace", "Original panelling and staircase", "Roof, windows and wiring renewed in 2020", "Palace park three minutes’ walk away"],
+      "fr": ["Jardin privatif à l’ouest avec terrasse", "Boiseries et escalier d’origine", "Toiture, fenêtres et réseaux refaits en 2020", "Parc du château à trois minutes à pied"]
+    },
+    "price": 2950000, "area": 196, "plot": 310, "rooms": 6, "bedrooms": 4, "bathrooms": 2, "year": 1928, "renovated": 2020,
+    "floor": { "de": "Keller, Erdgeschoss, Obergeschoss, Dachgeschoss", "en": "Basement, ground, first and attic floors", "fr": "Sous-sol, rez-de-chaussée, étage et combles" },
+    "outdoor": { "de": "Garten 140 m² mit Terrasse", "en": "Garden 140 m² with terrace", "fr": "Jardin de 140 m² avec terrasse" },
+    "available": { "de": "ab April 2027", "en": "from April 2027", "fr": "à partir d’avril 2027" },
+    "energy": { "certificate": "bedarf", "value": 94, "source": "gas", "year": 1928, "class": "C" },
+    "photos": [
+      { "src": "../assets/photos/nymphenburg-stadthaus-1.jpg", "alt": { "de": "Wohnzimmer mit Holzvertäfelung, rundem Sofa und Tischen aus Marmor.", "en": "Living room with wood panelling, a curved sofa and marble tables.", "fr": "Séjour lambrissé de bois, canapé arrondi et tables en marbre." } },
+      { "src": "../assets/photos/nymphenburg-stadthaus-2.jpg", "alt": { "de": "Wohnraum mit Holzdecke, Pendelleuchten und Raumteiler aus Holz.", "en": "Living space with a timber ceiling, pendant lights and a wooden screen.", "fr": "Pièce à vivre avec plafond en bois, suspensions et claustra en bois." } },
+      { "src": "../assets/photos/nymphenburg-stadthaus-3.jpg", "alt": { "de": "Schlafzimmer mit gepolstertem Kopfteil in Petrol und Wandleuchten.", "en": "Bedroom with a teal upholstered headboard and wall lights.", "fr": "Chambre avec tête de lit capitonnée bleu canard et appliques." } },
+      { "src": "../assets/photos/nymphenburg-stadthaus-4.jpg", "alt": { "de": "Hauseingang mit Laterne und Kletterpflanze, davor ein Fahrrad.", "en": "Front door with a lantern and a climbing plant, a bicycle in front.", "fr": "Entrée de maison avec lanterne et plante grimpante, un vélo devant." } }
+    ]
+  },
+  {
+    "id": "bogenhausen-gartenwohnung", "order": 7, "number": "KM-099", "deal": "kauf", "type": "wohnung", "district": "bogenhausen",
+    "title": { "de": "Gartenwohnung in ruhiger Villenstraße", "en": "Garden flat on a quiet villa street", "fr": "Rez-de-jardin dans une rue de villas" },
+    "teaser": {
+      "de": "Vier Zimmer, 160 m² eigener Garten und hohe Fenster in einer der ruhigsten Straßen Bogenhausens.",
+      "en": "Four rooms, a 160 m² private garden and tall windows on one of Bogenhausen’s quietest streets.",
+      "fr": "Quatre pièces, 160 m² de jardin privatif et de hautes fenêtres dans l’une des rues les plus calmes de Bogenhausen."
+    },
+    "description": {
+      "de": "Die Wohnung liegt im Erdgeschoss einer Stadtvilla mit nur fünf Parteien. Der Wohnraum ist fast fünf Meter hoch und öffnet sich mit einer Fensterfront auf Terrasse und Garten; die offene Küche hat eine Kochinsel mit Blick ins Grüne.\n\nDrei Schlafzimmer, zwei Bäder und ein Hauswirtschaftsraum. Die Wohnung wird im Juni 2027 bezugsfrei übergeben.",
+      "en": "The flat is on the ground floor of a city villa with just five households. The living room is almost five metres high and opens through a wall of glass onto the terrace and garden; the open kitchen has an island looking out onto the greenery.\n\nThree bedrooms, two bathrooms and a utility room. The flat will be handed over with vacant possession in June 2027.",
+      "fr": "L’appartement occupe le rez-de-chaussée d’une villa urbaine de cinq logements seulement. Le séjour fait près de cinq mètres de haut et s’ouvre par une baie vitrée sur la terrasse et le jardin ; la cuisine ouverte a un îlot face à la verdure.\n\nTrois chambres, deux salles de bains et une buanderie. L’appartement sera remis libre en juin 2027."
+    },
+    "highlights": {
+      "de": ["Eigener Garten 160 m², Terrasse 30 m²", "Wohnraum fast fünf Meter hoch", "Nur fünf Parteien im Haus", "Hauswirtschaftsraum und Kellerabteil"],
+      "en": ["160 m² private garden, 30 m² terrace", "Living room almost five metres high", "Only five households in the building", "Utility room and cellar"],
+      "fr": ["Jardin privatif de 160 m², terrasse de 30 m²", "Séjour de près de cinq mètres de haut", "Seulement cinq logements", "Buanderie et cave"]
+    },
+    "price": 1890000, "area": 142, "rooms": 4, "bedrooms": 3, "bathrooms": 2, "year": 2008,
+    "floor": { "de": "Erdgeschoss", "en": "Ground floor", "fr": "Rez-de-chaussée" },
+    "outdoor": { "de": "Terrasse 30 m², Garten 160 m²", "en": "Terrace 30 m², garden 160 m²", "fr": "Terrasse 30 m², jardin 160 m²" },
+    "available": { "de": "ab Juni 2027", "en": "from June 2027", "fr": "à partir de juin 2027" },
+    "energy": { "certificate": "bedarf", "value": 64, "source": "gas", "year": 2008, "class": "B" },
+    "photos": [
+      { "src": "../assets/photos/bogenhausen-gartenwohnung-1.jpg", "alt": { "de": "Hoher Wohnraum mit Fensterfront zum Garten und Kamin.", "en": "High-ceilinged living room with glazing onto the garden and a fireplace.", "fr": "Séjour haut de plafond, baie vitrée sur le jardin et cheminée." } },
+      { "src": "../assets/photos/bogenhausen-gartenwohnung-2.jpg", "alt": { "de": "Wohnbereich mit weißen Sesseln, Galerie und Kamin.", "en": "Living area with white armchairs, a gallery and a fireplace.", "fr": "Coin salon avec fauteuils blancs, mezzanine et cheminée." } },
+      { "src": "../assets/photos/bogenhausen-gartenwohnung-3.jpg", "alt": { "de": "Offene Küche mit Kochinsel und Blick in den Garten.", "en": "Open kitchen with an island and a view of the garden.", "fr": "Cuisine ouverte avec îlot et vue sur le jardin." } },
+      { "src": "../assets/photos/bogenhausen-gartenwohnung-4.jpg", "alt": { "de": "Helles Schlafzimmer mit Bilderwand und Holzbank am Bettende.", "en": "Bright bedroom with a gallery wall and a wooden bench at the foot of the bed.", "fr": "Chambre lumineuse avec mur de cadres et banc en bois au pied du lit." } }
+    ]
+  },
+  {
+    "id": "gruenwald-villa", "order": 8, "number": "KM-097", "deal": "kauf", "type": "haus", "district": "gruenwald",
+    "title": { "de": "Villa mit Pool in Grünwald", "en": "Villa with pool in Grünwald", "fr": "Villa avec piscine à Grünwald" },
+    "teaser": {
+      "de": "386 m² Wohnfläche, 1.150 m² Grund und ein Pool im parkartigen Garten am Isarhochufer.",
+      "en": "386 m² of living space on a 1,150 m² plot, with a pool in a park-like garden above the Isar.",
+      "fr": "386 m² habitables sur 1 150 m² de terrain, avec piscine dans un jardin paysager au-dessus de l’Isar."
+    },
+    "description": {
+      "de": "Die Villa wurde 2012 nach Plänen eines Münchner Architekten gebaut und seither von nur einer Familie bewohnt. Das Erdgeschoss ist ein einziger offener Raum von Küche bis Kamin, mit Schiebefenstern auf die Poolterrasse.\n\nIm Obergeschoss liegen vier Schlafzimmer und drei Bäder, im Untergeschoss ein Gästeapartment, Fitnessraum und Weinkeller. Geheizt wird mit einer Erdwärmepumpe. Die Doppelgarage hat zwei Ladestationen.",
+      "en": "The villa was built in 2012 to plans by a Munich architect and has been home to just one family since. The ground floor is a single open space from kitchen to fireplace, with sliding glass doors onto the pool terrace.\n\nUpstairs are four bedrooms and three bathrooms; the lower floor holds a guest suite, a gym and a wine cellar. Heating comes from a ground-source heat pump. The double garage has two charging points.",
+      "fr": "La villa a été construite en 2012 sur les plans d’un architecte munichois et n’a eu qu’une seule famille pour propriétaire. Le rez-de-chaussée forme un seul grand espace, de la cuisine à la cheminée, avec des baies coulissantes sur la terrasse de la piscine.\n\nÀ l’étage, quatre chambres et trois salles de bains ; au sous-sol, un appartement d’amis, une salle de sport et une cave à vin. Le chauffage est assuré par une pompe à chaleur géothermique. Le double garage a deux bornes de recharge."
+    },
+    "highlights": {
+      "de": ["Pool 12 × 4 m im Südgarten", "Gästeapartment im Untergeschoss", "Erdwärmepumpe", "Doppelgarage mit zwei Ladestationen"],
+      "en": ["12 × 4 m pool in the south garden", "Guest suite on the lower floor", "Ground-source heat pump", "Double garage with two charging points"],
+      "fr": ["Piscine de 12 × 4 m dans le jardin sud", "Appartement d’amis au sous-sol", "Pompe à chaleur géothermique", "Double garage avec deux bornes de recharge"]
+    },
+    "price": 6900000, "area": 386, "plot": 1150, "rooms": 8, "bedrooms": 5, "bathrooms": 4, "year": 2012,
+    "floor": { "de": "Untergeschoss, Erdgeschoss, Obergeschoss", "en": "Lower, ground and upper floors", "fr": "Sous-sol, rez-de-chaussée et étage" },
+    "outdoor": { "de": "Garten 900 m², Pool, Terrassen", "en": "Garden 900 m², pool, terraces", "fr": "Jardin de 900 m², piscine, terrasses" },
+    "available": { "de": "nach Vereinbarung", "en": "by arrangement", "fr": "à convenir" },
+    "energy": { "certificate": "bedarf", "value": 58, "source": "waermepumpe", "year": 2012, "class": "B" },
+    "photos": [
+      { "src": "../assets/photos/gruenwald-villa-1.jpg", "alt": { "de": "Moderne weiße Villa mit Pool und Rasen.", "en": "Modern white villa with a pool and lawn.", "fr": "Villa blanche contemporaine avec piscine et pelouse." } },
+      { "src": "../assets/photos/gruenwald-villa-2.jpg", "alt": { "de": "Poolterrasse vor der Villa mit Liegen und Pflanzen in Kübeln.", "en": "Pool terrace in front of the villa with loungers and potted plants.", "fr": "Terrasse de la piscine devant la villa, avec transats et plantes en pot." } },
+      { "src": "../assets/photos/gruenwald-villa-3.jpg", "alt": { "de": "Wohnzimmer mit zwei grauen Sofas und einem Kamin in der Wand.", "en": "Living room with two grey sofas and a fireplace set into the wall.", "fr": "Salon avec deux canapés gris et une cheminée encastrée." } },
+      { "src": "../assets/photos/gruenwald-villa-4.jpg", "alt": { "de": "Helle Küche mit Kochinsel, Kupferleuchten und Barhockern.", "en": "Bright kitchen with an island, copper pendants and bar stools.", "fr": "Cuisine lumineuse avec îlot, suspensions en cuivre et tabourets." } }
+    ]
+  }
+]

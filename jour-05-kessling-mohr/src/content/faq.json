@@ -1,0 +1,17 @@
+[
+  { "id": "provision", "order": 1,
+    "q": { "de": "Wer zahlt die Provision?", "en": "Who pays the commission?", "fr": "Qui paie la commission ?" },
+    "a": { "de": "Beim Kauf einer Wohnung oder eines Einfamilienhauses teilen sich Käufer und Verkäufer die Provision zu gleichen Teilen, wie es das Gesetz vorsieht; die Käuferprovision steht in jedem Exposé. Bei der Vermietung zahlt der Vermieter, Sie als Mieterin oder Mieter zahlen nichts.", "en": "When you buy a flat or a single-family house, buyer and seller split the commission equally, as German law requires; the buyer’s share is shown on every listing. For rentals the landlord pays; as a tenant you pay nothing.", "fr": "Pour l’achat d’un appartement ou d’une maison individuelle, acheteur et vendeur partagent la commission à parts égales, comme l’exige la loi allemande ; la part de l’acheteur figure sur chaque annonce. En location, c’est le propriétaire qui paie : le locataire ne paie rien." } },
+  { "id": "expose", "order": 2,
+    "q": { "de": "Was steht im Exposé?", "en": "What is in the exposé?", "fr": "Que contient l’exposé ?" },
+    "a": { "de": "Grundrisse, alle Fotos, die Lage, der Energieausweis, Hausgeld oder Nebenkosten und die wichtigsten Unterlagen. Wir schicken es nach einer kurzen Anfrage per E-Mail.", "en": "Floor plans, all the photos, the location, the energy certificate, service charges and the key documents. We send it by email after a short request.", "fr": "Les plans, toutes les photos, la situation, le certificat énergétique, les charges et les principaux documents. Nous l’envoyons par e-mail après une courte demande." } },
+  { "id": "besichtigung", "order": 3,
+    "q": { "de": "Wie läuft eine Besichtigung ab?", "en": "How does a viewing work?", "fr": "Comment se passe une visite ?" },
+    "a": { "de": "Immer einzeln und mit einem von uns, nie als Sammeltermin. Bei Kaufobjekten bitten wir vorher um einen Finanzierungsnachweis.", "en": "Always one party at a time, with one of us, never as a group viewing. For purchases we ask for proof of financing first.", "fr": "Toujours individuellement et avec l’un de nous, jamais en visite groupée. Pour un achat, nous demandons d’abord une preuve de financement." } },
+  { "id": "bewertung", "order": 4,
+    "q": { "de": "Was kostet eine Bewertung?", "en": "How much does a valuation cost?", "fr": "Combien coûte une estimation ?" },
+    "a": { "de": "Die Einschätzung vor Ort ist kostenlos und unverbindlich. Ein schriftliches Verkehrswertgutachten erstellt Herr Mohr auf Wunsch gegen Honorar.", "en": "An on-site appraisal is free and without obligation. On request, Mr Mohr prepares a formal written valuation for a fee.", "fr": "L’estimation sur place est gratuite et sans engagement. Sur demande, M. Mohr rédige une expertise écrite de la valeur vénale, contre honoraires." } },
+  { "id": "sprachen", "order": 5,
+    "q": { "de": "In welchen Sprachen beraten Sie?", "en": "Which languages do you work in?", "fr": "Dans quelles langues travaillez-vous ?" },
+    "a": { "de": "Auf Deutsch, Englisch, Französisch und Italienisch. Notarverträge sind auf Deutsch; bei Bedarf organisieren wir einen Dolmetscher.", "en": "German, English, French and Italian. Notarial contracts are in German; we can arrange an interpreter if needed.", "fr": "En allemand, anglais, français et italien. Les actes notariés sont en allemand ; si besoin, nous organisons un interprète." } }
+]

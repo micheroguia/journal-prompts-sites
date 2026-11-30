@@ -1,0 +1,6 @@
+---
+// Affiche un texte où *un mot* entre astérisques passe en italique : pas de HTML dans les textes traduits.
+interface Props { text: string }
+const parts = Astro.props.text.split(/\*(.+?)\*/);
+---
+{parts.map((part, i) => (i % 2 === 1 ? <em>{part}</em> : part))}

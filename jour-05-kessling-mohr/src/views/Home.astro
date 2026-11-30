@@ -1,0 +1,308 @@
+---
+// Accueil, sur le modèle de la référence : grande photo, bien vedette posé sur sa photo, bandes alternées
+// (blanc, Stein, Tinte), apparitions au défilement. La recherche en phrase est l'élément signature.
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Rich from '../components/Rich.astro';
+import Icon from '../components/Icon.astro';
+import Siegel from '../components/Siegel.astro';
+import MailStatus from '../components/MailStatus.astro';
+import SentenceSearch from '../components/SentenceSearch.astro';
+import PropertyCard from '../components/PropertyCard.astro';
+import { safeJson } from '../lib/json';
+import { useT, fill, href, formatNumber, formatPrice, propertyHref, LOCALE_META, type Locale } from '../i18n';
+import { getProperties, getDistrictNames } from '../lib/properties';
+import { agency } from '../data/agency';
+import heroPhoto from '../assets/photos/muenchen-alpen.jpg';
+import buyPhoto from '../assets/photos/kauf-villa.jpg';
+import rentPhoto from '../assets/photos/lehel-loft-1.jpg';
+import sellPhoto from '../assets/photos/verkauf-villa.jpg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const h = t.home;
+
+const properties = await getProperties();
+const names = await getDistrictNames();
+const featured = properties.find((p) => p.data.featured) ?? properties[0];
+const fresh = properties.filter((p) => p.id !== featured.id).slice(0, 3);
+const districts = (await getCollection('districts')).sort((a, b) => a.data.order - b.data.order);
+const team = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const [lead, second] = team.filter((m) => m.data.partner);
+const reviews = (await getCollection('reviews')).sort((a, b) => a.data.order - b.data.order);
+const list = href('properties', locale);
+const f = featured.data;
+
+// chiffres de l'agence (fictifs) : la valeur finale est dans le HTML, le script ne fait que l'animer
+const percent = locale === 'en' ? '%' : ' %';
+const FIGURES = [
+  { value: 320, suffix: '+' },
+  { value: 41, suffix: '' },
+  { value: 98, suffix: percent },
+  { value: 4.9, suffix: '', decimals: 1 },
+];
+
+const tiles = [
+  { key: 'buy', photo: buyPhoto, link: `${list}?angebot=kauf` },
+  { key: 'rent', photo: rentPhoto, link: `${list}?angebot=miete` },
+  { key: 'sell', photo: sellPhoto, link: href('sell', locale) },
+] as const;
+
+const callbackData = {
+  to: agency.email,
+  t: { greeting: t.form.greeting, thanks: t.form.thanks, subject: h.callbackSubject, mail: h.callbackMail, name: t.form.name, phone: t.form.phone, time: h.callbackTime },
+};
+---
+<Base locale={locale} route="home" title={t.meta.homeTitle} description={t.meta.homeDescription}>
+  <!-- 1. grande photo : la ville et les Alpes un jour de foehn -->
+  <section class="relative">
+    <div class="hero-photo relative h-[72svh] min-h-[500px] overflow-clip lg:h-[86vh] lg:max-h-[880px]">
+      <Picture
+        src={heroPhoto}
+        alt={h.heroAlt}
+        widths={[640, 960, 1280, 1920]}
+        sizes="100vw"
+        formats={['avif', 'webp']}
+        quality={70}
+        loading="eager"
+        fetchpriority="high"
+        class="absolute inset-0 h-full w-full object-cover object-[32%_center] grayscale contrast-[1.08]"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-tinte/80 via-tinte/25 to-tinte/10" aria-hidden="true"></div>
+      <div class="wrap relative flex h-full flex-col justify-end pb-32 text-papier lg:pb-44">
+        <h1 class="h-display hero-line max-w-[15ch]" style="--i: 0"><Rich text={h.heroTitle} /></h1>
+        <p class="hero-line mt-6 max-w-[46ch] text-18 text-papier/90 lg:text-21" style="--i: 1">{h.heroLead}</p>
+      </div>
+    </div>
+    <div class="wrap relative z-10 -mt-20 lg:-mt-28">
+      <div class="border border-linie bg-papier p-6 sm:p-8 lg:px-14 lg:py-12">
+        <h2 class="label text-grau">{h.searchTitle}</h2>
+        <div class="mt-4">
+          <SentenceSearch locale={locale} id="start" mode="link" initial={{ angebot: 'kauf' }} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. bien vedette : la fiche posée sur sa grande photo -->
+  <section class="mt-24 lg:mt-36" aria-labelledby="fokus">
+    <div class="relative">
+      <div class="h-[62svh] min-h-[420px] lg:h-[88vh] lg:max-h-[900px]" data-parallax>
+        <div class="parallax-layer">
+          <Picture src={f.photos[0].src} alt={f.photos[0].alt[locale]} widths={[640, 960, 1400]} sizes="100vw" formats={['avif', 'webp']} quality={68} class="h-full w-full object-cover" />
+        </div>
+      </div>
+      <div class="wrap relative lg:absolute lg:inset-x-0 lg:bottom-14 lg:flex lg:justify-end">
+        <div class="-mt-24 border border-linie bg-papier p-6 sm:p-10 lg:mt-0 lg:w-[480px]" data-reveal>
+          <p class="label flex items-center gap-2"><span class="h-2 w-2 bg-messing" aria-hidden="true"></span>{t.card.featured}</p>
+          <p class="label mt-6 text-grau">{t.card.number} {f.number}, {names[f.district]}</p>
+          <h2 id="fokus" class="mt-2 text-36 lg:text-48"><a class="hover:underline hover:decoration-1 hover:underline-offset-8" href={propertyHref(featured.id, locale)}>{f.title[locale]}</a></h2>
+          <p class="mt-4 text-18 text-grau">{f.teaser[locale]}</p>
+          <dl class="mt-6 grid grid-cols-3 border-y border-linie">
+            <div class="py-4 pr-3"><dt class="label text-grau">{t.property.area}</dt><dd class="figure mt-1 text-21 sm:text-24">{formatNumber(f.area, locale)} m²</dd></div>
+            <div class="border-l border-linie py-4 pl-4"><dt class="label text-grau">{t.property.rooms}</dt><dd class="figure mt-1 text-21 sm:text-24">{formatNumber(f.rooms, locale)}</dd></div>
+            <div class="border-l border-linie py-4 pl-4"><dt class="label text-grau">{t.property.price}</dt><dd class="figure mt-1 text-21 sm:text-24">{new Intl.NumberFormat(LOCALE_META[locale].intl, { style: 'currency', currency: 'EUR', notation: 'compact', maximumFractionDigits: 2 }).format(f.price)}</dd></div>
+          </dl>
+          <div class="mt-6 grid gap-3">
+            <a class="btn btn-primary" href={`${propertyHref(featured.id, locale)}#anfrage`}>{t.cta.expose}</a>
+            <a class="btn btn-line" href={`${propertyHref(featured.id, locale)}?anfrage=viewing#anfrage`}>{t.cta.viewing}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. nouveaux biens, sur une bande Stein -->
+  <section class="cv mt-20 bg-stein lg:mt-24" style="--cv-h: 900px" aria-labelledby="neu">
+    <div class="wrap py-20 lg:py-28">
+      <h2 id="neu" class="h-section h-center" data-reveal><Rich text={h.newTitle} /></h2>
+      <p class="mx-auto mt-4 max-w-[40ch] text-center text-18 text-grau">{h.newIntro}</p>
+      <ul class="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        {fresh.map((p) => <li><PropertyCard property={p} locale={locale} districtName={names[p.data.district]} /></li>)}
+      </ul>
+      <p class="mt-14 text-center"><a class="btn btn-line" href={list}>{t.cta.allProperties}</a></p>
+    </div>
+  </section>
+
+  <!-- 4. les associés, avec un portrait encadré -->
+  <section class="cv wrap py-20 lg:py-32" style="--cv-h: 820px" aria-labelledby="partner">
+    <div class="grid items-center gap-14 md:grid-cols-12 md:gap-x-10">
+      <div class="relative md:col-span-6 lg:col-span-5">
+        <div class="bg-stein p-5 sm:p-8">
+          <div class="aspect-[4/5]" data-reveal-img>
+            <Picture src={lead.data.photo} alt={lead.data.alt[locale]} widths={[400, 640, 900]} sizes="(min-width: 768px) 40vw, 90vw" formats={['avif', 'webp']} quality={70} class="h-full w-full object-cover object-top" />
+          </div>
+        </div>
+        {second && (
+          <div class="absolute -right-2 -bottom-10 w-[38%] border-8 border-papier sm:-right-6 lg:-right-14">
+            <Picture src={second.data.photo} alt={second.data.alt[locale]} widths={[240, 400]} sizes="(min-width: 768px) 16vw, 36vw" formats={['avif', 'webp']} quality={70} class="aspect-[4/5] w-full object-cover object-top" />
+          </div>
+        )}
+      </div>
+      <div class="md:col-span-6 lg:col-span-6 lg:col-start-7" data-reveal>
+        <h2 id="partner" class="h-section"><Rich text={h.partnersTitle} /></h2>
+        <p class="mt-6 max-w-[50ch] text-18 text-grau">{h.partnersText}</p>
+        <blockquote class="mt-8 border-l-2 border-messing pl-6 font-serif text-24 italic lg:text-36">{h.partnersQuote}</blockquote>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {[lead, second].filter(Boolean).map((m) => (
+            <li><p class="font-bold">{m!.data.name}</p><p class="text-16 text-grau">{m!.data.role[locale]}</p></li>
+          ))}
+        </ul>
+        <a class="btn btn-line mt-10" href={href('about', locale)}>{h.partnersCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. chiffres sur fond d'encre -->
+  <section class="on-dark cv bg-tinte text-papier" style="--cv-h: 420px" aria-labelledby="zahlen">
+    <div class="wrap py-20 lg:py-24">
+      <h2 id="zahlen" class="sr-only">{h.figuresTitle}</h2>
+      <ul class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {FIGURES.map((fig, i) => (
+          <li class="border-t border-messing pt-6" data-reveal>
+            <p class="figure text-72 leading-none" data-count={fig.value} data-decimals={fig.decimals ?? 0} data-suffix={fig.suffix}>{formatNumber(fig.value, locale, fig.decimals ?? 0)}{fig.suffix}</p>
+            <p class="mt-4 max-w-[24ch] text-18 text-papier/80">{h.figures[i]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. tuiles photo : acheter, louer, vendre -->
+  <section class="cv wrap py-20 lg:py-32" style="--cv-h: 900px" aria-labelledby="vorhaben">
+    <h2 id="vorhaben" class="h-section h-center" data-reveal><Rich text={h.tilesTitle} /></h2>
+    <ul class="mt-12 grid gap-4 md:grid-cols-3 lg:gap-6">
+      {tiles.map((tile) => (
+        <li>
+          <a href={tile.link} class="group relative block aspect-[4/5] overflow-clip text-papier md:aspect-[3/4]">
+            <Picture src={tile.photo} alt="" widths={[400, 640, 900]} sizes="(min-width: 768px) 33vw, 100vw" formats={['avif', 'webp']} quality={66} class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+            <span class="absolute inset-0 bg-gradient-to-t from-tinte/85 via-tinte/20 to-transparent" aria-hidden="true"></span>
+            <span class="absolute inset-x-0 bottom-0 p-6 lg:p-8">
+              <span class="block font-serif text-36 lg:text-48">{h.tiles[tile.key].title}</span>
+              <span class="mt-2 block max-w-[30ch] text-16 text-papier/90">{h.tiles[tile.key].text}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- 7. quartiers de Munich -->
+  <section class="cv bg-stein" style="--cv-h: 1200px" aria-labelledby="lagen">
+    <div class="wrap py-20 lg:py-28">
+      <h2 id="lagen" class="h-section h-center" data-reveal><Rich text={h.districtsTitle} /></h2>
+      <p class="mx-auto mt-4 max-w-[44ch] text-center text-18 text-grau">{h.districtsIntro}</p>
+      <ul class="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14">
+        {districts.map((dist) => (
+          <li>
+            <a href={`${list}?viertel=${dist.id}`} class="group block">
+              <span class="block aspect-[4/5] overflow-clip bg-papier" data-reveal-img>
+                <Picture src={dist.data.photo} alt={dist.data.alt[locale]} widths={[320, 480, 720]} sizes="(min-width: 1024px) 400px, 50vw" formats={['avif', 'webp']} quality={64} class="h-full w-full object-cover grayscale transition-[transform,filter] duration-700 ease-out group-hover:scale-[1.04] group-hover:grayscale-0 group-focus-visible:grayscale-0" />
+              </span>
+              <span class="mt-4 block font-serif text-24 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4 lg:text-36">{dist.data.name}</span>
+              <span class="mt-1 block text-16 text-grau">{dist.data.text[locale]}</span>
+              <span class="label mt-3 block">{fill(h.districtPrice, { price: formatPrice(dist.data.sqm, locale) })}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10 text-center text-14 text-grau">{h.districtNote}</p>
+    </div>
+  </section>
+
+  <!-- 8. avis en carrousel -->
+  <section class="cv wrap py-20 lg:py-32" style="--cv-h: 560px" aria-labelledby="stimmen">
+    <h2 id="stimmen" class="h-section h-center"><Rich text={h.reviewsTitle} /></h2>
+    <div class="mx-auto mt-12 max-w-[860px]" data-reviews>
+      <ul class="grid gap-12">
+        {reviews.map((r) => (
+          <li class="review text-center" data-review>
+            <blockquote>
+              <p class="font-serif text-24 leading-snug lg:text-36">“{r.data.quote[locale]}”</p>
+              <footer class="mt-8"><span class="font-bold">{r.data.name}</span><span class="text-grau">, {r.data.context[locale]}</span></footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+      <div class="reviews-nav mt-10 hidden items-center justify-center gap-4">
+        <button type="button" class="grid h-12 w-12 place-items-center border border-tinte/30 hover:border-tinte" data-review-prev><Icon name="prev" /><span class="sr-only">{h.reviewPrev}</span></button>
+        <ul class="flex gap-1">
+          {reviews.map((_, i) => (
+            <li><button type="button" class="grid h-11 w-8 place-items-center" data-review-dot><span class="block h-2 w-2 border border-tinte"></span><span class="sr-only">{fill(h.reviewGo, { n: i + 1 })}</span></button></li>
+          ))}
+        </ul>
+        <button type="button" class="grid h-12 w-12 place-items-center border border-tinte/30 hover:border-tinte" data-review-next><Icon name="next" /><span class="sr-only">{h.reviewNext}</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. appel « Que vaut votre bien ? » -->
+  <section class="cv bg-stein" style="--cv-h: 640px" aria-labelledby="wert">
+    <div class="grid md:grid-cols-2">
+      <div class="min-h-[320px] md:min-h-[560px]" data-parallax>
+        <div class="parallax-layer">
+          <Picture src={sellPhoto} alt="" widths={[480, 800, 1100]} sizes="(min-width: 768px) 50vw, 100vw" formats={['avif', 'webp']} quality={66} class="h-full w-full object-cover" />
+        </div>
+      </div>
+      <div class="flex items-center px-4 py-16 sm:px-10 lg:px-20" data-reveal>
+        <div class="max-w-[30rem]">
+          <h2 id="wert" class="h-section"><Rich text={h.valuationTitle} /></h2>
+          <p class="mt-6 text-18 text-grau">{h.valuationText}</p>
+          <a class="btn btn-primary mt-8" href={href('sell', locale)}>{t.cta.valuation}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. contact sur fond d'encre : demande de rappel -->
+  <section class="on-dark bg-tinte text-papier" aria-labelledby="sprechen">
+    <div class="wrap grid gap-14 py-20 md:grid-cols-12 md:gap-x-10 lg:py-28">
+      <div class="md:col-span-5">
+        <h2 id="sprechen" class="h-section"><Rich text={h.contactTitle} /></h2>
+        <p class="mt-6 max-w-[40ch] text-18 text-papier/80">{h.contactText}</p>
+        <dl class="mt-10 space-y-6 text-18">
+          <div>
+            <dt class="label text-messing">{h.addressTitle}</dt>
+            <dd class="mt-1">{agency.street}, {agency.postalCode} {agency.city}</dd>
+          </div>
+          <div>
+            <dt class="label text-messing">{t.footer.contactTitle}</dt>
+            <dd class="mt-1"><a class="link inline-block py-1" href={`tel:${agency.phone}`}>{agency.phoneDisplay}</a><br /><a class="link inline-block py-1 break-all" href={`mailto:${agency.email}`}>{agency.email}</a></dd>
+          </div>
+          <div>
+            <dt class="label text-messing">{h.hoursTitle}</dt>
+            <dd class="mt-1">{t.footer.shortHours}<br /><span class="text-papier/80" data-status></span></dd>
+          </div>
+        </dl>
+        <Siegel locale={locale} class="mt-10 h-24 w-24 text-messing" />
+      </div>
+      <form id="rueckruf-form" class="space-y-8 md:col-span-7 lg:col-span-6 lg:col-start-7" novalidate data-sending={t.form.sending}>
+        <div>
+          <label for={`cb-name-${locale}`} class="label text-papier/80">{t.form.name} <span class="font-normal normal-case tracking-normal">({t.form.required})</span></label>
+          <input id={`cb-name-${locale}`} name="name" class="input-line" autocomplete="name" maxlength="120" required data-error={`cb-name-${locale}-error`} />
+          <p id={`cb-name-${locale}-error`} class="field-error mt-2 text-16 font-bold text-[#f2a594]">{t.form.nameError}</p>
+        </div>
+        <div>
+          <label for={`cb-phone-${locale}`} class="label text-papier/80">{t.form.phone} <span class="font-normal normal-case tracking-normal">({t.form.required})</span></label>
+          <input id={`cb-phone-${locale}`} name="phone" type="tel" class="input-line" autocomplete="tel" maxlength="40" required data-error={`cb-phone-${locale}-error`} />
+          <p id={`cb-phone-${locale}-error`} class="field-error mt-2 text-16 font-bold text-[#f2a594]">{t.form.phoneError}</p>
+        </div>
+        <div>
+          <label for={`cb-time-${locale}`} class="label text-papier/80">{h.callbackTime}</label>
+          <select id={`cb-time-${locale}`} name="time" class="input-line">
+            {h.callbackTimes.map((time) => <option>{time}</option>)}
+          </select>
+        </div>
+        <p class="max-w-[60ch] text-16 text-papier/75">{t.form.privacy} <a class="link" href={href('privacy', locale)}>{t.form.privacyLink}</a>.</p>
+        <button type="submit" class="btn btn-primary w-full sm:w-auto">{h.callbackSubmit}</button>
+        <MailStatus locale={locale} id={`rueckruf-${locale}`} dark />
+      </form>
+    </div>
+  </section>
+
+  <script type="application/json" id="callback-data" set:html={safeJson(callbackData)} />
+  <script src="../scripts/search.ts"></script>
+  <script src="../scripts/home.ts"></script>
+</Base>

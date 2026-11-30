@@ -1,0 +1,20 @@
+[
+  { "id": "bogenhausen", "order": 1, "name": "Bogenhausen", "sqm": 11800, "photo": "../assets/photos/viertel-bogenhausen.jpg",
+    "text": { "de": "Villenstraßen, der Herzogpark und die Isarauen vor der Tür.", "en": "Villa streets, the Herzogpark and the Isar meadows on the doorstep.", "fr": "Rues de villas, le Herzogpark et les prairies de l’Isar à deux pas." },
+    "alt": { "de": "Die Isar mit Kiesbank und Bäumen am Ufer.", "en": "The Isar with a gravel bank and trees along the shore.", "fr": "L’Isar, son banc de galets et les arbres de la rive." } },
+  { "id": "schwabing", "order": 2, "name": "Schwabing", "sqm": 12400, "photo": "../assets/photos/viertel-schwabing.jpg",
+    "text": { "de": "Jugendstil, Cafés und der Englische Garten als Hinterhof.", "en": "Art Nouveau, cafés and the English Garden as a back yard.", "fr": "Art nouveau, cafés et le Jardin anglais pour arrière-cour." },
+    "alt": { "de": "Das Siegestor bei Nacht, von Straßenlaternen beleuchtet.", "en": "The Siegestor at night, lit by street lamps.", "fr": "La Siegestor la nuit, éclairée par les réverbères." } },
+  { "id": "maxvorstadt", "order": 3, "name": "Maxvorstadt", "sqm": 12100, "photo": "../assets/photos/viertel-maxvorstadt.jpg",
+    "text": { "de": "Museen, Universität und kurze Wege in die Altstadt.", "en": "Museums, the university and a short walk to the old town.", "fr": "Musées, université et vieille ville à quelques pas." },
+    "alt": { "de": "Die farbige Fassade des Museums Brandhorst.", "en": "The colourful façade of the Museum Brandhorst.", "fr": "La façade colorée du musée Brandhorst." } },
+  { "id": "altstadt-lehel", "order": 4, "name": "Altstadt-Lehel", "sqm": 14200, "photo": "../assets/photos/viertel-altstadt-lehel.jpg",
+    "text": { "de": "Die Mitte der Stadt, zwischen Maximilianstraße und Isar.", "en": "The heart of the city, between Maximilianstraße and the Isar.", "fr": "Le cœur de la ville, entre la Maximilianstraße et l’Isar." },
+    "alt": { "de": "Blick über die Dächer der Altstadt auf die Frauenkirche.", "en": "View over the old town rooftops to the Frauenkirche.", "fr": "Vue sur les toits de la vieille ville et la Frauenkirche." } },
+  { "id": "gruenwald", "order": 5, "name": "Grünwald", "sqm": 12900, "photo": "../assets/photos/viertel-gruenwald.jpg",
+    "text": { "de": "Große Gärten am Isarhochufer, zwanzig Minuten vom Zentrum.", "en": "Large gardens above the Isar, twenty minutes from the centre.", "fr": "Grands jardins au-dessus de l’Isar, à vingt minutes du centre." },
+    "alt": { "de": "Die Isar fließt durch einen grünen Wald.", "en": "The Isar flowing through green woodland.", "fr": "L’Isar coule à travers une forêt verdoyante." } },
+  { "id": "nymphenburg", "order": 6, "name": "Nymphenburg", "sqm": 10900, "photo": "../assets/photos/viertel-nymphenburg.jpg",
+    "text": { "de": "Stadthäuser und Gärten rund um den Schlosspark.", "en": "Townhouses and gardens around the palace park.", "fr": "Maisons de ville et jardins autour du parc du château." },
+    "alt": { "de": "Schloss Nymphenburg hinter einer weiten Rasenfläche.", "en": "Nymphenburg Palace beyond a wide lawn.", "fr": "Le château de Nymphenburg derrière une grande pelouse." } }
+]

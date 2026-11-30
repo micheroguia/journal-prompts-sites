@@ -1,0 +1,19 @@
+---
+// Échelle énergétique en monochrome : A+ clair, H sombre, repère laiton au-dessus de la classe du bien.
+// L'information reste entière sans couleur : la classe est écrite, encadrée, et annoncée en toutes lettres.
+import { ENERGY_CLASSES } from '../data/enums';
+import { useT, fill, type Locale } from '../i18n';
+interface Props { locale: Locale; value: (typeof ENERGY_CLASSES)[number] }
+const { locale, value } = Astro.props;
+const t = useT(locale);
+// du plus clair au plus sombre ; le texte passe en blanc quand le fond devient trop sombre
+const shades = ['#ecebe7', '#dddbd6', '#cbc9c3', '#b3b1ab', '#97958f', '#77756f', '#5a5853', '#3d3c38', '#222120'];
+---
+<figure class="mt-8">
+  <ol class="energy-scale pt-4" aria-hidden="true">
+    {ENERGY_CLASSES.map((c, i) => (
+      <li style={`background:${shades[i]};color:${i < 5 ? '#141414' : '#ffffff'}`} aria-current={c === value ? 'true' : undefined}>{c}</li>
+    ))}
+  </ol>
+  <figcaption class="sr-only">{fill(t.property.energy.scale, { class: value })}</figcaption>
+</figure>

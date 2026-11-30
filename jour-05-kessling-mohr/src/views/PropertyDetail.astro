@@ -1,0 +1,307 @@
+---
+// Fiche d'un bien : galerie en mosaïque avec visionneuse, colonne de chiffres « façon exposé » (fixe sur
+// ordinateur), description, certificat énergétique (GEG § 87), demande d'exposé ou de visite, biens similaires.
+import { Picture, getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Rich from '../components/Rich.astro';
+import Icon from '../components/Icon.astro';
+import Field from '../components/Field.astro';
+import MailStatus from '../components/MailStatus.astro';
+import PropertyCard from '../components/PropertyCard.astro';
+import EnergyScale from '../components/EnergyScale.astro';
+import { safeJson } from '../lib/json';
+import { useT, fill, href, formatNumber, formatPrice, propertyHref, LOCALES, type Locale } from '../i18n';
+import { getProperties, getDistrictNames, priceLabel, type Property } from '../lib/properties';
+import { agency } from '../data/agency';
+
+interface Props { locale: Locale; property: Property }
+const { locale, property: p } = Astro.props;
+const t = useT(locale);
+const tp = t.property;
+const d = p.data;
+const title = d.title[locale];
+const names = await getDistrictNames();
+const district = names[d.district];
+const site = Astro.site ?? new URL('https://kessling-mohr.vercel.app');
+const abs = (path: string) => new URL(path, site).href;
+const paths = Object.fromEntries(LOCALES.map((l) => [l, propertyHref(p.id, l)])) as Record<Locale, string>;
+const n = (value: number) => formatNumber(value, locale);
+
+// grandes images pour la visionneuse (et pour le lien, sans JavaScript), image de partage
+const large = await Promise.all(d.photos.map((ph) => getImage({ src: ph.src, width: 1600, format: 'webp', quality: 72 })));
+const og = await getImage({ src: d.photos[0].src, width: 1200, format: 'jpg', quality: 72 });
+const viewerData = {
+  title,
+  t: { counter: tp.viewer.counter },
+  photos: large.map((img, i) => ({ src: img.src, alt: d.photos[i].alt[locale], width: img.attributes.width, height: img.attributes.height })),
+};
+
+// la colonne « exposé »
+const isRent = d.deal === 'miete';
+const rows: [string, string][] = [
+  [tp.area, `${n(d.area)} m²`],
+  ...(d.plot ? [[tp.plot, `${n(d.plot)} m²`] as [string, string]] : []),
+  [tp.rooms, n(d.rooms)],
+  [tp.bedrooms, n(d.bedrooms)],
+  [tp.bathrooms, n(d.bathrooms)],
+  [tp.year, d.renovated ? fill(tp.renovated, { year: d.year, renovated: d.renovated }) : String(d.year)],
+  [tp.floor, d.floor[locale]],
+  [tp.outdoor, d.outdoor[locale]],
+  [tp.available, d.available[locale]],
+  [tp.district, district],
+];
+const energyRows: [string, string][] = [
+  [tp.energy.certificate, tp.energy[d.energy.certificate]],
+  [d.energy.certificate === 'bedarf' ? tp.energy.valueBedarf : tp.energy.valueVerbrauch, fill(tp.energy.unit, { value: n(d.energy.value) })],
+  [tp.energy.source, tp.sources[d.energy.source]],
+  [tp.energy.year, String(d.energy.year)],
+  [tp.energy.class, d.energy.class],
+];
+
+// la personne à contacter : location → Sophie Lambert ; maison → Maximilian Mohr ; sinon Clara Kessling
+const contactId = isRent ? 'lambert' : d.type === 'haus' ? 'mohr' : 'kessling';
+const contact = await getEntry('team', contactId);
+
+// biens similaires : même type d'offre, même quartier d'abord, puis le prix le plus proche
+const similar = (await getProperties())
+  .filter((o) => o.id !== p.id && o.data.deal === d.deal)
+  .sort((a, b) => Number(b.data.district === d.district) - Number(a.data.district === d.district) || Math.abs(a.data.price - d.price) - Math.abs(b.data.price - d.price))
+  .slice(0, 3);
+
+// demande d'exposé ou de visite : e-mail préparé dans la langue de la page
+const requestData = {
+  to: agency.email,
+  number: d.number,
+  title,
+  url: abs(paths[locale]),
+  t: {
+    subjectExpose: tp.subjectExpose, subjectViewing: tp.subjectViewing, mailExpose: tp.mailExpose, mailViewing: tp.mailViewing,
+    greeting: t.form.greeting, thanks: t.form.thanks, name: t.form.name, email: t.form.email, phone: t.form.phone, date: tp.date,
+  },
+};
+
+const listing = {
+  '@type': 'RealEstateListing',
+  name: title,
+  description: d.teaser[locale],
+  url: abs(paths[locale]),
+  inLanguage: locale,
+  image: large.map((img) => abs(img.src)),
+  offers: {
+    '@type': 'Offer',
+    price: d.price,
+    priceCurrency: 'EUR',
+    businessFunction: isRent ? 'http://purl.org/goodrelations/v1#LeaseOut' : 'http://purl.org/goodrelations/v1#Sell',
+    ...(isRent ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: d.price, priceCurrency: 'EUR', unitCode: 'MON' } } : {}),
+    availability: 'https://schema.org/InStock',
+    offeredBy: { '@id': `${abs('/')}#agency` },
+  },
+  about: {
+    '@type': d.type === 'haus' ? 'SingleFamilyResidence' : 'Apartment',
+    floorSize: { '@type': 'QuantitativeValue', value: d.area, unitCode: 'MTK' },
+    numberOfRooms: d.rooms,
+    numberOfBedrooms: d.bedrooms,
+    numberOfBathroomsTotal: d.bathrooms,
+    yearBuilt: d.year,
+    address: { '@type': 'PostalAddress', addressLocality: `${agency.city}-${district}`, addressRegion: 'Bayern', addressCountry: 'DE' },
+  },
+};
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(href('home', locale)) },
+    { '@type': 'ListItem', position: 2, name: t.nav.properties, item: abs(href('properties', locale)) },
+    { '@type': 'ListItem', position: 3, name: title, item: abs(paths[locale]) },
+  ],
+};
+const photoCount = d.photos.length;
+---
+<Base
+  locale={locale}
+  route="properties"
+  paths={paths}
+  title={fill(tp.metaTitle, { title, number: d.number })}
+  description={`${d.teaser[locale]} ${priceLabel(p, locale)}.`}
+  schema={[listing, breadcrumb]}
+  ogImage={og.src}
+>
+  <article>
+    <nav class="wrap pt-6 lg:pt-8" aria-label={tp.path}>
+      <ol class="label flex flex-wrap gap-x-2 text-grau">
+        <li><a class="hover:text-tinte" href={href('home', locale)}>{t.nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a class="hover:text-tinte" href={href('properties', locale)}>{t.nav.properties}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><span aria-current="page" class="text-tinte">{d.number}</span></li>
+      </ol>
+    </nav>
+
+    <!-- galerie : une grande photo et trois petites ; chaque photo ouvre la visionneuse -->
+    <div class="wrap mt-5">
+      <h2 class="sr-only">{tp.photos}</h2>
+      <ul class="grid grid-cols-3 gap-1.5 lg:h-[min(70vh,640px)] lg:grid-cols-4 lg:grid-rows-2 lg:gap-2" data-gallery>
+        {d.photos.map((ph, i) => (
+          <li class:list={[
+            'relative overflow-clip bg-stein',
+            i === 0 && 'col-span-3 aspect-[4/3] sm:aspect-[16/10] lg:col-span-2 lg:row-span-2 lg:aspect-auto',
+            i === 1 && 'aspect-[4/3] lg:col-span-2 lg:aspect-auto',
+            i > 1 && 'aspect-[4/3] lg:aspect-auto',
+          ]}>
+            <a href={large[i].src} class="group block h-full" data-gallery-open={i} aria-label={fill(tp.openPhoto, { n: i + 1, total: photoCount })}>
+              <Picture
+                src={ph.src}
+                alt={ph.alt[locale]}
+                widths={i === 0 ? [640, 960, 1300] : [360, 640, 900]}
+                sizes={i === 0 ? '(min-width: 1024px) 650px, 100vw' : i === 1 ? '(min-width: 1024px) 650px, 33vw' : '(min-width: 1024px) 325px, 33vw'}
+                formats={['avif', 'webp']}
+                quality={70}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              />
+              {i === photoCount - 1 && (
+                <span class="label absolute right-3 bottom-3 hidden items-center gap-2 bg-papier px-3 py-2 sm:inline-flex" aria-hidden="true">
+                  <Icon name="expand" size={16} />{fill(tp.allPhotos, { n: photoCount })}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="wrap mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
+      <header class="lg:col-span-7 lg:row-start-1">
+        <div class="label flex flex-wrap gap-x-6 gap-y-1 text-grau">
+          <span>{t.card.number} {d.number}</span>
+          <span>{t.types[d.type]}, {t.deals[d.deal]}</span>
+          <span>{district}</span>
+        </div>
+        <h1 class="mt-4 text-48 lg:text-72">{title}</h1>
+        <p class="mt-6 max-w-[44ch] text-21 text-grau">{d.teaser[locale]}</p>
+      </header>
+
+      <!-- la colonne « exposé » : sur téléphone juste après le titre ; sur ordinateur à droite, visible pendant le défilement -->
+      <aside class="lg:col-span-5 lg:col-start-8 lg:row-span-2 lg:row-start-1" aria-labelledby="eckdaten">
+        <div class="border border-tinte p-6 sm:p-8 lg:sticky lg:top-28">
+          <h2 id="eckdaten" class="label text-grau">{tp.facts}</h2>
+          <p class="label mt-6 text-grau">{isRent ? tp.rent : tp.price}</p>
+          <p class="figure mt-1 text-48 leading-none">{formatPrice(d.price, locale)}{isRent && <span class="text-24"> {tp.month}</span>}</p>
+          <dl class="mt-4">
+            {isRent && d.serviceCharge && <div class="expose-row"><dt>{tp.serviceCharge}</dt><dd>{formatPrice(d.serviceCharge, locale)}</dd></div>}
+            <div class="expose-row">
+              <dt>{isRent ? tp.commissionRent : tp.commission}</dt>
+              <dd>{isRent ? tp.commissionRentValue : fill(tp.commissionValue, { value: agency.buyerCommission })}</dd>
+            </div>
+            {rows.map(([k, v]) => <div class="expose-row"><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <a class="btn btn-primary" href="#anfrage" data-request-pick="expose">{t.cta.expose}</a>
+            <a class="btn btn-line" href="#anfrage" data-request-pick="viewing">{t.cta.viewing}</a>
+          </div>
+          {contact && (
+            <div class="mt-8 flex items-center gap-4 border-t border-linie pt-6">
+              <Picture src={contact.data.photo} alt="" widths={[96, 160]} sizes="64px" formats={['avif', 'webp']} class="h-16 w-16 bg-stein object-cover object-top" />
+              <div class="text-16">
+                <p class="text-grau">{tp.contactPerson}</p>
+                <p class="font-bold">{contact.data.name}</p>
+                <a class="link" href={`tel:${agency.phone}`}>{agency.phoneDisplay}</a>
+              </div>
+            </div>
+          )}
+        </div>
+      </aside>
+
+      <div class="lg:col-span-7 lg:row-start-2">
+
+        <section class="border-t border-linie pt-10 lg:mt-14" aria-labelledby="beschreibung">
+          <h2 id="beschreibung" class="h-section"><Rich text={tp.description} /></h2>
+          <div class="mt-6 max-w-[64ch] space-y-5 text-18">
+            {d.description[locale].split('\n\n').map((para) => <p>{para}</p>)}
+          </div>
+          <h3 class="label mt-10 text-grau">{tp.highlights}</h3>
+          <ul class="mt-4 grid gap-x-8 sm:grid-cols-2">
+            {d.highlights[locale].map((h) => (
+              <li class="flex gap-3 border-b border-linie py-3 text-18"><span class="mt-[.6em] h-1.5 w-1.5 shrink-0 bg-messing" aria-hidden="true"></span>{h}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="mt-14 border-t border-linie pt-10" aria-labelledby="energie">
+          <h2 id="energie" class="h-section">{tp.energyTitle}</h2>
+          <dl class="mt-6 max-w-[40rem]">
+            {energyRows.map(([k, v]) => <div class="expose-row"><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+          <div class="max-w-[40rem]"><EnergyScale locale={locale} value={d.energy.class} /></div>
+          <p class="mt-4 text-14 text-grau">{tp.energyNote}</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- demande d'exposé ou de visite -->
+    <section id="anfrage" class="mt-20 bg-stein lg:mt-28" aria-labelledby="anfrage-titel">
+      <div class="wrap grid gap-10 py-16 md:grid-cols-12 md:gap-x-8 lg:py-24">
+        <div class="md:col-span-5">
+          <h2 id="anfrage-titel" class="h-section"><Rich text={tp.requestTitle} /></h2>
+          <p class="mt-6 max-w-[40ch] text-18 text-grau">{tp.requestIntro}</p>
+          <p class="label mt-8">{t.card.number} {d.number}</p>
+          <p class="font-serif text-24">{title}</p>
+        </div>
+        <form id="anfrage-form" class="space-y-6 md:col-span-7 lg:col-span-6 lg:col-start-7" novalidate data-sending={t.form.sending}>
+          <fieldset>
+            <legend class="text-18 font-bold">{tp.requestType}</legend>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <label class="choice"><input type="radio" name="kind" value="expose" checked /><span>{t.cta.expose}</span></label>
+              <label class="choice"><input type="radio" name="kind" value="viewing" /><span>{t.cta.viewing}</span></label>
+            </div>
+          </fieldset>
+          <Field id={`r-name-${locale}`} name="name" label={t.form.name} required requiredLabel={t.form.required} autocomplete="name" error={t.form.nameError} />
+          <Field id={`r-email-${locale}`} name="email" type="email" label={t.form.email} required requiredLabel={t.form.required} autocomplete="email" error={t.form.emailError} />
+          <Field id={`r-phone-${locale}`} name="phone" type="tel" label={t.form.phone} autocomplete="tel" />
+          <Field id={`r-date-${locale}`} name="date" label={tp.date} hint={tp.dateHint} />
+          <Field id={`r-message-${locale}`} name="message" label={tp.message} textarea maxlength={1000} />
+          <p class="max-w-[60ch] text-16 text-grau">{t.form.privacy} <a class="link" href={href('privacy', locale)}>{t.form.privacyLink}</a>.</p>
+          <button type="submit" class="btn btn-primary w-full sm:w-auto">{tp.submit}</button>
+          <MailStatus locale={locale} id={`anfrage-${locale}`} />
+        </form>
+      </div>
+    </section>
+
+    {similar.length > 0 && (
+      <section class="cv wrap py-20 lg:py-28" style="--cv-h: 760px" aria-labelledby="aehnlich">
+        <h2 id="aehnlich" class="h-section h-center"><Rich text={tp.similar} /></h2>
+        <ul class="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {similar.map((o) => <li><PropertyCard property={o} locale={locale} districtName={names[o.data.district]} /></li>)}
+        </ul>
+        <p class="mt-14 text-center"><a class="btn btn-line" href={href('properties', locale)}>{t.cta.allProperties}</a></p>
+      </section>
+    )}
+  </article>
+
+  <!-- visionneuse plein écran : <dialog> natif (Échap, focus gardé dedans) -->
+  <dialog id="viewer" class="viewer" aria-label={fill(tp.viewer.label, { title })}>
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between px-4 py-3 sm:px-6">
+        <p class="label text-papier/80" data-viewer-counter aria-live="polite"></p>
+        <button type="button" class="grid h-12 w-12 place-items-center" data-viewer-close autofocus>
+          <Icon name="close" size={26} /><span class="sr-only">{tp.viewer.close}</span>
+        </button>
+      </div>
+      <div class="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-20">
+        <img class="viewer-img max-h-full max-w-full object-contain" data-viewer-img alt="" decoding="async" />
+        <button type="button" class="absolute top-1/2 left-1 grid h-14 w-14 -translate-y-1/2 place-items-center bg-tinte/60 sm:left-4" data-viewer-prev>
+          <Icon name="prev" size={28} /><span class="sr-only">{tp.viewer.prev}</span>
+        </button>
+        <button type="button" class="absolute top-1/2 right-1 grid h-14 w-14 -translate-y-1/2 place-items-center bg-tinte/60 sm:right-4" data-viewer-next>
+          <Icon name="next" size={28} /><span class="sr-only">{tp.viewer.next}</span>
+        </button>
+      </div>
+      <p class="mx-auto max-w-[60ch] px-4 py-4 text-center text-16 text-papier/80" data-viewer-caption></p>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="viewer-data" set:html={safeJson(viewerData)} />
+  <script type="application/json" id="request-data" set:html={safeJson(requestData)} />
+  <script src="../scripts/property.ts"></script>
+</Base>

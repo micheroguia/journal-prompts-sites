@@ -1,0 +1,76 @@
+---
+// Liste des biens : la phrase de recherche en haut, puis la grille (3 colonnes, 2 sur tablette, 1 sur téléphone).
+// Sans JavaScript, tous les biens restent affichés.
+import Base from '../layouts/Base.astro';
+import Rich from '../components/Rich.astro';
+import SentenceSearch from '../components/SentenceSearch.astro';
+import PropertyCard from '../components/PropertyCard.astro';
+import { useT, fill, href, propertyHref, type Locale } from '../i18n';
+import { getProperties, getDistrictNames, priceLabel } from '../lib/properties';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const properties = await getProperties();
+const names = await getDistrictNames();
+const site = Astro.site ?? new URL('https://kessling-mohr.vercel.app');
+
+const itemList = {
+  '@type': 'ItemList',
+  name: t.list.metaTitle,
+  numberOfItems: properties.length,
+  itemListElement: properties.map((p, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(propertyHref(p.id, locale), site).href,
+    name: `${p.data.title[locale]}, ${priceLabel(p, locale)}`,
+  })),
+};
+---
+<Base locale={locale} route="properties" title={t.list.metaTitle} description={t.list.metaDescription} schema={[itemList]}>
+  <section class="wrap pt-12 pb-12 lg:pt-20 lg:pb-16">
+    <h1 class="h-display h-center"><Rich text={t.list.title} /></h1>
+    <p class="mx-auto mt-5 max-w-[60ch] text-center text-21 text-grau">{t.list.intro}</p>
+    <div class="mx-auto mt-10 max-w-[1000px] border-y border-linie py-8 lg:mt-14 lg:py-10">
+      <SentenceSearch locale={locale} id="liste" mode="live" />
+    </div>
+  </section>
+
+  <section class="wrap pb-20 lg:pb-28" aria-labelledby="ergebnisse">
+    <div class="flex items-baseline justify-between gap-4 border-b border-tinte pb-3">
+      <h2 id="ergebnisse" class="label" tabindex="-1">{t.list.results}</h2>
+      <p class="label text-grau" data-results-count>{fill(t.list.countOther, { n: properties.length })}</p>
+    </div>
+    <p class="sr-only" aria-live="polite" data-results-live></p>
+
+    <ul class="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3" data-results>
+      {properties.map((p, i) => (
+        <li data-item={p.id}>
+          <PropertyCard property={p} locale={locale} districtName={names[p.data.district]} eager={i < 3} />
+        </li>
+      ))}
+    </ul>
+
+    <div class="mx-auto mt-10 max-w-[52ch] py-10 text-center" data-results-empty hidden>
+      <p class="font-serif text-36">{t.list.emptyTitle}</p>
+      <p class="mt-4 text-18 text-grau">{t.list.emptyText}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <button type="button" class="btn btn-primary" data-search-reset>{t.list.showAll}</button>
+        <a class="btn btn-line" href={href('contact', locale)}>{t.list.offMarketCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ce qui n'est pas en ligne : bande d'encre -->
+  <section class="on-dark cv bg-tinte text-papier" style="--cv-h: 420px">
+    <div class="wrap grid gap-8 py-16 md:grid-cols-12 md:items-end lg:py-24">
+      <h2 class="h-section md:col-span-6"><Rich text={t.list.offMarketTitle} /></h2>
+      <div class="md:col-span-5 md:col-start-8">
+        <p class="text-18 text-papier/85">{t.list.offMarketText}</p>
+        <a class="btn btn-line mt-6" href={href('contact', locale)}>{t.list.offMarketCta}</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="../scripts/search.ts"></script>
+</Base>

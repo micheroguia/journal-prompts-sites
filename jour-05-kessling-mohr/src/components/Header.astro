@@ -1,0 +1,73 @@
+---
+import Icon from './Icon.astro';
+import { useT, href, NAV, LOCALES, LOCALE_META, type Locale, type RouteKey } from '../i18n';
+import { agency } from '../data/agency';
+interface Props { locale: Locale; route: RouteKey | null; alternates: Record<Locale, string> }
+const { locale, route, alternates } = Astro.props;
+const t = useT(locale);
+---
+<header class="sticky top-0 z-30 border-b border-linie bg-papier/95 backdrop-blur-sm">
+  <div class="wrap flex h-16 items-center gap-6 lg:h-20">
+    <a href={href('home', locale)} class="font-serif text-24 leading-none whitespace-nowrap lg:text-[1.75rem]" aria-label={t.nav.homeLink}>Kessling <em>&amp;</em> Mohr</a>
+
+    <nav aria-label={t.nav.main} class="ml-auto hidden lg:block">
+      <ul class="flex items-center gap-8">
+        {NAV.map((key) => (
+          <li><a href={href(key, locale)} class="label py-2 hover:underline hover:underline-offset-8 aria-[current=page]:underline aria-[current=page]:underline-offset-8" aria-current={route === key ? 'page' : undefined}>{t.nav[key]}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <ul class="hidden items-center lg:flex" aria-label={t.nav.language}>
+      {LOCALES.map((l) => (
+        <li><a href={alternates[l]} hreflang={l} lang={l} aria-label={LOCALE_META[l].label} aria-current={l === locale ? 'true' : undefined} class="grid h-10 min-w-10 place-items-center px-1.5 text-14 font-bold tracking-[.12em] text-grau hover:text-tinte aria-[current=true]:text-tinte aria-[current=true]:underline aria-[current=true]:underline-offset-4">{LOCALE_META[l].short}</a></li>
+      ))}
+    </ul>
+
+    <a class="btn btn-primary hidden lg:inline-flex" href={href('sell', locale)}>{t.cta.valuation}</a>
+
+    <button type="button" class="-mr-2 ml-auto grid h-12 w-12 place-items-center lg:hidden" data-menu-open aria-haspopup="dialog" aria-controls="menu">
+      <Icon name="menu" size={28} />
+      <span class="sr-only">{t.nav.open}</span>
+    </button>
+  </div>
+</header>
+
+<!-- menu sur téléphone : une feuille qui monte du bas, à portée du pouce ; le site reste visible derrière -->
+<dialog id="menu" class="sheet-menu" closedby="any" aria-label={t.nav.main}>
+  <div class="relative">
+    <div class="flex h-10 cursor-grab touch-none items-center justify-center select-none" data-sheet-handle aria-hidden="true">
+      <span class="block h-1 w-12 bg-tinte/25"></span>
+    </div>
+    <button type="button" class="absolute top-1 right-2 grid h-11 w-11 place-items-center" data-menu-close autofocus>
+      <Icon name="close" size={24} />
+      <span class="sr-only">{t.nav.close}</span>
+    </button>
+  </div>
+  <nav class="px-6" aria-label={t.nav.main}>
+    <ul class="divide-y divide-linie border-b border-linie">
+      {(['home', ...NAV] as RouteKey[]).map((key) => (
+        <li>
+          <a href={href(key, locale)} class="flex items-center gap-3 py-2.5 font-serif text-36 aria-[current=page]:italic" aria-current={route === key ? 'page' : undefined}>
+            {t.nav[key as keyof typeof t.nav]}
+            {route === key && <span class="mt-1 h-2 w-2 bg-messing" aria-hidden="true"></span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+  <div class="px-6 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+    <div class="grid grid-cols-2 gap-3">
+      <a class="btn btn-line px-3" href={`tel:${agency.phone}`}><Icon name="phone" size={18} />{t.cta.call}</a>
+      <a class="btn btn-primary px-3" href={href('sell', locale)}>{t.cta.valuation}</a>
+    </div>
+    <div class="mt-5 flex items-center justify-between gap-4">
+      <ul class="flex gap-2" aria-label={t.nav.language}>
+        {LOCALES.map((l) => (
+          <li><a href={alternates[l]} hreflang={l} lang={l} aria-label={LOCALE_META[l].label} aria-current={l === locale ? 'true' : undefined} class="grid h-11 min-w-11 place-items-center border border-tinte/30 px-3 text-14 font-bold tracking-[.14em] aria-[current=true]:border-tinte aria-[current=true]:bg-tinte aria-[current=true]:text-papier">{LOCALE_META[l].short}</a></li>
+        ))}
+      </ul>
+      <p class="text-right text-14 leading-snug text-grau" data-status>{t.footer.shortHours}</p>
+    </div>
+  </div>
+</dialog>

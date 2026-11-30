@@ -1,0 +1,56 @@
+---
+// Carte d'un bien : photo à angle droit, numéro d'objet, quartier, titre en serif, une ligne de chiffres.
+// Toute la carte est cliquable (le lien du titre s'étend sur la carte) ; les attributs data-* servent au filtre.
+import { Picture } from 'astro:assets';
+import { useT, fill, formatNumber, propertyHref, type Locale } from '../i18n';
+import { priceLabel, type Property } from '../lib/properties';
+
+interface Props {
+  property: Property;
+  locale: Locale;
+  districtName: string;
+  level?: 'h2' | 'h3';
+  eager?: boolean;
+  sizes?: string;
+  dark?: boolean;
+}
+const { property: p, locale, districtName, level = 'h3', eager = false, sizes = '(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw', dark = false } = Astro.props;
+const t = useT(locale);
+const Heading = level;
+const d = p.data;
+---
+<article
+  class="group relative h-full"
+  data-card
+  data-art={d.type}
+  data-angebot={d.deal}
+  data-viertel={d.district}
+  data-zimmer={d.rooms}
+  data-price={d.price}
+>
+  <div class="relative aspect-[4/3] bg-stein" data-reveal-img>
+    <Picture
+      src={d.photos[0].src}
+      alt=""
+      widths={[420, 640, 900]}
+      sizes={sizes}
+      formats={['avif', 'webp']}
+      quality={68}
+      loading={eager ? 'eager' : 'lazy'}
+      class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+    />
+    <span class="label absolute top-3 left-3 z-[2] bg-papier px-2.5 py-1 text-tinte">{t.deals[d.deal]}</span>
+  </div>
+  <div class:list={['label mt-5 flex justify-between gap-4', dark ? 'text-papier/70' : 'text-grau']}>
+    <span>{t.card.number} {d.number}</span>
+    <span>{districtName}</span>
+  </div>
+  <Heading class="mt-2 text-24 lg:text-[1.75rem]">
+    <a href={propertyHref(p.id, locale)} class="after:absolute after:inset-0 after:z-[3] group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{d.title[locale]}</a>
+  </Heading>
+  <p class="facts mt-3 text-16">
+    <span>{formatNumber(d.area, locale)} m²</span>
+    <span>{fill(t.card.rooms, { n: formatNumber(d.rooms, locale) })}</span>
+    <span class="font-bold">{priceLabel(p, locale)}</span>
+  </p>
+</article>

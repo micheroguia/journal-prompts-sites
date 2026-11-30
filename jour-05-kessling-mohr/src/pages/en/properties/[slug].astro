@@ -1,0 +1,12 @@
+---
+import PropertyDetail from '../../../views/PropertyDetail.astro';
+import { getProperties } from '../../../lib/properties';
+
+// une page par bien, avec le même identifiant dans les trois langues
+export async function getStaticPaths() {
+  const properties = await getProperties();
+  return properties.map((property) => ({ params: { slug: property.id }, props: { property } }));
+}
+const { property } = Astro.props;
+---
+<PropertyDetail locale="en" property={property} />

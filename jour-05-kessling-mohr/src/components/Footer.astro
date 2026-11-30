@@ -1,0 +1,50 @@
+---
+// Pied de page clair, comme la référence : nom, sceau, liens rapides, contact, mentions
+import Siegel from './Siegel.astro';
+import { useT, href, NAV, LOCALES, LOCALE_META, type Locale } from '../i18n';
+import { agency } from '../data/agency';
+interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const t = useT(locale);
+---
+<footer class="border-t border-linie bg-stein text-tinte">
+  <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
+    <div class="lg:col-span-4">
+      <p class="font-serif text-36 leading-none">Kessling <em>&amp;</em> Mohr</p>
+      <p class="label mt-2 text-grau">Immobilien · München</p>
+      <address class="mt-5 text-18 not-italic">{agency.street}<br />{agency.postalCode} {agency.city}</address>
+      <Siegel locale={locale} class="mt-6 h-24 w-24" />
+    </div>
+    <div class="lg:col-span-3">
+      <h2 class="label font-sans text-grau">{t.footer.contactTitle}</h2>
+      <ul class="mt-3 space-y-1 text-18">
+        <li><a class="link" href={`tel:${agency.phone}`}>{agency.phoneDisplay}</a></li>
+        <li><a class="link break-all" href={`mailto:${agency.email}`}>{agency.email}</a></li>
+      </ul>
+      <h2 class="label mt-6 font-sans text-grau">{t.footer.hoursTitle}</h2>
+      <p class="mt-2 max-w-[30ch] text-18">{t.footer.shortHours}</p>
+    </div>
+    <nav class="lg:col-span-2" aria-labelledby={`footer-nav-${locale}`}>
+      <h2 id={`footer-nav-${locale}`} class="label font-sans text-grau">Kessling &amp; Mohr</h2>
+      <ul class="mt-3 space-y-1 text-18">
+        {NAV.map((key) => <li><a class="hover:underline hover:underline-offset-4" href={href(key, locale)}>{t.nav[key]}</a></li>)}
+      </ul>
+    </nav>
+    <div class="lg:col-span-3">
+      <h2 class="label font-sans text-grau">{t.footer.legalTitle}</h2>
+      <ul class="mt-3 space-y-1 text-18">
+        <li><a class="hover:underline hover:underline-offset-4" href={href('imprint', locale)}>{t.nav.imprint}</a></li>
+        <li><a class="hover:underline hover:underline-offset-4" href={href('privacy', locale)}>{t.nav.privacy}</a></li>
+      </ul>
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.nav.language}>
+        {LOCALES.map((l) => (
+          <li><a href={alternates[l]} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined} class="grid h-11 place-items-center border border-tinte/30 px-4 text-14 font-bold tracking-[.14em] uppercase aria-[current=true]:border-tinte aria-[current=true]:bg-tinte aria-[current=true]:text-papier">{LOCALE_META[l].label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-col gap-2 border-t border-linie py-6 pb-8 text-16 text-grau sm:flex-row sm:justify-between">
+    <p>{t.meta.demo}</p>
+    <p>{t.footer.licence} · <a class="hover:text-tinte" href="https://unsplash.com" rel="noopener">{t.footer.photos}</a></p>
+  </div>
+</footer>

@@ -1,0 +1,11 @@
+[
+  { "id": "r1", "order": 1, "name": "Familie H.",
+    "quote": { "de": "Frau Kessling hat unsere Altbauwohnung in sieben Wochen verkauft, ohne einen einzigen Sammeltermin. Jeder Interessent kam vorab geprüft.", "en": "Ms Kessling sold our period flat in seven weeks without a single group viewing. Every buyer was vetted beforehand.", "fr": "Mme Kessling a vendu notre appartement ancien en sept semaines, sans aucune visite groupée. Chaque acheteur était vérifié à l’avance." },
+    "context": { "de": "Verkauf, Schwabing", "en": "Sale, Schwabing", "fr": "Vente, Schwabing" } },
+  { "id": "r2", "order": 2, "name": "Julien M.",
+    "quote": { "de": "Wir kamen aus Paris, ohne ein Wort Deutsch. Frau Lambert hat jede Unterlage erklärt und uns zur Wohnungsübergabe begleitet.", "en": "We came from Paris without a word of German. Ms Lambert explained every document and came with us to the handover.", "fr": "Nous arrivions de Paris sans parler allemand. Mme Lambert nous a expliqué chaque document et nous a accompagnés à la remise des clés." },
+    "context": { "de": "Miete, Maxvorstadt", "en": "Rental, Maxvorstadt", "fr": "Location, Maxvorstadt" } },
+  { "id": "r3", "order": 3, "name": "Dr. Petra S.",
+    "quote": { "de": "Die Bewertung von Herrn Mohr lag am Ende nur zwei Prozent unter dem Kaufpreis. So eine Genauigkeit hatten wir nicht erwartet.", "en": "Mr Mohr’s valuation ended up just two per cent below the sale price. We hadn’t expected that kind of accuracy.", "fr": "L’estimation de M. Mohr n’était finalement que de deux pour cent inférieure au prix de vente. Nous ne nous attendions pas à une telle précision." },
+    "context": { "de": "Bewertung und Verkauf, Nymphenburg", "en": "Valuation and sale, Nymphenburg", "fr": "Estimation et vente, Nymphenburg" } }
+]

@@ -1,0 +1,101 @@
+---
+import { safeJson } from '../lib/json';
+import '../styles/global.css';
+import carlito400 from '@fontsource/carlito/files/carlito-latin-400-normal.woff2?url';
+import bodoni400 from '@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { useT, LOCALES, LOCALE_META, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from '../i18n';
+import { agency, hours } from '../data/agency';
+
+interface Props {
+  locale: Locale;
+  route: RouteKey | null; // null : page 404
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Adresses de cette page dans chaque langue, quand elles ne viennent pas de ROUTES (fiches des biens). */
+  paths?: Record<Locale, string>;
+  /** Données structurées propres à la page (annonce, fil d'Ariane…), en plus de celles de l'agence. */
+  schema?: Record<string, unknown>[];
+  ogImage?: string;
+}
+const { locale, route, title, description, noindex = false, paths, schema = [], ogImage: ogPath = '/og.jpg' } = Astro.props;
+const t = useT(locale);
+const site = Astro.site ?? new URL('https://kessling-mohr.vercel.app');
+const abs = (path: string) => new URL(path, site).href;
+
+// adresse de cette page dans chaque langue (sélecteur de langue et hreflang)
+const alternates = paths ?? (Object.fromEntries(LOCALES.map((l) => [l, ROUTES[route ?? 'home'][l]])) as Record<Locale, string>);
+const indexable = Boolean(paths || route);
+const canonical = indexable ? abs(alternates[locale]) : undefined;
+
+// statut « joignable / fermé » en direct (lu par status.ts, jamais exécuté)
+const statusData = {
+  locale: LOCALE_META[locale].intl,
+  timeZone: agency.timeZone,
+  hours,
+  t: { ...t.status, today: t.home.today },
+};
+
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const ogImage = abs(ogPath);
+const agencySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': `${abs('/')}#agency`,
+  name: agency.name,
+  url: abs(ROUTES.home[locale]),
+  logo: abs('/favicon.svg'),
+  image: abs('/og.jpg'),
+  foundingDate: String(agency.founded),
+  hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(agency.mapsQuery)}`,
+  areaServed: { '@type': 'City', name: 'München' },
+  knowsLanguage: ['de', 'en', 'fr', 'it'],
+  telephone: agency.phone,
+  email: agency.email,
+  address: { '@type': 'PostalAddress', streetAddress: agency.street, postalCode: agency.postalCode, addressLocality: agency.city, addressCountry: agency.country },
+  geo: { '@type': 'GeoCoordinates', latitude: agency.geo.lat, longitude: agency.geo.lng },
+  openingHoursSpecification: Object.entries(hours)
+    .filter(([, h]) => h)
+    .map(([d, h]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${DAYS[Number(d)]}`, opens: h!.open, closes: h!.close })),
+};
+---
+<!doctype html>
+<html lang={LOCALE_META[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {indexable && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(alternates[l])} />)}
+    {indexable && <link rel="alternate" hreflang="x-default" href={abs(alternates[DEFAULT_LOCALE])} />}
+    <link rel="preload" href={carlito400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodoni400} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={agency.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+    {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />)}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={safeJson(agencySchema)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={safeJson({ '@context': 'https://schema.org', ...s })} />)}
+  </head>
+  <body>
+    <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-tinte focus:px-5 focus:py-3 focus:text-papier">{t.meta.skip}</a>
+    <Header locale={locale} route={route} alternates={alternates} />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer locale={locale} alternates={alternates} />
+    <script type="application/json" id="status-data" set:html={safeJson(statusData)} />
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>

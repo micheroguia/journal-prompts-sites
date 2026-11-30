@@ -1,0 +1,17 @@
+---
+// Petites icônes en SVG dans la page (aucun fichier externe)
+interface Props { name: 'menu' | 'close' | 'phone' | 'mail' | 'pin' | 'prev' | 'next' | 'expand' | 'plus'; size?: number; class?: string }
+const { name, size = 20, class: cls = '' } = Astro.props;
+const paths: Record<Props['name'], string> = {
+  menu: 'M4 8h16M4 16h16',
+  close: 'M6 6l12 12M18 6L6 18',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
+  mail: 'M4 6h16v12H4zM4 7l8 6 8-6',
+  pin: 'M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5',
+  prev: 'M15 5l-7 7 7 7',
+  next: 'M9 5l7 7-7 7',
+  expand: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
+  plus: 'M12 5v14M5 12h14',
+};
+---
+<svg class={`i-${name} ${cls}`} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d={paths[name]} /></svg>

@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/* Polices servies par le site lui-même (RGPD), jeu latin seulement : le français n'a besoin d'aucun
+   caractère de latin-ext (à, ç, é, œ, « » sont tous dans le jeu latin). */
+@import "@fontsource/carlito/latin-400.css";
+@import "@fontsource/carlito/latin-700.css";
+@import "@fontsource/carlito/latin-400-italic.css";
+/* exception validée par Romiche pour le look noir et blanc : une serif pour les titres et les grands chiffres */
+@import "@fontsource/bodoni-moda/latin-400.css";
+@import "@fontsource/bodoni-moda/latin-400-italic.css";
+
+/* Les variables du site (voir DESIGN.md) : jamais de couleur, de police ni de taille écrite en dur */
+@theme {
+  --color-papier: #ffffff;   /* fond principal */
+  --color-tinte: #141414;    /* encre : texte, boutons pleins, bandes sombres */
+  --color-stein: #f1f0ed;    /* pierre : bandes gris clair, cadres des portraits */
+  --color-grau: #5e5e5e;     /* texte secondaire, 6,5:1 sur blanc, 5,9:1 sur Stein */
+  --color-linie: #d9d7d2;    /* filets et séparateurs */
+  --color-messing: #c2a46b;  /* laiton : détails seulement ; en texte, uniquement sur fond Tinte (8:1) */
+  --color-fehler: #a12a1c;   /* erreurs de formulaire, 6,9:1 sur blanc */
+
+  --font-sans: "Carlito", Calibri, "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Bodoni Moda", "Bodoni 72", Didot, Georgia, serif;
+
+  /* échelle classique (Elements of Typographic Style) */
+  --text-14: 0.875rem;
+  --text-16: 1rem;
+  --text-18: 1.125rem;
+  --text-21: 1.3125rem;
+  --text-24: 1.5rem;
+  --text-36: 2.25rem;
+  --text-48: 3rem;
+  --text-72: 4.5rem;
+  --text-display: clamp(2.6rem, 1rem + 5.6vw, 6.75rem);
+
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-padding-top: 96px; }
+  body {
+    @apply bg-papier font-sans text-tinte antialiased;
+    font-size: var(--text-18);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+  /* pas de text-wrap: balance : mesuré à 700 ms de blocage sur téléphone au jour 4, pour un gain minime */
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.06; }
+  em { font-style: italic; }
+  :lang(de) p, :lang(de) li, :lang(de) dd { hyphens: auto; }
+  :focus-visible { outline: 2px solid var(--color-tinte); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-messing); }
+  ::selection { background: var(--color-tinte); color: var(--color-papier); }
+  img { max-width: 100%; height: auto; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-10; }
+  .grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* titres */
+  .h-display { font-size: var(--text-display); letter-spacing: -0.02em; line-height: 1; }
+  .h-section { font-size: var(--text-36); }
+  @media (min-width: 64rem) { .h-section { font-size: var(--text-48); } }
+  .h-center { @apply mx-auto max-w-[24ch] text-center; }
+
+  /* petites étiquettes d'exposé (« Objekt-Nr. », « Wohnfläche ») : Carlito 700 en capitales espacées */
+  .label { @apply font-sans font-bold uppercase; font-size: var(--text-14); letter-spacing: .16em; line-height: 1.4; }
+
+  /* grands chiffres façon exposé : Bodoni, chiffres alignés */
+  .figure { font-family: var(--font-serif); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.01em; }
+
+  /* boutons rectangulaires, sans arrondi */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 border px-6 text-center font-bold uppercase transition-colors;
+    min-height: 48px;
+    font-size: var(--text-14);
+    letter-spacing: .14em;
+    line-height: 1.2;
+  }
+  .btn-primary { @apply border-tinte bg-tinte text-papier; }
+  .btn-primary:hover { @apply bg-papier text-tinte; }
+  .btn-line { @apply border-tinte text-tinte; }
+  .btn-line:hover { @apply bg-tinte text-papier; }
+  .on-dark .btn-primary { @apply border-papier bg-papier text-tinte; }
+  .on-dark .btn-primary:hover { @apply bg-transparent text-papier; }
+  .on-dark .btn-line { @apply border-papier text-papier; }
+  .on-dark .btn-line:hover { @apply bg-papier text-tinte; }
+
+  .link { @apply underline decoration-1 underline-offset-4; }
+  .link:hover { @apply decoration-2; }
+
+  /* ligne de chiffres d'une carte : séparés par de fins traits verticaux */
+  .facts { @apply flex flex-wrap items-baseline gap-y-1; }
+  .facts > * + * { @apply ml-3 border-l border-linie pl-3; }
+
+  /* fiche « exposé » : étiquette à gauche, valeur à droite, filet entre les lignes */
+  .expose-row { @apply flex items-baseline justify-between gap-4 border-b border-linie py-3; }
+  .expose-row dt { @apply text-grau; font-size: var(--text-16); }
+  .expose-row dd { @apply text-right font-bold; }
+}
+
+/* ——— La recherche en phrase (élément signature) ———
+   Chaque mot en italique est un vrai <select>, avec une étiquette cachée. Sa largeur suit le mot choisi
+   là où le navigateur connaît field-sizing ; ailleurs il prend la largeur de la plus longue option. */
+.phrase { font-family: var(--font-serif); font-size: var(--text-24); line-height: 1.6; }
+@media (min-width: 64rem) { .phrase { font-size: var(--text-36); line-height: 1.5; } }
+.pick { position: relative; display: inline-block; white-space: nowrap; }
+.pick select {
+  appearance: none; -webkit-appearance: none; field-sizing: content;
+  max-width: 100%; margin: 0; padding: 0 1.05em 0 .05em; border: 0; border-bottom: 1px solid currentColor; border-radius: 0;
+  background: transparent; color: inherit; font: inherit; font-style: italic; line-height: 1.25; cursor: pointer;
+}
+.pick::after {
+  content: ""; position: absolute; right: .3em; top: 50%; width: .32em; height: .32em; pointer-events: none;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-75%) rotate(45deg);
+}
+.pick select:hover { border-bottom-width: 2px; }
+.pick select:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.pick select:disabled { opacity: .45; cursor: not-allowed; }
+.pick:has(select:disabled)::after { opacity: .45; }
+.pick select option { font-style: normal; color: var(--color-tinte); background: var(--color-papier); }
+@media (prefers-reduced-motion: no-preference) {
+  .count-bump { animation: count-bump .32s var(--ease-out); }
+  @keyframes count-bump { from { opacity: .2; } }
+}
+
+/* ——— Échelle énergétique monochrome : A+ clair → H sombre, repère laiton sur la classe du bien ——— */
+.energy-scale { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 2px; }
+.energy-scale > li { position: relative; display: grid; place-items: center; height: 2.5rem; font-weight: 700; font-size: var(--text-16); }
+.energy-scale > li[aria-current="true"] { outline: 2px solid var(--color-tinte); outline-offset: 2px; z-index: 1; }
+.energy-scale > li[aria-current="true"]::before {
+  content: ""; position: absolute; top: -14px; left: 50%; width: 12px; height: 8px; transform: translateX(-50%);
+  background: var(--color-messing); clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* apparitions au défilement, liées à la position (CSS seulement) ; sans prise en charge ou avec les
+   animations réduites, rien ne bouge et tout reste visible */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-reveal] { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 5% entry 75%; }
+    @keyframes reveal-up { from { opacity: 0; transform: translateY(28px); } }
+
+    /* photo dévoilée de bas en haut : un rideau de la couleur du fond se retire (transform seulement)
+       pendant que la photo se resserre légèrement */
+    [data-reveal-img] { position: relative; overflow: clip; }
+    [data-reveal-img]::after {
+      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transform-origin: top;
+      background: var(--reveal-bg, var(--color-papier));
+      animation: reveal-curtain linear both; animation-timeline: view(); animation-range: entry 0% cover 35%;
+    }
+    [data-reveal-img] > * { animation: reveal-zoom linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes reveal-curtain { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+    @keyframes reveal-zoom { from { transform: scale(1.08); } }
+    .bg-stein [data-reveal-img] { --reveal-bg: var(--color-stein); }
+    .bg-tinte [data-reveal-img] { --reveal-bg: var(--color-tinte); }
+
+    [data-parallax] { overflow: clip; view-timeline: --parallax block; }
+    [data-parallax] > .parallax-layer { height: 118%; margin-top: -9%; animation: parallax linear both; animation-timeline: --parallax; animation-range: cover 0% cover 100%; }
+    @keyframes parallax { from { transform: translateY(-7%); } to { transform: translateY(7%); } }
+  }
+}
+
+/* sections hors de l'écran au chargement : calculées seulement à l'approche (jamais sur le haut de page) */
+.cv { content-visibility: auto; contain-intrinsic-size: auto var(--cv-h, 900px); }
+
+/* avis : listés sans JavaScript, un seul à la fois avec */
+.is-carousel .review { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s ease; }
+.is-carousel .review.is-active { opacity: 1; visibility: visible; }
+.is-carousel .reviews-nav { display: flex; }
+.reviews-nav [aria-current="true"] span { background: var(--color-tinte); }
+
+/* un seul moment au chargement : la photo de la ville s'ouvre depuis une ligne au milieu
+   (deux volets d'encre qui s'écartent, transform seulement : la photo reste l'image LCP), puis le titre monte */
+.hero-line { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo::before, .hero-photo::after {
+    content: ""; position: absolute; left: 0; right: 0; height: 50.5%; z-index: 1; pointer-events: none;
+    background: var(--color-tinte); animation: hero-cut .9s var(--ease-out) .1s both;
+  }
+  .hero-photo::before { top: 0; transform-origin: top; }
+  .hero-photo::after { bottom: 0; transform-origin: bottom; }
+  @keyframes hero-cut { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+  .hero-line { animation: hero-in .8s var(--ease-out) both; animation-delay: calc(var(--i) * 110ms + 650ms); }
+  @keyframes hero-in { from { opacity: 0; transform: translateY(.4em); } }
+
+  /* passage d'une page à l'autre, sans JavaScript */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+}
+
+/* formulaires : l'erreur n'apparaît qu'après interaction ou tentative d'envoi */
+@layer components {
+  .input {
+    @apply block w-full border border-tinte/30 bg-papier px-4 py-3 text-tinte;
+    font-size: var(--text-18);
+    min-height: 52px;
+  }
+  .input:hover { @apply border-tinte/60; }
+  .input:focus-visible { outline: 2px solid var(--color-tinte); outline-offset: 2px; border-color: var(--color-tinte); }
+  :is(.input:user-invalid, form.submitted .input:invalid) { border-color: var(--color-fehler); border-width: 2px; }
+  .field-error { display: none; }
+  :is(.input:user-invalid, form.submitted .input:invalid) ~ .field-error { display: block; }
+
+  /* choix exclusif en onglets carrés (de vrais boutons radio, accessibles au clavier) */
+  .choice { @apply relative inline-flex; }
+  .choice input { @apply absolute inset-0 m-0 cursor-pointer opacity-0; }
+  .choice span {
+    @apply inline-flex min-h-12 items-center border border-tinte/30 px-5 font-bold transition-colors;
+    font-size: var(--text-16);
+  }
+  .choice:hover span { @apply border-tinte; }
+  .choice input:checked + span { @apply border-tinte bg-tinte text-papier; }
+  .choice input:focus-visible + span { outline: 2px solid var(--color-tinte); outline-offset: 3px; }
+}
+
+/* champs soulignés, sur fond Tinte */
+.input-line {
+  display: block; width: 100%; min-height: 48px; padding: .6rem 0; background: transparent; color: inherit;
+  border: 0; border-bottom: 1px solid rgb(255 255 255 / .5); border-radius: 0; font-size: var(--text-18);
+}
+.input-line:focus-visible { outline: none; border-bottom-color: var(--color-messing); box-shadow: 0 1px 0 var(--color-messing); }
+:is(.input-line:user-invalid, form.submitted .input-line:invalid) { border-bottom-color: #f2a594; }
+:is(.input-line:user-invalid, form.submitted .input-line:invalid) ~ .field-error { display: block; }
+.input-line option { color: var(--color-tinte); }
+
+/* visionneuse de photos et menu : boîtes de dialogue natives ; le défilement reste dans la boîte */
+dialog.sheet-menu, dialog.viewer { overscroll-behavior: contain; }
+dialog.sheet-menu::backdrop, dialog.viewer::backdrop { overflow: hidden; overscroll-behavior: contain; }
+dialog.viewer { margin: 0; width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; padding: 0; border: 0; background: var(--color-tinte); color: var(--color-papier); }
+dialog.viewer::backdrop { background: rgb(20 20 20 / .92); }
+@media (prefers-reduced-motion: no-preference) {
+  .viewer-img { animation: viewer-in .3s var(--ease-out); }
+  @keyframes viewer-in { from { opacity: 0; } }
+}
+
+/* textes légaux (Markdown) */
+.legal { font-size: var(--text-18); }
+.legal h2 { font-size: var(--text-24); line-height: 1.2; margin-top: 2.5rem; }
+.legal p, .legal ul { margin-top: .9rem; }
+.legal ul { list-style: disc; padding-left: 1.4rem; }
+.legal li + li { margin-top: .35rem; }
+.legal a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.legal blockquote { margin-top: 1.5rem; border-left: 3px solid var(--color-messing); background: var(--color-stein); padding: .9rem 1.1rem; }
+.legal blockquote p { margin-top: 0; }
+
+/* questions fréquentes */
+details.faq summary { list-style: none; cursor: pointer; }
+details.faq summary::-webkit-details-marker { display: none; }
+details.faq[open] .faq-icon { transform: rotate(45deg); }
+
+/* menu sur téléphone : feuille qui monte du bas (dialog natif, repris du jour 4) */
+dialog.sheet-menu {
+  margin: auto 0 0; width: 100%; max-width: 100%; max-height: min(88dvh, 680px); padding: 0; border: 0;
+  border-radius: 18px 18px 0 0; background: var(--color-papier); color: var(--color-tinte); overflow-y: auto;
+  box-shadow: 0 -20px 60px -20px rgb(20 20 20 / .45);
+}
+dialog.sheet-menu::backdrop { background: rgb(20 20 20 / .55); backdrop-filter: blur(3px); }
+/* entrée et sortie animées : transform, display et overlay (sortie pilotée par data-closing, voir app.ts) */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet-menu {
+    transform: translateY(100%);
+    transition-property: transform, display, overlay; transition-duration: .38s; transition-timing-function: var(--ease-out);
+    transition-behavior: allow-discrete;
+  }
+  dialog.sheet-menu::backdrop {
+    opacity: 0; transition-property: opacity, display, overlay; transition-duration: .38s;
+    transition-behavior: allow-discrete;
+  }
+  dialog.sheet-menu:is([open]):where(:not([data-closing])) { transform: translateY(var(--drag, 0px)); }
+  dialog.sheet-menu:is([open]):where(:not([data-closing]))::backdrop { opacity: 1; }
+  @starting-style {
+    dialog.sheet-menu:is([open]):where(:not([data-closing])) { transform: translateY(100%); }
+    dialog.sheet-menu:is([open]):where(:not([data-closing]))::backdrop { opacity: 0; }
+  }
+  dialog.sheet-menu[data-dragging] { transition-duration: 0s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet-menu, dialog.sheet-menu::backdrop {
+    opacity: 0; transition-property: opacity, display, overlay; transition-duration: .12s; transition-behavior: allow-discrete;
+  }
+  dialog.sheet-menu:is([open]):where(:not([data-closing])), dialog.sheet-menu:is([open]):where(:not([data-closing]))::backdrop { opacity: 1; }
+  @starting-style {
+    dialog.sheet-menu:is([open]):where(:not([data-closing])), dialog.sheet-menu:is([open]):where(:not([data-closing]))::backdrop { opacity: 0; }
+  }
+}

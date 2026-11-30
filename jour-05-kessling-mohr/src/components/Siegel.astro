@@ -1,0 +1,17 @@
+---
+// Sceau de l'agence dessiné pour le site (aucune image externe) : monogramme, année de création,
+// et une couronne de traits fins. Pas de texte minuscule en cercle : il serait illisible et compté
+// comme tel par Lighthouse.
+import type { Locale } from '../i18n';
+import { agency } from '../data/agency';
+interface Props { locale: Locale; class?: string }
+const { class: cls = '' } = Astro.props;
+const ticks = Array.from({ length: 48 }, (_, i) => (i * 360) / 48);
+---
+<svg class={cls} viewBox="0 0 120 120" aria-hidden="true">
+  <circle cx="60" cy="60" r="58" fill="none" stroke="currentColor" stroke-width="1" />
+  <circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width=".75" />
+  {ticks.map((deg) => <line x1="60" y1="5.5" x2="60" y2={deg % 30 === 0 ? 17 : 12} stroke="currentColor" stroke-width=".8" transform={`rotate(${deg} 60 60)`} />)}
+  <text x="60" y="64" text-anchor="middle" font-size="24" fill="currentColor" font-family="'Bodoni Moda', Georgia, serif">K<tspan font-style="italic">&amp;</tspan>M</text>
+  <text x="60" y="80" text-anchor="middle" font-size="12" letter-spacing="2" fill="currentColor" font-family="Carlito, Calibri, sans-serif" font-weight="700">{agency.founded}</text>
+</svg>

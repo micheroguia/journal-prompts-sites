@@ -1,0 +1,30 @@
+---
+// Vendre et estimer. Version d'étape (point B) : l'estimation en plusieurs étapes arrive en phase 3 (DE-08).
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Rich from '../components/Rich.astro';
+import Icon from '../components/Icon.astro';
+import { useT, href, type Locale } from '../i18n';
+import { agency } from '../data/agency';
+import sellPhoto from '../assets/photos/verkauf-villa.jpg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+---
+<Base locale={locale} route="sell" title={t.sell.metaTitle} description={t.sell.metaDescription}>
+  <section class="wrap grid items-center gap-12 py-12 md:grid-cols-12 lg:py-20">
+    <div class="md:col-span-6">
+      <h1 class="h-display"><Rich text={t.sell.title} /></h1>
+      <p class="mt-6 max-w-[44ch] text-21 text-grau">{t.sell.intro}</p>
+      <p class="mt-8 max-w-[48ch] border-l-2 border-messing pl-5 text-18">{t.sell.soon}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn btn-primary" href={`tel:${agency.phone}`}><Icon name="phone" size={18} />{agency.phoneDisplay}</a>
+        <a class="btn btn-line" href={href('contact', locale)}>{t.nav.contact}</a>
+      </div>
+    </div>
+    <div class="aspect-[4/5] md:col-span-5 md:col-start-8">
+      <Picture src={sellPhoto} alt="" widths={[480, 800]} sizes="(min-width: 768px) 40vw, 100vw" formats={['avif', 'webp']} quality={68} loading="eager" class="h-full w-full object-cover" />
+    </div>
+  </section>
+</Base>
