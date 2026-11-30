@@ -68,4 +68,5 @@ Pour chaque tâche, la définition de « terminé » des sites allemands s'appli
 - [x] **DE-11 SEO** (S) : titres et descriptions uniques ; données structurées `RealEstateAgent` et `RealEstateListing` ; plan du site avec les fiches et les 3 langues.
 - [x] **DE-12 Contrôles** (M) : `qa`, `flows`, `a11y` et `motion` passent ; Lighthouse mobile ≥ 90 (médiane de 3 mesures) sur l'accueil, la liste et une fiche.
   - 30.11.2026 : accueil 96, liste 93, fiche 97, vendre 98, agence 97 ; accessibilité, bonnes pratiques et SEO à 100 partout.
-- [ ] **DE-13 Mise en ligne** (S) : aperçu final, `PROMPTS.md`, `README.md` et le tableau principal mis à jour ; la production seulement après l'accord de Romiche.
+- [x] **DE-13 Mise en ligne** (S) : aperçu final, `PROMPTS.md`, `README.md` et le tableau principal mis à jour ; la production seulement après l'accord de Romiche.
+  - 30.11.2026 : accord de Romiche (« Yes, go to production ») ; branche fusionnée dans `main` en avance rapide.

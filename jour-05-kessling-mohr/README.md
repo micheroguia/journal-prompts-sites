@@ -2,7 +2,7 @@
 
 Site d'une agence immobilière haut de gamme **fictive** à Munich, en allemand (par défaut), anglais et français.
 
-**État (30.11.2026) :** site complet dans les trois langues, sur un aperçu Vercel. Le design a été validé par Romiche au point d'étape. La mise en production attend son accord.
+**En ligne :** [kessling-mohr.vercel.app](https://kessling-mohr.vercel.app) (production depuis le 30.11.2026, après l'accord de Romiche).
 
 ## Ce qui est nouveau par rapport au jour 4
 

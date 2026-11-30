@@ -17,6 +17,7 @@ Pour chaque jour, vous trouverez :
 | 02 | [Romiche & Père, version pro](jour-02-romiche-pro/) | Le même restaurant, refait avec des règles de pro (téléphone d'abord, 2 polices, 3 couleurs) | [romiche-pro.vercel.app](https://romiche-pro.vercel.app) | [PROMPTS.md](jour-02-romiche-pro/PROMPTS.md) |
 | 03 | [Romiche & Père, édition signature](jour-03-romiche-signature/) | Inspiré de mes expériences passées, échecs comme succès : le modèle de base des sites suivants | [romiche-signature.vercel.app](https://romiche-signature.vercel.app) | [PROMPTS.md](jour-03-romiche-signature/PROMPTS.md) |
 | 04 | [Atelier Locke](jour-04-atelier-locke/) | Salon de coiffure à Hambourg, en allemand et en anglais, avec un planificateur de rendez-vous et des apparitions au défilement | [atelier-locke.vercel.app](https://atelier-locke.vercel.app) | [PROMPTS.md](jour-04-atelier-locke/PROMPTS.md) |
+| 05 | [Kessling & Mohr](jour-05-kessling-mohr/) | Agence immobilière haut de gamme à Munich, en allemand, anglais et français : recherche en une phrase, une page par bien, estimation en trois étapes | [kessling-mohr.vercel.app](https://kessling-mohr.vercel.app) | [PROMPTS.md](jour-05-kessling-mohr/PROMPTS.md) |
 
 ## Ma méthode de prompt
 

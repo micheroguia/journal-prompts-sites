@@ -97,3 +97,11 @@ Un lien d'aperçu Vercel, puis une seule question : « Que pensez-vous du design
 ## Le connecteur Vercel : une leçon
 
 Pour créer l'aperçu, un premier lancement via l'API est parti en **production** sans qu'on le demande. Il a été annulé avant la fin de la construction : rien n'a été mis en ligne. Depuis, les aperçus passent uniquement par un envoi sur la branche, que Vercel construit toujours en aperçu.
+
+## La mise en ligne
+
+Après l'aperçu final, une seule question : mettre en production ? Réponse :
+
+> Yes, go to production
+
+La branche est fusionnée dans `main` en avance rapide (sans commit de fusion) : Vercel met alors le site en ligne sur [kessling-mohr.vercel.app](https://kessling-mohr.vercel.app).
