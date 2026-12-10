@@ -56,8 +56,27 @@ const TOTAL = '894,53';
   await p.keyboard.press('Escape');
   if (await p.evaluate(() => document.getElementById('viewer').open)) bad.push('visionneuse : Échap ne ferme pas');
 
+  // 6. le même parcours en anglais et en français : textes, format des prix et e-mail dans la langue
+  for (const [home, booking, nights, total, room] of [['/en', '/en/booking', '3 nights', '894.53', 'Studio'], ['/fr', '/fr/reservation', '3 nuits', '894,53', 'Atelier']]) {
+    await p.goto(BASE + home, { waitUntil: 'networkidle' });
+    await p.fill('#stay [data-stay-field=arrival]', AN);
+    await p.fill('#stay [data-stay-field=departure]', AB);
+    await p.selectOption('#stay [data-stay-field=room]', 'atelier');
+    await p.check('#stay [data-stay-field=breakfast]');
+    const sum = (await p.textContent('#stay [data-stay-summary]')).replace(/\s/g, ' '); // espaces insécables du français
+    if (!sum.includes(nights) || !sum.includes(total)) bad.push(`${home} : résumé inattendu « ${sum} »`);
+    await Promise.all([p.waitForURL((u) => u.pathname.startsWith(booking)), p.click('#stay button[type=submit]')]);
+    await p.waitForLoadState('networkidle');
+    await p.fill('input[name=name]', 'Erika Muster');
+    await p.fill('input[name=email]', 'erika@example.com');
+    await p.click('#anfrage-form button[type=submit]');
+    await p.waitForTimeout(900);
+    const m = await p.inputValue('[data-form-text]');
+    for (const part of [room, total, 'Erika Muster']) if (!m.includes(part)) bad.push(`${booking} : « ${part} » manque dans l'e-mail`);
+  }
+
   if (errors.length) bad.push(`erreurs JavaScript : ${errors.join(' | ')}`);
   await b.close();
-  console.log(bad.length ? bad.join('\n') : `OK : barre → demande → e-mail (total ${TOTAL} €), erreur de capacité, visionneuse.`);
+  console.log(bad.length ? bad.join('\n') : `OK : barre → demande → e-mail (total ${TOTAL} €) en allemand, anglais et français, erreur de capacité, visionneuse.`);
   process.exit(bad.length ? 1 : 0);
 })();

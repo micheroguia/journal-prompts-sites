@@ -36,7 +36,7 @@ Pour chaque tâche, la définition de « terminé » des sites allemands s'appli
 - [x] **DE-07 Accueil** (L) — dépend de 04, 05 et 06 : les 7 sections du cahier des charges
 
 ### Point d'étape B
-- [ ] Aperçu Vercel envoyé à Romiche, avis reçu et appliqué
+- [x] Aperçu Vercel envoyé à Romiche, avis reçu et appliqué (nouvelle scène, film image par image, plus net) : « Oui, c'est bon »
 
 ## Phase 3 : le reste
 
@@ -46,7 +46,7 @@ Pour chaque tâche, la définition de « terminé » des sites allemands s'appli
 - [x] **DE-10 Pages légales** (S) : Impressum et Datenschutz dans les 3 langues, modèles marqués « à valider ».
 
 ### Point d'étape C
-- [ ] Les parcours « dates → chambre → demande » sont validés dans les 3 langues
+- [x] Les parcours « dates → chambre → demande » sont validés dans les 3 langues (`tests/flows.cjs`)
 
 ## Phase 4 : finitions
 

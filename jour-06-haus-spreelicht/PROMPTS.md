@@ -79,3 +79,9 @@ Corrections :
 - 111 images décodées prendraient plus de 300 Mo de mémoire sur un téléphone, et le navigateur devait les redécoder pendant le défilement (saccades). Désormais seules les images proches de la position, plus une sur huit en secours, sont décodées, en arrière-plan (`createImageBitmap`) ; les autres restent compressées.
 
 Mesure finale (téléphone simulé 4 fois plus lent) : **0 image en retard sur 243**. Poids des images : environ 2 Mo sur téléphone comme sur ordinateur, chargées au premier geste.
+
+Nouvel essai de Romiche sur son téléphone, puis :
+
+> Oui, c'est bon
+
+Dernier contrôle avant la mise en ligne : le parcours complet (barre de réservation → page de demande → e-mail) passe aussi en anglais et en français, avec le bon format de prix dans chaque langue.
