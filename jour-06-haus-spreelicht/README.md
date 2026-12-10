@@ -2,7 +2,7 @@
 
 Site d'un hôtel-boutique **fictif** de 18 chambres, dans un entrepôt de briques de 1906 au bord de la Spree, à Berlin-Friedrichshain. En allemand (par défaut), anglais et français.
 
-**État :** aperçu en cours de relecture ; la production viendra après l'accord de Romiche.
+**En ligne :** [haus-spreelicht.vercel.app](https://haus-spreelicht.vercel.app) (production depuis le 10.12.2026, après l'accord de Romiche).
 
 ## Ce qui est nouveau par rapport au jour 5
 

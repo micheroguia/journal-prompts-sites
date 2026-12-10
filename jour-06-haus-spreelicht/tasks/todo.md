@@ -52,4 +52,4 @@ Pour chaque tâche, la définition de « terminé » des sites allemands s'appli
 
 - [x] **DE-11 SEO** (S) : titres et descriptions uniques ; `Hotel` et `HotelRoom` ; plan du site avec les chambres et les 3 langues.
 - [x] **DE-12 Contrôles** (M) : `qa`, `flows`, `a11y` et `motion` passent ; Lighthouse mobile ≥ 90 (médiane de 3 mesures) sur l'accueil, la liste des chambres et une chambre.
-- [ ] **DE-13 Mise en ligne** (S) : aperçu final, `PROMPTS.md`, `README.md` et le tableau principal mis à jour ; la production seulement après l'accord de Romiche.
+- [x] **DE-13 Mise en ligne** (S) — en production le 10.12.2026 après « Oui, mets en ligne » : aperçu final, `PROMPTS.md`, `README.md` et le tableau principal mis à jour ; la production seulement après l'accord de Romiche.

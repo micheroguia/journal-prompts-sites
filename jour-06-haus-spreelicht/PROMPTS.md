@@ -1,4 +1,4 @@
-# Jour 6 — la démarche (en cours)
+# Jour 6 — la démarche
 
 ## Le brief : une demande du client
 
@@ -85,3 +85,11 @@ Nouvel essai de Romiche sur son téléphone, puis :
 > Oui, c'est bon
 
 Dernier contrôle avant la mise en ligne : le parcours complet (barre de réservation → page de demande → e-mail) passe aussi en anglais et en français, avec le bon format de prix dans chaque langue.
+
+## La mise en ligne
+
+> Oui, mets en ligne
+
+La branche du jour est fusionnée dans `main` (avance rapide, sans réécrire l'historique) et Vercel construit la production : [haus-spreelicht.vercel.app](https://haus-spreelicht.vercel.app).
+
+Restent à faire plus tard : un essai sur Safari et sur iPhone.
