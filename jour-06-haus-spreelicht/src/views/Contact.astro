@@ -1,0 +1,91 @@
+---
+// Contact : moyens de contact cliquables, statut de la réception en direct, carte chargée seulement
+// après un clic (RGPD), et un formulaire qui prépare un e-mail.
+import { safeJson } from '../lib/json';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Field from '../components/Field.astro';
+import MailStatus from '../components/MailStatus.astro';
+import { useT, href, formatHour, type Locale } from '../i18n';
+import { hotel } from '../data/hotel';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel.mapsQuery)}`;
+const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(hotel.mapsQuery)}&output=embed`;
+const contactData = {
+  to: hotel.email,
+  t: { greeting: t.form.greeting, thanks: t.form.thanks, subject: t.contact.subject, name: t.form.name, reply: t.contact.reply },
+};
+const means = [
+  { icon: 'phone', title: t.contact.phoneTitle, value: hotel.phoneDisplay, note: t.contact.phoneNote, href: `tel:${hotel.phone}`, big: true },
+  { icon: 'mail', title: t.contact.emailTitle, value: hotel.email, note: t.contact.emailNote, href: `mailto:${hotel.email}`, big: false },
+  { icon: 'pin', title: t.home.addressTitle, value: `${hotel.street}, ${hotel.postalCode} ${hotel.city}`, note: t.home.route, href: mapsUrl, big: false, external: true },
+] as const;
+---
+<Base locale={locale} route="contact" title={t.contact.metaTitle} description={t.contact.metaDescription}>
+  <section class="wrap pt-12 pb-12 lg:pt-20">
+    <h1 class="h-display">{t.contact.title}</h1>
+    <p class="mt-6 max-w-[46ch] text-21 text-spree">{t.contact.intro}</p>
+    <p class="mt-4 text-18 font-bold text-wein" data-status>{t.footer.receptionHours}</p>
+  </section>
+
+  <!-- les moyens de contact, cliquables en entier -->
+  <section class="wrap pb-16 lg:pb-24">
+    <ul class="grid gap-4 md:grid-cols-3 md:gap-6">
+      {means.map((m) => (
+        <li>
+          <a class="panel group flex h-full flex-col p-6 outline-offset-4 lg:p-8" href={m.href} target={'external' in m ? '_blank' : undefined} rel={'external' in m ? 'noopener' : undefined}>
+            <Icon name={m.icon} size={26} class="text-wein" />
+            <span class="mt-5 text-16 font-bold text-spree">{m.title}</span>
+            <span class:list={['mt-1 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4', m.big ? 'font-serif text-36 leading-tight' : 'text-21 font-bold break-all']}>{m.value}</span>
+            <span class="mt-2 text-16 text-spree">{m.note}{'external' in m && <span class="sr-only"> ({t.home.routeNote})</span>}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- anfahrt et carte -->
+  <section class="bg-kalk">
+    <div class="wrap grid gap-10 py-16 md:grid-cols-12 md:gap-x-8 lg:py-24">
+      <div class="md:col-span-5">
+        <h2 class="h-section font-serif">{t.contact.mapTitle}</h2>
+        <p class="mt-6 max-w-[40ch] text-18">{t.contact.transit}</p>
+        <dl class="mt-8 max-w-[26rem]">
+          <div class="fact-row"><dt>{t.home.receptionTitle}</dt><dd>{t.footer.receptionHours}</dd></div>
+          <div class="fact-row"><dt>Check-in</dt><dd>{formatHour(hotel.checkIn, locale)}</dd></div>
+          <div class="fact-row"><dt>Check-out</dt><dd>{formatHour(hotel.checkOut, locale)}</dd></div>
+        </dl>
+      </div>
+      <div class="md:col-span-7">
+        <div class="grid aspect-[4/3] w-full place-items-center overflow-hidden rounded-[6px] bg-nebel p-6 text-center" data-map data-src={embedUrl} data-title={t.contact.mapFrame}>
+          <div>
+            <p class="mx-auto max-w-[36ch] text-16 text-spree">{t.contact.mapText}</p>
+            <button type="button" class="btn btn-line mt-5" data-map-load><Icon name="pin" size={20} />{t.contact.mapButton}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- une question -->
+  <section class="wrap grid gap-10 py-16 md:grid-cols-12 md:gap-x-8 lg:py-24">
+    <div class="md:col-span-5">
+      <h2 class="h-section font-serif">{t.contact.questionTitle}</h2>
+      <p class="mt-6 max-w-[40ch] text-18 text-spree">{t.contact.questionIntro}</p>
+    </div>
+    <form id="frage-form" class="space-y-6 md:col-span-7" novalidate data-sending={t.form.sending}>
+      <Field id={`c-name-${locale}`} name="name" label={t.form.name} required requiredLabel={t.form.required} autocomplete="name" error={t.form.nameError} />
+      <Field id={`c-reply-${locale}`} name="reply" label={t.contact.reply} required requiredLabel={t.form.required} autocomplete="email" error={t.contact.replyError} />
+      <Field id={`c-message-${locale}`} name="message" label={t.contact.message} required requiredLabel={t.form.required} error={t.contact.messageError} textarea maxlength={1000} />
+      <p class="max-w-[60ch] text-16 text-spree">{t.form.privacy} <a class="link" href={href('privacy', locale)}>{t.form.privacyLink}</a>.</p>
+      <button type="submit" class="btn btn-primary w-full sm:w-auto">{t.contact.submit}</button>
+      <MailStatus locale={locale} id={`frage-${locale}`} />
+    </form>
+  </section>
+
+  <script type="application/json" id="contact-data" set:html={safeJson(contactData)} />
+  <script src="../scripts/contact.ts"></script>
+</Base>

@@ -1,0 +1,47 @@
+---
+// Pied de page : nom, adresse, contact, liens, langues, mentions
+import { useT, href, NAV, LOCALES, LOCALE_META, type Locale } from '../i18n';
+import { hotel } from '../data/hotel';
+interface Props { locale: Locale; alternates: Record<Locale, string> }
+const { locale, alternates } = Astro.props;
+const t = useT(locale);
+---
+<footer class="bg-guss text-kalk on-dark">
+  <div class="wrap grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-12 lg:py-20">
+    <div class="lg:col-span-4">
+      <p class="font-serif text-36 leading-none">Haus Spreelicht</p>
+      <address class="mt-5 text-18 not-italic text-kalk/85">{hotel.street}<br />{hotel.postalCode} {hotel.city}-{hotel.district}</address>
+    </div>
+    <div class="lg:col-span-3">
+      <h2 class="font-sans text-16 font-bold text-licht">{t.footer.contactTitle}</h2>
+      <ul class="mt-3 space-y-1 text-18">
+        <li><a class="link inline-block py-0.5" href={`tel:${hotel.phone}`}>{hotel.phoneDisplay}</a></li>
+        <li><a class="link inline-block py-0.5 break-all" href={`mailto:${hotel.email}`}>{hotel.email}</a></li>
+      </ul>
+      <h2 class="mt-6 font-sans text-16 font-bold text-licht">{t.footer.receptionTitle}</h2>
+      <p class="mt-2 text-18 text-kalk/85">{t.footer.receptionHours}</p>
+    </div>
+    <nav class="lg:col-span-2" aria-labelledby={`footer-nav-${locale}`}>
+      <h2 id={`footer-nav-${locale}`} class="font-sans text-16 font-bold text-licht">Haus Spreelicht</h2>
+      <ul class="mt-3 space-y-1 text-18">
+        {[...NAV, 'booking' as const].map((key) => <li><a class="hover:underline hover:underline-offset-4" href={href(key, locale)}>{t.nav[key]}</a></li>)}
+      </ul>
+    </nav>
+    <div class="lg:col-span-3">
+      <h2 class="font-sans text-16 font-bold text-licht">{t.footer.legalTitle}</h2>
+      <ul class="mt-3 space-y-1 text-18">
+        <li><a class="hover:underline hover:underline-offset-4" href={href('imprint', locale)}>{t.nav.imprint}</a></li>
+        <li><a class="hover:underline hover:underline-offset-4" href={href('privacy', locale)}>{t.nav.privacy}</a></li>
+      </ul>
+      <ul class="mt-6 flex flex-wrap gap-2" aria-label={t.nav.language}>
+        {LOCALES.map((l) => (
+          <li><a href={alternates[l]} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined} class="grid h-11 place-items-center rounded-[6px] border border-kalk/35 px-4 text-16 font-bold aria-[current=true]:border-licht aria-[current=true]:bg-licht aria-[current=true]:text-guss">{LOCALE_META[l].label}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap flex flex-col gap-2 border-t border-kalk/15 py-6 pb-8 text-16 text-kalk/75 sm:flex-row sm:justify-between">
+    <p>{t.meta.demo}</p>
+    <p>{t.footer.credits}</p>
+  </div>
+</footer>

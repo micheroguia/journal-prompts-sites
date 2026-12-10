@@ -1,0 +1,25 @@
+{
+  "name": "haus-spreelicht",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Jour 6 — Haus Spreelicht, hôtel-boutique à Berlin : allemand, anglais, français ; vidéo « Vorhang auf » liée au défilement, une page par chambre, demande de réservation avec calcul du séjour.",
+  "scripts": {
+    "dev": "astro dev --port 5180",
+    "check": "astro check",
+    "build": "astro build",
+    "preview": "astro preview --port 5180"
+  },
+  "dependencies": {
+    "@fontsource/carlito": "^5.2.0",
+    "@fontsource/libre-caslon-display": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "lenis": "^1.3.29",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,42 @@
+---
+// Une chambre en rangée : la photo d'un côté, la plaque de porte, le nom et le prix de l'autre.
+// Les rangées alternent (photo à gauche, puis à droite). Toute la rangée mène à la page de la chambre ;
+// le lien garde les dates choisies dans la barre de réservation (data-keep-stay).
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { useT, fill, formatNumber, roomHref, type Locale } from '../i18n';
+import { fromPerNight, type Room } from '../lib/rooms';
+
+interface Props { room: Room; locale: Locale; flip?: boolean; level?: 'h2' | 'h3'; eager?: boolean }
+const { room, locale, flip = false, level = 'h3', eager = false } = Astro.props;
+const t = useT(locale);
+const d = room.data;
+const Heading = level;
+---
+<article class="group relative grid items-center gap-6 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
+  <div class:list={['overflow-clip bg-linie md:col-span-7', flip && 'md:order-2']}>
+    <Picture
+      src={d.photos[0].src}
+      alt={d.photos[0].alt[locale]}
+      widths={[480, 720, 960, 1200]}
+      sizes="(min-width: 1280px) 700px, (min-width: 768px) 58vw, 100vw"
+      formats={['avif', 'webp']}
+      quality={68}
+      loading={eager ? 'eager' : 'lazy'}
+      class="aspect-[3/2] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+    />
+  </div>
+  <div class:list={['md:col-span-5', flip && 'md:order-1']}>
+    <p class="door">{fill(t.room.door, { number: d.number })}</p>
+    <Heading class="mt-4 font-serif text-36 leading-[1.05] font-normal lg:text-48">
+      <a href={roomHref(room.id, locale)} data-keep-stay class="after:absolute after:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-8">{d.name[locale]}</a>
+    </Heading>
+    <p class="mt-4 max-w-[40ch] text-18">{d.teaser[locale]}</p>
+    <ul class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-16 text-spree">
+      <li class="flex items-center gap-2"><Icon name="area" size={18} />{formatNumber(d.area, locale)} m²</li>
+      <li class="flex items-center gap-2"><Icon name="guests" size={18} />{fill(t.room.capacityValue, { n: d.capacity })}</li>
+      <li class="flex items-center gap-2"><Icon name="window" size={18} />{t.views[d.view]}</li>
+    </ul>
+    <p class="mt-5 text-21 font-bold text-wein">{fromPerNight(room, locale)}</p>
+  </div>
+</article>

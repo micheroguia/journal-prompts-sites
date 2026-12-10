@@ -1,0 +1,11 @@
+[
+  { "id": "r1", "order": 1, "name": "Marta K., Kraków",
+    "quote": { "de": "Ich habe den Wecker vergessen und bin trotzdem um sieben aufgewacht: Das Licht über der Spree hat mich geweckt. Das Frühstück auf der Terrasse war der beste Teil der Reise.", "en": "I forgot to set an alarm and still woke up at seven: the light over the Spree woke me. Breakfast on the terrace was the best part of the trip.", "fr": "J’ai oublié de mettre un réveil et je me suis quand même levée à sept heures : la lumière sur la Spree m’a réveillée. Le petit-déjeuner en terrasse a été le meilleur moment du voyage." },
+    "context": { "de": "Spreeblick, drei Nächte", "en": "River View, three nights", "fr": "Vue sur la Spree, trois nuits" } },
+  { "id": "r2", "order": 2, "name": "Thomas R., München",
+    "quote": { "de": "Zur Messe gebucht, zum Wochenende verlängert. Der Schreibtisch im Atelier ist ein echter Schreibtisch, und die Zimmer sind trotz Friedrichshain erstaunlich ruhig.", "en": "Booked for a trade fair, extended for the weekend. The desk in the Studio is a real desk, and the rooms are surprisingly quiet for Friedrichshain.", "fr": "Réservé pour un salon, prolongé pour le week-end. Le bureau de l’Atelier est un vrai bureau, et les chambres sont étonnamment calmes pour Friedrichshain." },
+    "context": { "de": "Atelier, fünf Nächte", "en": "Studio, five nights", "fr": "Atelier, cinq nuits" } },
+  { "id": "r3", "order": 3, "name": "Famille Moreau, Lyon",
+    "quote": { "de": "Mit zwei Kindern war das Familienzimmer perfekt, und dass die Kleinen kostenlos frühstücken, hat uns positiv überrascht. Die Rezeption hat uns sogar einen Spielplatz am Wasser gezeigt.", "en": "With two children the Family Room was perfect, and we were pleasantly surprised that the little ones ate breakfast for free. Reception even showed us a playground by the water.", "fr": "Avec deux enfants, la chambre familiale était parfaite, et nous avons été agréablement surpris que les petits prennent le petit-déjeuner gratuitement. La réception nous a même indiqué une aire de jeux au bord de l’eau." },
+    "context": { "de": "Familienzimmer, vier Nächte", "en": "Family Room, four nights", "fr": "Chambre familiale, quatre nuits" } }
+]

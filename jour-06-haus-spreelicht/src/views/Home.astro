@@ -1,0 +1,141 @@
+---
+// Accueil, en sept temps : « Vorhang auf » et la barre de réservation, trois chambres, le petit-déjeuner
+// (la seule bande Weinrot), l'hôtel en chiffres, le quartier, les avis, comment venir.
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Vorhang from '../components/Vorhang.astro';
+import BookingBar from '../components/BookingBar.astro';
+import RoomRow from '../components/RoomRow.astro';
+import Icon from '../components/Icon.astro';
+import { useT, fill, href, formatNumber, formatHour, type Locale } from '../i18n';
+import { getRooms } from '../lib/rooms';
+import { hotel } from '../data/hotel';
+import fruehstueck from '../assets/photos/fruehstueck.jpg';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const h = t.home;
+const rooms = await getRooms();
+const featured = rooms.filter((r) => r.data.featured);
+const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+const reviews = (await getCollection('reviews')).sort((a, b) => a.data.order - b.data.order);
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hotel.mapsQuery)}`;
+// l'hôtel en chiffres : les valeurs viennent des données, les libellés du dictionnaire
+const figures = [hotel.rooms, hotel.built, 5, 7].map((value, i) => ({ value: i === 1 ? String(value) : formatNumber(value, locale), label: h.figures[i] }));
+---
+<Base locale={locale} route="home" title={t.meta.homeTitle} description={t.meta.homeDescription}>
+  <Vorhang locale={locale} />
+  <div class="booking-dock wrap">
+    <BookingBar locale={locale} rooms={rooms} title={t.booking.label} fab />
+  </div>
+
+  <!-- trois chambres, en rangées alternées -->
+  <section class="wrap py-20 lg:py-28" aria-labelledby="zimmer-titel">
+    <div class="max-w-[40rem]">
+      <h2 id="zimmer-titel" class="h-section">{h.roomsTitle}</h2>
+      <p class="mt-5 text-21 text-spree">{h.roomsIntro}</p>
+    </div>
+    <div class="mt-14 space-y-16 lg:mt-20 lg:space-y-24">
+      {featured.map((room, i) => <RoomRow room={room} locale={locale} flip={i % 2 === 1} />)}
+    </div>
+    <p class="mt-14 lg:mt-20"><a class="btn btn-line" href={href('rooms', locale)} data-keep-stay>{t.cta.allRooms}</a></p>
+  </section>
+
+  <!-- le petit-déjeuner sur la terrasse : la seule grande bande rouge vin du site -->
+  <section class="cv on-dark bg-wein text-kalk" style="--cv-h: 720px" aria-labelledby="fruehstueck-titel">
+    <div class="wrap grid items-center gap-10 py-16 md:grid-cols-12 md:gap-x-10 lg:py-24">
+      <div class="md:col-span-6 lg:col-span-7">
+        <Picture src={fruehstueck} alt={h.breakfastAlt} widths={[480, 720, 960, 1200]} sizes="(min-width: 1280px) 700px, (min-width: 768px) 50vw, 100vw" formats={['avif', 'webp']} quality={68} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+      </div>
+      <div class="md:col-span-6 lg:col-span-5">
+        <h2 id="fruehstueck-titel" class="h-section">{h.breakfastTitle}</h2>
+        <p class="mt-6 max-w-[40ch] text-18 text-kalk/90">{h.breakfastText}</p>
+        <p class="mt-6 text-18 font-bold text-licht">{h.breakfastHours}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- l'hôtel en chiffres -->
+  <section class="cv wrap py-20 lg:py-28" style="--cv-h: 420px" aria-labelledby="zahlen-titel">
+    <h2 id="zahlen-titel" class="h-section">{h.figuresTitle}</h2>
+    <dl class="mt-10 grid grid-cols-2 gap-y-10 border-t border-guss/30 lg:grid-cols-4">
+      {figures.map((f, i) => (
+        <div class:list={['flex flex-col-reverse gap-3 pt-6 pr-4', i % 2 === 1 && 'border-l border-linie pl-4 lg:pl-6', i === 2 && 'lg:border-l lg:border-linie lg:pl-6']}>
+          <dt class="max-w-[24ch] text-16 text-spree" style="hyphens: manual">{f.label}</dt>
+          <dd class="font-serif text-48 leading-none tabular-nums lg:text-72">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- le quartier, à pied -->
+  <section class="cv bg-kalk" style="--cv-h: 900px" aria-labelledby="kiez-titel">
+    <div class="wrap py-20 lg:py-28">
+      <div class="max-w-[40rem]">
+        <h2 id="kiez-titel" class="h-section">{h.kiezTitle}</h2>
+        <p class="mt-5 text-21 text-spree">{h.kiezIntro}</p>
+      </div>
+      <ul class="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+        {places.map((p) => (
+          <li>
+            <Picture src={p.data.photo} alt={p.data.alt[locale]} widths={[320, 480, 640]} sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 100vw" formats={['avif', 'webp']} quality={65} loading="lazy" class="aspect-[4/5] w-full object-cover" />
+            <p class="mt-4 text-16 font-bold text-wein">{fill(h.walk, { n: p.data.minutes })}</p>
+            <h3 class="mt-1 text-21">{p.data.name}</h3>
+            <p class="mt-2 text-16 text-spree">{p.data.text[locale]}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ce que disent les hôtes -->
+  <section class="cv wrap py-20 lg:py-28" style="--cv-h: 640px" aria-labelledby="stimmen-titel">
+    <h2 id="stimmen-titel" class="h-section">{h.reviewsTitle}</h2>
+    <div class="mt-10 max-w-[56rem]" data-reviews>
+      <ul class="grid gap-12">
+        {reviews.map((r) => (
+          <li class="review" data-review>
+            <blockquote>
+              <p class="font-serif text-24 leading-snug lg:text-36 lg:leading-[1.2]">{r.data.quote[locale]}</p>
+              <footer class="mt-6 text-16"><span class="font-bold">{r.data.name}</span><span class="text-spree">, {r.data.context[locale]}</span></footer>
+            </blockquote>
+          </li>
+        ))}
+      </ul>
+      <div class="reviews-nav mt-10 hidden items-center gap-3">
+        <button type="button" class="grid h-12 w-12 place-items-center rounded-[6px] border border-guss/30 hover:border-guss" data-review-prev><Icon name="prev" /><span class="sr-only">{h.reviewPrev}</span></button>
+        <ul class="flex">
+          {reviews.map((_, i) => (
+            <li><button type="button" class="grid h-11 w-8 place-items-center" data-review-dot><span class="block h-2 w-2 rounded-full border border-guss"></span><span class="sr-only">{fill(h.reviewGo, { n: i + 1 })}</span></button></li>
+          ))}
+        </ul>
+        <button type="button" class="grid h-12 w-12 place-items-center rounded-[6px] border border-guss/30 hover:border-guss" data-review-next><Icon name="next" /><span class="sr-only">{h.reviewNext}</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- comment venir -->
+  <section class="cv border-t border-linie" style="--cv-h: 560px" aria-labelledby="anfahrt-titel">
+    <div class="wrap grid gap-10 py-20 md:grid-cols-12 md:gap-x-10 lg:py-28">
+      <div class="md:col-span-6">
+        <h2 id="anfahrt-titel" class="h-section">{h.findTitle}</h2>
+        <p class="mt-6 max-w-[42ch] text-18">{h.findText}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={mapsUrl} target="_blank" rel="noopener"><Icon name="pin" />{h.route}<span class="sr-only"> ({h.routeNote})</span></a>
+          <a class="btn btn-line" href={`tel:${hotel.phone}`}><Icon name="phone" />{hotel.phoneDisplay}</a>
+        </div>
+      </div>
+      <div class="panel p-6 sm:p-8 md:col-span-6 lg:col-span-5 lg:col-start-8">
+        <h3 class="text-16 text-spree">{h.addressTitle}</h3>
+        <address class="mt-1 text-21 not-italic">{hotel.name}<br />{hotel.street}<br />{hotel.postalCode} {hotel.city}-{hotel.district}</address>
+        <h3 class="mt-6 text-16 text-spree">{h.receptionTitle}</h3>
+        <p class="mt-1 text-18">{fill(h.receptionHours, { in: formatHour(hotel.checkIn, locale), out: formatHour(hotel.checkOut, locale) })}</p>
+        <p class="mt-3 text-18 font-bold text-wein" data-status>{t.footer.receptionHours}</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="../scripts/home.ts"></script>
+</Base>

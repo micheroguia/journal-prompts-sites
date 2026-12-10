@@ -1,0 +1,14 @@
+[
+  { "id": "oberbaumbruecke", "order": 1, "name": "Oberbaumbrücke", "minutes": 5, "photo": "../assets/photos/kiez-oberbaumbruecke.jpg",
+    "text": { "de": "Die rote Doppelstockbrücke nach Kreuzberg, oben fährt die U1.", "en": "The red double-decker bridge to Kreuzberg, with the U1 running on top.", "fr": "Le pont rouge à deux niveaux vers Kreuzberg, avec le métro U1 au-dessus." },
+    "alt": { "de": "Die Oberbaumbrücke mit ihren zwei roten Türmen über der Spree.", "en": "The Oberbaum Bridge and its two red towers over the Spree.", "fr": "Le pont de l’Oberbaum et ses deux tours rouges au-dessus de la Spree." } },
+  { "id": "east-side-gallery", "order": 2, "name": "East Side Gallery", "minutes": 7, "photo": "../assets/photos/kiez-east-side-gallery.jpg",
+    "text": { "de": "1,3 Kilometer Berliner Mauer, bemalt von Künstlern aus aller Welt.", "en": "1.3 kilometres of the Berlin Wall, painted by artists from all over the world.", "fr": "1,3 kilomètre du mur de Berlin, peint par des artistes du monde entier." },
+    "alt": { "de": "Bunte Wandbilder auf der Mauer der East Side Gallery.", "en": "Colourful murals on the wall of the East Side Gallery.", "fr": "Peintures murales colorées sur le mur de l’East Side Gallery." } },
+  { "id": "spreeufer", "order": 3, "name": "Spreeufer", "minutes": 2, "photo": "../assets/photos/kiez-spreeufer.jpg",
+    "text": { "de": "Am Abend mit Blick bis zum Fernsehturm, wenn die Sonne über dem Wasser untergeht.", "en": "In the evening, a view all the way to the TV Tower as the sun sets over the water.", "fr": "Le soir, la vue porte jusqu’à la tour de la télévision quand le soleil se couche sur l’eau." },
+    "alt": { "de": "Die Spree bei Sonnenuntergang, im Hintergrund der Fernsehturm.", "en": "The Spree at sunset, with the TV Tower in the background.", "fr": "La Spree au coucher du soleil, la tour de la télévision au loin." } },
+  { "id": "boxhagener-platz", "order": 4, "name": "Boxhagener Platz", "minutes": 12, "photo": "../assets/photos/kiez-boxhagener.jpg",
+    "text": { "de": "Altbauten, Cafés und samstags der Wochenmarkt, sonntags der Flohmarkt.", "en": "Period buildings, cafés, a farmers’ market on Saturdays and a flea market on Sundays.", "fr": "Immeubles anciens, cafés, marché le samedi et marché aux puces le dimanche." },
+    "alt": { "de": "Helle Altbaufassade mit Baum und Fahrrad in einer ruhigen Straße.", "en": "Pale period façade with a tree and a bicycle on a quiet street.", "fr": "Façade ancienne claire avec un arbre et un vélo dans une rue calme." } }
+]

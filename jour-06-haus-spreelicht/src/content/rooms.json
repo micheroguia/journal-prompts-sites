@@ -1,0 +1,134 @@
+[
+  {
+    "id": "hofzimmer", "order": 1, "number": "08", "view": "hof", "capacity": 2, "area": 20, "rate": 159,
+    "amenities": ["rainshower", "desk", "soundproof"],
+    "name": { "de": "Hofzimmer", "en": "Courtyard Room", "fr": "Chambre sur cour" },
+    "teaser": {
+      "de": "Das ruhigste Zimmer des Hauses: Blick in den begrünten Hof, kein Straßenlärm.",
+      "en": "The quietest room in the house: a view of the leafy courtyard and no street noise.",
+      "fr": "La chambre la plus calme de la maison : vue sur la cour arborée, aucun bruit de rue."
+    },
+    "description": {
+      "de": "Das Hofzimmer liegt im ersten Stock, mit Fenster zum begrünten Innenhof. Hier hört man morgens nur die Vögel, und das Licht kommt weich durch die Linden.\n\nEin Queensize-Bett mit Leinenbettwäsche, ein kleiner Schreibtisch am Fenster und ein Bad mit Regendusche. Ideal für Alleinreisende und alle, die gut schlafen wollen.",
+      "en": "The Courtyard Room is on the first floor, with a window onto the leafy inner courtyard. In the morning you hear only the birds, and the light comes softly through the lime trees.\n\nA queen-size bed with linen sheets, a small desk by the window and a bathroom with a rain shower. Ideal for solo travellers and anyone who wants a good night’s sleep.",
+      "fr": "La chambre sur cour est au premier étage, avec une fenêtre sur la cour intérieure arborée. Le matin, on n’entend que les oiseaux, et la lumière passe doucement à travers les tilleuls.\n\nUn grand lit avec des draps de lin, un petit bureau près de la fenêtre et une salle de bains avec douche pluie. Idéale pour voyager seul et pour bien dormir."
+    },
+    "beds": { "de": "Queensize-Bett, 160 × 200 cm", "en": "Queen-size bed, 160 × 200 cm", "fr": "Grand lit, 160 × 200 cm" },
+    "photos": [
+      { "src": "../assets/photos/hofzimmer-1.jpg", "alt": { "de": "Helles, schlichtes Schlafzimmer mit grauem Kopfteil und weißer Bettwäsche.", "en": "Bright, simple bedroom with a grey headboard and white bedding.", "fr": "Chambre claire et sobre, tête de lit grise et linge blanc." } },
+      { "src": "../assets/photos/hofzimmer-2.jpg", "alt": { "de": "Bett mit Holzkopfteil, daneben ein alter Nachttisch mit Lampe.", "en": "Bed with a wooden headboard beside an old bedside table and lamp.", "fr": "Lit à tête de lit en bois, à côté d’une vieille table de chevet et sa lampe." } },
+      { "src": "../assets/photos/hofzimmer-3.jpg", "alt": { "de": "Bett mit grüner Decke vor einer dunklen Wand, ein Schreibtisch mit Leselampe.", "en": "Bed with a green throw against a dark wall, a desk with a reading lamp.", "fr": "Lit au plaid vert contre un mur sombre, un bureau avec lampe de lecture." } },
+      { "src": "../assets/photos/hofzimmer-4.jpg", "alt": { "de": "Duschbad mit Holzwand, schwarzer Armatur und Ablage.", "en": "Shower room with a timber wall, black fittings and a shelf.", "fr": "Salle de douche avec mur en bois, robinetterie noire et tablette." } }
+    ]
+  },
+  {
+    "id": "spreeblick", "order": 2, "number": "12", "featured": true, "view": "spree", "capacity": 2, "area": 24, "rate": 189,
+    "amenities": ["rainshower", "espresso", "soundproof"],
+    "name": { "de": "Spreeblick", "en": "River View", "fr": "Vue sur la Spree" },
+    "teaser": {
+      "de": "Aufwachen über dem Wasser: zwei hohe Fenster, die Spree und die Oberbaumbrücke im Blick.",
+      "en": "Wake up above the water: two tall windows with the Spree and the Oberbaum Bridge in view.",
+      "fr": "Se réveiller au-dessus de l’eau : deux hautes fenêtres sur la Spree et le pont de l’Oberbaum."
+    },
+    "description": {
+      "de": "Unser meistgebuchtes Zimmer. Durch zwei fast zwei Meter hohe Speicherfenster sieht man vom Bett aus auf die Spree, die Ausflugsboote und, links, die roten Türme der Oberbaumbrücke.\n\nEichenboden, Leinenvorhänge, ein Queensize-Bett und eine Espressomaschine für den ersten Kaffee am Fenster. Die Fenster sind schallgeschützt: Das Wasser sieht man, die Stadt hört man nicht.",
+      "en": "Our most booked room. Through two warehouse windows almost two metres tall, you see the Spree from your bed, the river boats and, to the left, the red towers of the Oberbaum Bridge.\n\nOak floors, linen curtains, a queen-size bed and an espresso machine for the first coffee at the window. The windows are soundproofed: you see the water, you don’t hear the city.",
+      "fr": "Notre chambre la plus demandée. Par deux fenêtres d’entrepôt de près de deux mètres, on voit la Spree depuis le lit, les bateaux et, à gauche, les tours rouges du pont de l’Oberbaum.\n\nParquet de chêne, rideaux de lin, un grand lit et une machine à espresso pour le premier café à la fenêtre. Les fenêtres sont insonorisées : on voit l’eau, on n’entend pas la ville."
+    },
+    "beds": { "de": "Queensize-Bett, 160 × 200 cm", "en": "Queen-size bed, 160 × 200 cm", "fr": "Grand lit, 160 × 200 cm" },
+    "photos": [
+      { "src": "../assets/photos/spreeblick-1.jpg", "alt": { "de": "Schlafzimmer mit Holzwand, hellem Bett und gestreiften Leinenkissen.", "en": "Bedroom with a timber wall, a pale bed and striped linen cushions.", "fr": "Chambre avec mur en bois, lit clair et coussins de lin rayés." } },
+      { "src": "../assets/photos/spreeblick-2.jpg", "alt": { "de": "Bett mit weißer Bettwäsche, daneben ein Regal mit Büchern.", "en": "Bed with white bedding beside a shelf of books.", "fr": "Lit au linge blanc, à côté d’une étagère de livres." } },
+      { "src": "../assets/photos/spreeblick-3.jpg", "alt": { "de": "Morgensonne wirft Schatten auf zerwühlte weiße Laken.", "en": "Morning sun casts shadows across rumpled white sheets.", "fr": "Le soleil du matin dessine des ombres sur des draps blancs froissés." } },
+      { "src": "../assets/photos/spreeblick-4.jpg", "alt": { "de": "Regendusche mit Holzwand und schwarzen Armaturen.", "en": "Rain shower with a timber wall and black fittings.", "fr": "Douche pluie avec mur en bois et robinetterie noire." } }
+    ]
+  },
+  {
+    "id": "atelier", "order": 3, "number": "31", "featured": true, "view": "stadt", "capacity": 2, "area": 32, "rate": 229,
+    "amenities": ["desk", "rainshower", "espresso", "aircon"],
+    "name": { "de": "Atelier", "en": "Studio", "fr": "Atelier" },
+    "teaser": {
+      "de": "Sichtbares Mauerwerk, Stahlfenster und ein großer Schreibtisch: das Zimmer für Arbeit und Ruhe.",
+      "en": "Exposed brick, steel windows and a big desk: the room for work and rest.",
+      "fr": "Briques apparentes, fenêtres d’acier et un grand bureau : la chambre pour travailler et se reposer."
+    },
+    "description": {
+      "de": "Im Atelier sieht man, was der Speicher einmal war: eine Wand aus dem originalen Backstein von 1906, gusseiserne Fenster mit Blick über die Dächer und eine Deckenhöhe von 3,60 Metern.\n\nDazu ein Kingsize-Bett, ein Schreibtisch aus Eiche mit guter Lampe, Klimaanlage für den Sommer und ein Bad mit Regendusche hinter Glas. Viele Gäste kommen zur Messe und bleiben am Wochenende.",
+      "en": "In the Studio you can see what the warehouse once was: a wall of the original 1906 brick, cast-iron windows looking over the rooftops and a ceiling 3.6 metres high.\n\nAdd a king-size bed, an oak desk with a proper lamp, air conditioning for summer and a glass-walled bathroom with a rain shower. Many guests come for a trade fair and stay for the weekend.",
+      "fr": "Dans l’Atelier, on voit ce qu’était l’entrepôt : un mur en briques d’origine de 1906, des fenêtres en fonte sur les toits et 3,60 mètres sous plafond.\n\nAvec un très grand lit, un bureau en chêne avec une vraie lampe, la climatisation pour l’été et une salle de bains vitrée avec douche pluie. Beaucoup de clients viennent pour un salon et restent le week-end."
+    },
+    "beds": { "de": "Kingsize-Bett, 180 × 200 cm", "en": "King-size bed, 180 × 200 cm", "fr": "Très grand lit, 180 × 200 cm" },
+    "photos": [
+      { "src": "../assets/photos/atelier-1.jpg", "alt": { "de": "Sprossenfenster in einer Backsteinwand, davor ein Vorhang.", "en": "A paned window in a brick wall with a curtain beside it.", "fr": "Fenêtre à petits carreaux dans un mur de briques, avec un rideau." } },
+      { "src": "../assets/photos/atelier-2.jpg", "alt": { "de": "Metallbett mit gelber Decke, Bilder an der Wand, Fischgrätparkett.", "en": "Metal bed with a yellow throw, pictures on the wall, herringbone parquet.", "fr": "Lit en métal au plaid jaune, cadres au mur, parquet à bâtons rompus." } },
+      { "src": "../assets/photos/atelier-3.jpg", "alt": { "de": "Weißer Kaminsims vor einer Backsteinwand, darauf ein Laptop und Pflanzen.", "en": "White mantelpiece against a brick wall, with a laptop and plants on top.", "fr": "Cheminée blanche devant un mur de briques, avec un ordinateur et des plantes." } },
+      { "src": "../assets/photos/atelier-4.jpg", "alt": { "de": "Bad mit Glasdusche und weißem Marmor.", "en": "Bathroom with a glass shower and white marble.", "fr": "Salle de bains avec douche vitrée et marbre blanc." } }
+    ]
+  },
+  {
+    "id": "familienzimmer", "order": 4, "number": "21", "view": "hof", "capacity": 4, "area": 38, "rate": 279,
+    "amenities": ["sofabed", "bathtub", "aircon"],
+    "name": { "de": "Familienzimmer", "en": "Family Room", "fr": "Chambre familiale" },
+    "teaser": {
+      "de": "Zwei Betten, ein Schlafsofa und eine Badewanne: Platz für vier, zum ruhigen Hof hin.",
+      "en": "Two beds, a sofa bed and a bath: room for four, facing the quiet courtyard.",
+      "fr": "Deux lits, un canapé-lit et une baignoire : de la place pour quatre, côté cour calme."
+    },
+    "description": {
+      "de": "Das größte Zimmer zum Hof: zwei Betten mit 140 cm, ein Sofa, das abends zum dritten Bett wird, und eine Badewanne für die Kinder nach einem langen Stadttag.\n\nKinder bis 12 Jahre frühstücken bei uns kostenlos. Ein Babybett stellen wir auf Wunsch dazu, sagen Sie es uns einfach in Ihrer Anfrage.",
+      "en": "The largest room on the courtyard side: two 140 cm beds, a sofa that becomes a third bed at night, and a bath for the children after a long day in the city.\n\nChildren up to 12 eat breakfast for free. We can add a cot on request; just mention it in your booking request.",
+      "fr": "La plus grande chambre côté cour : deux lits de 140 cm, un canapé qui devient un troisième lit le soir, et une baignoire pour les enfants après une longue journée en ville.\n\nLe petit-déjeuner est gratuit pour les enfants jusqu’à 12 ans. Nous ajoutons un lit bébé sur demande : indiquez-le simplement dans votre demande."
+    },
+    "beds": { "de": "Zwei Betten, 140 × 200 cm, und ein Schlafsofa", "en": "Two beds, 140 × 200 cm, and a sofa bed", "fr": "Deux lits de 140 × 200 cm et un canapé-lit" },
+    "photos": [
+      { "src": "../assets/photos/familienzimmer-1.jpg", "alt": { "de": "Zimmer mit zwei Betten, Sessel und bodenlangen Vorhängen.", "en": "Room with two beds, an armchair and floor-length curtains.", "fr": "Chambre à deux lits, fauteuil et rideaux jusqu’au sol." } },
+      { "src": "../assets/photos/familienzimmer-2.jpg", "alt": { "de": "Grünes Sofa vor einer Backsteinwand, ein runder Couchtisch.", "en": "Green sofa against a brick wall, with a round coffee table.", "fr": "Canapé vert devant un mur de briques, table basse ronde." } },
+      { "src": "../assets/photos/familienzimmer-3.jpg", "alt": { "de": "Bett mit weißer Bettwäsche unter einem Wandbild aus Stoff.", "en": "Bed with white bedding beneath a fabric wall hanging.", "fr": "Lit au linge blanc sous une tenture murale." } },
+      { "src": "../assets/photos/familienzimmer-4.jpg", "alt": { "de": "Frei stehende weiße Badewanne in einem hellen Bad.", "en": "Freestanding white bath in a bright bathroom.", "fr": "Baignoire blanche îlot dans une salle de bains claire." } }
+    ]
+  },
+  {
+    "id": "speicherloft", "order": 5, "number": "42", "view": "spree", "capacity": 3, "area": 46, "rate": 319,
+    "amenities": ["gallery", "bathtub", "sofabed", "espresso", "aircon"],
+    "name": { "de": "Speicherloft", "en": "Warehouse Loft", "fr": "Loft de l’entrepôt" },
+    "teaser": {
+      "de": "Zwei Ebenen unter den alten Deckenbalken, mit Galerie zum Lesen und Blick auf die Spree.",
+      "en": "Two levels beneath the old ceiling beams, with a reading gallery and a view of the Spree.",
+      "fr": "Deux niveaux sous les vieilles poutres, avec une mezzanine pour lire et vue sur la Spree."
+    },
+    "description": {
+      "de": "Wo früher die Garnballen lagen, ist heute das Speicherloft: unten Bett und Bad mit Wanne, über eine Stahltreppe eine Galerie mit Leseecke und Schlafsofa.\n\nDie originalen Holzbalken von 1906 tragen noch die Decke, die Backsteinwand ist nur gereinigt, nicht verputzt. Platz für drei, Blick auf das Wasser.",
+      "en": "Where bales of yarn were once stacked, you’ll now find the Warehouse Loft: the bed and a bathroom with a tub downstairs, and up a steel staircase a gallery with a reading nook and a sofa bed.\n\nThe original 1906 timber beams still hold up the ceiling, and the brick wall has been cleaned, not plastered. Room for three, with a view of the water.",
+      "fr": "Là où s’empilaient les balles de fil, il y a aujourd’hui le loft : en bas le lit et une salle de bains avec baignoire, en haut d’un escalier d’acier une mezzanine avec un coin lecture et un canapé-lit.\n\nLes poutres d’origine de 1906 portent toujours le plafond, et le mur de briques a été nettoyé, pas enduit. De la place pour trois, avec vue sur l’eau."
+    },
+    "beds": { "de": "Kingsize-Bett, 180 × 200 cm, und ein Schlafsofa", "en": "King-size bed, 180 × 200 cm, and a sofa bed", "fr": "Très grand lit de 180 × 200 cm et un canapé-lit" },
+    "photos": [
+      { "src": "../assets/photos/speicherloft-1.jpg", "alt": { "de": "Loft mit Stahltreppe zur Galerie, Küchenzeile und Blumen auf dem Tisch.", "en": "Loft with a steel staircase to the gallery, a kitchenette and flowers on the table.", "fr": "Loft avec escalier d’acier vers la mezzanine, kitchenette et fleurs sur la table." } },
+      { "src": "../assets/photos/speicherloft-2.jpg", "alt": { "de": "Bett vor einer Backsteinwand, von zwei Hängelampen beleuchtet.", "en": "Bed against a brick wall, lit by two hanging lamps.", "fr": "Lit devant un mur de briques, éclairé par deux suspensions." } },
+      { "src": "../assets/photos/speicherloft-3.jpg", "alt": { "de": "Bett vor einer Wand aus dunklem Holz.", "en": "Bed in front of a dark wood wall.", "fr": "Lit devant un mur de bois sombre." } },
+      { "src": "../assets/photos/speicherloft-4.jpg", "alt": { "de": "Frei stehende Badewanne vor einer Betonwand, daneben Pflanzen.", "en": "Freestanding bath against a concrete wall, with plants beside it.", "fr": "Baignoire îlot devant un mur de béton, avec des plantes." } }
+    ]
+  },
+  {
+    "id": "dachsuite", "order": 6, "number": "51", "featured": true, "view": "spree", "capacity": 2, "area": 58, "rate": 420,
+    "amenities": ["terrace", "bathtub", "rainshower", "espresso", "aircon"],
+    "name": { "de": "Dachsuite", "en": "Roof Suite", "fr": "Suite sur le toit" },
+    "teaser": {
+      "de": "Ganz oben, mit eigener Dachterrasse: der Fernsehturm im Westen, die Spree vor der Tür.",
+      "en": "Right at the top, with its own roof terrace: the TV Tower to the west, the Spree below.",
+      "fr": "Tout en haut, avec son propre toit-terrasse : la tour de la télévision à l’ouest, la Spree en contrebas."
+    },
+    "description": {
+      "de": "Die Dachsuite nimmt das halbe oberste Geschoss ein. Ein Wohnraum mit Sofa, ein Schlafzimmer mit großem Bett, ein Bad mit Wanne und Regendusche, und vor allem: 30 m² Dachterrasse nur für Sie.\n\nAbends sieht man von dort, wie die Lichter am Fernsehturm angehen. Das Frühstück bringen wir auf Wunsch auf die Terrasse.",
+      "en": "The Roof Suite takes up half of the top floor. A living room with a sofa, a bedroom with a large bed, a bathroom with a tub and a rain shower and, above all, a 30 m² roof terrace just for you.\n\nIn the evening you can watch the lights come on at the TV Tower. On request, we serve breakfast on the terrace.",
+      "fr": "La suite occupe la moitié du dernier étage. Un séjour avec canapé, une chambre avec un grand lit, une salle de bains avec baignoire et douche pluie et, surtout, 30 m² de toit-terrasse rien que pour vous.\n\nLe soir, on y voit s’allumer les lumières de la tour de la télévision. Sur demande, nous servons le petit-déjeuner sur la terrasse."
+    },
+    "beds": { "de": "Kingsize-Bett, 200 × 200 cm", "en": "King-size bed, 200 × 200 cm", "fr": "Très grand lit, 200 × 200 cm" },
+    "photos": [
+      { "src": "../assets/photos/dachsuite-1.jpg", "alt": { "de": "Dachterrasse mit Holzbank und Blick über die Dächer der Stadt.", "en": "Roof terrace with a wooden bench and a view over the city rooftops.", "fr": "Toit-terrasse avec banc en bois et vue sur les toits de la ville." } },
+      { "src": "../assets/photos/dachsuite-2.jpg", "alt": { "de": "Wohnbereich mit hellem Sofa, Marmortisch und Champagner im Kühler.", "en": "Living area with a pale sofa, a marble table and champagne on ice.", "fr": "Coin salon avec canapé clair, table en marbre et champagne au frais." } },
+      { "src": "../assets/photos/dachsuite-3.jpg", "alt": { "de": "Großes Bett mit weißen Kissen vor einer beleuchteten Wand.", "en": "Large bed with white pillows in front of a softly lit wall.", "fr": "Grand lit aux oreillers blancs devant un mur éclairé." } },
+      { "src": "../assets/photos/dachsuite-4.jpg", "alt": { "de": "Bad mit Badewanne, Pflanzen und Natursteinwand.", "en": "Bathroom with a bath, plants and a natural stone wall.", "fr": "Salle de bains avec baignoire, plantes et mur en pierre." } }
+    ]
+  }
+]

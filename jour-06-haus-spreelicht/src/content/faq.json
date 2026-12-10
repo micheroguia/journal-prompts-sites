@@ -1,0 +1,17 @@
+[
+  { "id": "checkin", "order": 1,
+    "q": { "de": "Wann kann ich ein- und auschecken?", "en": "When can I check in and out?", "fr": "À quelle heure arriver et partir ?" },
+    "a": { "de": "Check-in ab 15 Uhr, Check-out bis 11 Uhr. Ihr Gepäck bewahren wir vorher und danach gern an der Rezeption auf.", "en": "Check-in from 3 pm, check-out by 11 am. We are happy to keep your luggage at reception before and after.", "fr": "Arrivée à partir de 15 h, départ jusqu’à 11 h. Nous gardons volontiers vos bagages à la réception avant et après." } },
+  { "id": "storno", "order": 2,
+    "q": { "de": "Kann ich kostenlos stornieren?", "en": "Can I cancel free of charge?", "fr": "Puis-je annuler gratuitement ?" },
+    "a": { "de": "Ja, bis 48 Stunden vor der Anreise. Danach berechnen wir die erste Nacht.", "en": "Yes, up to 48 hours before arrival. After that we charge the first night.", "fr": "Oui, jusqu’à 48 heures avant l’arrivée. Ensuite, nous facturons la première nuit." } },
+  { "id": "fruehstueck", "order": 3,
+    "q": { "de": "Ist das Frühstück im Preis enthalten?", "en": "Is breakfast included?", "fr": "Le petit-déjeuner est-il compris ?" },
+    "a": { "de": "Sie wählen es bei der Anfrage dazu: 26 Euro pro Erwachsenem und Nacht. Kinder bis 12 Jahre frühstücken kostenlos.", "en": "You add it when you send your request: 26 euros per adult per night. Children up to 12 eat for free.", "fr": "Vous l’ajoutez lors de votre demande : 26 euros par adulte et par nuit. Gratuit pour les enfants jusqu’à 12 ans." } },
+  { "id": "citytax", "order": 4,
+    "q": { "de": "Was ist die City Tax?", "en": "What is the city tax?", "fr": "Qu’est-ce que la taxe de séjour ?" },
+    "a": { "de": "Berlin erhebt eine Übernachtungsteuer von 7,5 % auf den Zimmerpreis (ohne Frühstück). Wir zeigen sie in jeder Preisberechnung, damit es keine Überraschung gibt.", "en": "Berlin charges an accommodation tax of 7.5% of the room price (excluding breakfast). We show it in every price estimate, so there are no surprises.", "fr": "Berlin prélève une taxe de séjour de 7,5 % du prix de la chambre (hors petit-déjeuner). Nous l’indiquons dans chaque estimation, pour éviter les surprises." } },
+  { "id": "anreise", "order": 5,
+    "q": { "de": "Gibt es Parkplätze?", "en": "Is there parking?", "fr": "Y a-t-il un parking ?" },
+    "a": { "de": "Nein, aber ein öffentliches Parkhaus liegt fünf Minuten entfernt. Am schnellsten sind Sie mit der S-Bahn da: Die Station Warschauer Straße ist sechs Minuten zu Fuß entfernt.", "en": "No, but there is a public car park five minutes away. The quickest way is the S-Bahn: Warschauer Straße station is a six-minute walk.", "fr": "Non, mais un parking public se trouve à cinq minutes. Le plus rapide reste le S-Bahn : la gare de Warschauer Straße est à six minutes à pied." } }
+]

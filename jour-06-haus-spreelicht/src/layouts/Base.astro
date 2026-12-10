@@ -1,0 +1,100 @@
+---
+import { safeJson } from '../lib/json';
+import '../styles/global.css';
+import carlito400 from '@fontsource/carlito/files/carlito-latin-400-normal.woff2?url';
+import caslon400 from '@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { useT, LOCALES, LOCALE_META, DEFAULT_LOCALE, ROUTES, type Locale, type RouteKey } from '../i18n';
+import { hotel, hours } from '../data/hotel';
+
+interface Props {
+  locale: Locale;
+  route: RouteKey | null; // null : page 404
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Adresses de cette page dans chaque langue, quand elles ne viennent pas de ROUTES (fiches des biens). */
+  paths?: Record<Locale, string>;
+  /** Données structurées propres à la page (annonce, fil d'Ariane…), en plus de celles de l'agence. */
+  schema?: Record<string, unknown>[];
+  ogImage?: string;
+}
+const { locale, route, title, description, noindex = false, paths, schema = [], ogImage: ogPath = '/og.jpg' } = Astro.props;
+const t = useT(locale);
+const site = Astro.site ?? new URL('https://haus-spreelicht.vercel.app');
+const abs = (path: string) => new URL(path, site).href;
+
+// adresse de cette page dans chaque langue (sélecteur de langue et hreflang)
+const alternates = paths ?? (Object.fromEntries(LOCALES.map((l) => [l, ROUTES[route ?? 'home'][l]])) as Record<Locale, string>);
+const indexable = Boolean(paths || route);
+const canonical = indexable ? abs(alternates[locale]) : undefined;
+
+// statut « joignable / fermé » en direct (lu par status.ts, jamais exécuté)
+const statusData = {
+  locale: LOCALE_META[locale].intl,
+  timeZone: hotel.timeZone,
+  hours,
+  t: { ...t.status, today: t.home.today },
+};
+
+const ogImage = abs(ogPath);
+const hotelSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Hotel',
+  '@id': `${abs('/')}#hotel`,
+  name: hotel.name,
+  url: abs(ROUTES.home[locale]),
+  logo: abs('/favicon.svg'),
+  image: abs('/og.jpg'),
+  description: t.meta.homeDescription,
+  telephone: hotel.phone,
+  email: hotel.email,
+  numberOfRooms: hotel.rooms,
+  checkinTime: hotel.checkIn,
+  checkoutTime: hotel.checkOut,
+  petsAllowed: false,
+  knowsLanguage: ['de', 'en', 'fr'],
+  address: { '@type': 'PostalAddress', streetAddress: hotel.street, postalCode: hotel.postalCode, addressLocality: hotel.city, addressRegion: 'Berlin', addressCountry: hotel.country },
+  geo: { '@type': 'GeoCoordinates', latitude: hotel.geo.lat, longitude: hotel.geo.lng },
+  amenityFeature: ['Frühstück', 'Dachterrasse', 'WLAN'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+};
+---
+<!doctype html>
+<html lang={LOCALE_META[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {indexable && LOCALES.map((l) => <link rel="alternate" hreflang={l} href={abs(alternates[l])} />)}
+    {indexable && <link rel="alternate" hreflang="x-default" href={abs(alternates[DEFAULT_LOCALE])} />}
+    <link rel="preload" href={carlito400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={caslon400} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#eef0f0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={hotel.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+    {LOCALES.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={LOCALE_META[l].ogLocale} />)}
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={safeJson(hotelSchema)} />
+    {schema.map((s) => <script type="application/ld+json" set:html={safeJson({ '@context': 'https://schema.org', ...s })} />)}
+  </head>
+  <body>
+    <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-wein focus:px-5 focus:py-3 focus:text-kalk">{t.meta.skip}</a>
+    <Header locale={locale} route={route} alternates={alternates} />
+    <main id="inhalt">
+      <slot />
+    </main>
+    <Footer locale={locale} alternates={alternates} />
+    <script type="application/json" id="status-data" set:html={safeJson(statusData)} />
+    <script src="../scripts/app.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+// Après l'envoi : confirmation, texte prêt à copier, et repli par téléphone si aucun e-mail ne s'ouvre
+import { useT, type Locale } from '../i18n';
+import { hotel } from '../data/hotel';
+interface Props { locale: Locale; id: string; dark?: boolean }
+const { locale, id, dark = false } = Astro.props;
+const t = useT(locale);
+---
+<div class:list={['mt-6 border p-5 sm:p-6', dark ? 'border-kalk/40' : 'border-linie bg-kalk']} data-form-status hidden tabindex="-1">
+  <p class="font-serif text-24">{t.form.successTitle}</p>
+  <p class="mt-2 text-18">{t.form.successText}</p>
+  <p class:list={['mt-4 text-16', dark ? 'text-kalk/80' : 'text-spree']}>{t.form.noMail} <a class="link" href={`tel:${hotel.phone}`}>{hotel.phoneDisplay}</a></p>
+  <label class="sr-only" for={`mail-text-${id}`}>{t.form.copy}</label>
+  <textarea id={`mail-text-${id}`} class="input mt-3 h-40 text-16" readonly data-form-text></textarea>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button type="button" class="btn btn-line" data-form-copy data-copied={t.form.copied}>{t.form.copy}</button>
+    <button type="button" class="btn btn-line" data-form-again>{t.form.again}</button>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+---
+// Les champs d'un séjour : arrivée, départ, adultes, enfants, chambre, petit-déjeuner, puis le prix.
+// Utilisé par la barre de réservation (accueil, chambres) et par la page de demande.
+// Le calcul est dans src/lib/stay.ts (testé à part), le comportement dans src/scripts/stay.ts.
+import { safeJson } from '../lib/json';
+import { useT, fill, formatPrice, type Locale } from '../i18n';
+import { stayData, type Room } from '../lib/rooms';
+import { pricing } from '../data/hotel';
+
+interface Props {
+  locale: Locale;
+  id: string;
+  rooms: Room[];
+  /** chambre imposée (page d'une chambre) : pas de liste, un champ caché */
+  room?: Room;
+  /** « bar » : champs sur une ligne ; « full » : page de demande, avec le détail du prix */
+  layout: 'bar' | 'full';
+  /** détail du prix ligne par ligne (toujours sur la page de demande) */
+  lines?: boolean;
+}
+const { locale, id, rooms, room, layout, lines = layout === 'full' } = Astro.props;
+const t = useT(locale);
+const b = t.booking;
+const f = (name: string) => `${id}-${name}`;
+const full = layout === 'full';
+const maxGuests = Math.max(...rooms.map((r) => r.data.capacity));
+
+// classes écrites en entier pour que Tailwind les trouve
+const grid = full
+  ? 'grid grid-cols-2 gap-x-3 gap-y-4 sm:gap-x-4'
+  : room
+    ? 'grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4 lg:gap-x-4'
+    : 'grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-[1fr_1fr_.7fr_.7fr_1.5fr] lg:gap-x-4';
+---
+<div class="stay" data-stay={id}>
+  <div class={grid}>
+    <div class="min-w-0">
+      <label for={f('an')} class="block text-16 font-bold">{b.arrival}</label>
+      <input id={f('an')} name="an" type="date" class="input mt-1.5" required data-stay-field="arrival" />
+    </div>
+    <div class="min-w-0">
+      <label for={f('ab')} class="block text-16 font-bold">{b.departure}</label>
+      <input id={f('ab')} name="ab" type="date" class="input mt-1.5" required data-stay-field="departure" />
+    </div>
+    <div class="min-w-0">
+      <label for={f('erw')} class="block text-16 font-bold">{b.adults}</label>
+      <select id={f('erw')} name="erw" class="input mt-1.5" data-stay-field="adults">
+        {Array.from({ length: maxGuests }, (_, i) => i + 1).map((n) => <option value={n} selected={n === 2}>{n}</option>)}
+      </select>
+    </div>
+    <div class="min-w-0">
+      <label for={f('kinder')} class="block text-16 font-bold">{b.children}</label>
+      <select id={f('kinder')} name="kinder" class="input mt-1.5" data-stay-field="children">
+        {Array.from({ length: maxGuests - 1 }, (_, i) => i).map((n) => <option value={n}>{n}</option>)}
+      </select>
+    </div>
+    {room ? (
+      <input type="hidden" name="zimmer" value={room.id} data-stay-field="room" />
+    ) : (
+      <div class:list={['col-span-2 min-w-0', !full && 'lg:col-span-1']}>
+        <label for={f('zimmer')} class="block text-16 font-bold">{b.room}</label>
+        <select id={f('zimmer')} name="zimmer" class="input mt-1.5" data-stay-field="room">
+          <option value="">{b.anyRoom}</option>
+          {rooms.map((r) => <option value={r.id}>{r.data.name[locale]}, {fill(b.perNight, { price: formatPrice(r.data.rate, locale) })}</option>)}
+        </select>
+      </div>
+    )}
+  </div>
+
+  <div class:list={['mt-4', !full && 'flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-8']}>
+    <label class="check lg:max-w-[22rem]">
+      <input type="checkbox" name="fruehstueck" value="1" data-stay-field="breakfast" />
+      <span class="leading-snug"><span class="font-bold">{b.breakfast}</span><br /><span class="text-16 text-spree">{fill(b.breakfastNote, { price: formatPrice(pricing.breakfast, locale) })}</span></span>
+    </label>
+
+    <!-- le prix et les messages, annoncés aux lecteurs d'écran sans couper la saisie -->
+    <div id={f('msg')} class:list={['min-w-0', full ? 'mt-6 border-t border-linie pt-5' : 'lg:flex-1']} aria-live="polite">
+      <p class:list={['font-bold tabular-nums', full ? 'text-24' : 'text-21']} data-stay-summary>{b.chooseDates}</p>
+      <p class="mt-1 text-16 font-bold text-fehler" data-stay-error hidden></p>
+      {lines && <dl class="mt-4 max-w-[34rem] text-18" data-stay-lines hidden></dl>}
+    </div>
+
+    <slot />
+  </div>
+  <script type="application/json" data-stay-data set:html={safeJson(stayData(rooms, locale))} />
+</div>

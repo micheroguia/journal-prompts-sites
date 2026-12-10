@@ -1,0 +1,12 @@
+---
+import RoomDetail from '../../views/RoomDetail.astro';
+import { getRooms } from '../../lib/rooms';
+
+// une page par chambre, avec le même identifiant dans les trois langues
+export async function getStaticPaths() {
+  const rooms = await getRooms();
+  return rooms.map((room) => ({ params: { slug: room.id }, props: { room } }));
+}
+const { room } = Astro.props;
+---
+<RoomDetail locale="de" room={room} />

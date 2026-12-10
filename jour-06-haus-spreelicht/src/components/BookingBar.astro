@@ -1,0 +1,39 @@
+---
+// La barre de réservation : un formulaire GET vers la page de demande (fonctionne sans JavaScript),
+// avec le prix en direct quand le script est là. Sur téléphone, un bouton fixé en bas y ramène.
+import StayFields from './StayFields.astro';
+import { useT, href, type Locale } from '../i18n';
+import type { Room } from '../lib/rooms';
+
+interface Props {
+  locale: Locale;
+  rooms: Room[];
+  /** page d'une chambre : la barre est réglée sur elle */
+  room?: Room;
+  id?: string;
+  title: string;
+  /** bouton fixé en bas de l'écran sur téléphone */
+  fab?: boolean;
+  /** détail du prix ligne par ligne */
+  lines?: boolean;
+  class?: string;
+}
+const { locale, rooms, room, id = 'stay', title, fab = false, lines = false, class: className } = Astro.props;
+const t = useT(locale);
+---
+<form method="get" action={href('booking', locale)} class:list={['panel p-5 sm:p-6 lg:p-8', className]} id={id} aria-labelledby={`${id}-title`} data-booking-bar>
+  <h2 id={`${id}-title`} class="mb-5 font-serif text-36 leading-tight">{title}</h2>
+  <StayFields locale={locale} id={`${id}-f`} rooms={rooms} room={room} layout="bar" lines={lines}>
+    <button type="submit" class="btn btn-primary w-full lg:w-auto lg:shrink-0">{t.booking.submit}</button>
+  </StayFields>
+  <p class="mt-4 text-16 text-spree">{t.booking.note}</p>
+</form>
+
+{fab && (
+  <a href={`#${id}`} class="btn btn-primary stay-fab lg:hidden" data-stay-fab>{t.booking.open}</a>
+)}
+
+<script>
+  import { initBookingBars } from '../scripts/stay';
+  initBookingBars();
+</script>

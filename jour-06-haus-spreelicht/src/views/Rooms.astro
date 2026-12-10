@@ -1,0 +1,33 @@
+---
+// La liste des chambres : six rangées alternées, de la moins chère à la plus chère, puis la barre de réservation.
+import Base from '../layouts/Base.astro';
+import RoomRow from '../components/RoomRow.astro';
+import BookingBar from '../components/BookingBar.astro';
+import { useT, roomHref, type Locale } from '../i18n';
+import { getRooms } from '../lib/rooms';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const rooms = await getRooms();
+const site = Astro.site ?? new URL('https://haus-spreelicht.vercel.app');
+const list = {
+  '@type': 'ItemList',
+  name: t.rooms.title,
+  itemListElement: rooms.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: r.data.name[locale], url: new URL(roomHref(r.id, locale), site).href })),
+};
+---
+<Base locale={locale} route="rooms" title={t.rooms.metaTitle} description={t.rooms.metaDescription} schema={[list]}>
+  <section class="wrap pt-12 pb-12 lg:pt-20 lg:pb-16">
+    <h1 class="h-display">{t.rooms.title}</h1>
+    <p class="mt-6 max-w-[48ch] text-21 text-spree">{t.rooms.intro}</p>
+  </section>
+
+  <div class="wrap space-y-16 pb-20 lg:space-y-24 lg:pb-28">
+    {rooms.map((room, i) => <RoomRow room={room} locale={locale} flip={i % 2 === 1} level="h2" eager={i === 0} />)}
+  </div>
+
+  <section class="wrap pb-20 lg:pb-28">
+    <BookingBar locale={locale} rooms={rooms} title={t.booking.label} fab />
+  </section>
+</Base>

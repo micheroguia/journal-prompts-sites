@@ -1,0 +1,30 @@
+---
+// Un champ de formulaire : étiquette, aide au-dessus du champ, message d'erreur dessous.
+// L'erreur n'est reliée au champ (aria-describedby) que lorsqu'elle s'affiche : voir src/scripts/forms.ts.
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'tel' | 'email';
+  required?: boolean;
+  requiredLabel?: string;
+  autocomplete?: string;
+  hint?: string;
+  error?: string;
+  textarea?: boolean;
+  maxlength?: number;
+}
+const { id, name, label, type = 'text', required = false, requiredLabel, autocomplete, hint, error, textarea = false, maxlength = 120 } = Astro.props;
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = error ? `${id}-error` : undefined;
+---
+<div class="field">
+  <label for={id} class="block text-18 font-bold">
+    {label}{required && requiredLabel && <span class="ml-2 text-14 font-normal text-spree">({requiredLabel})</span>}
+  </label>
+  {hint && <p id={hintId} class="mt-1 text-16 text-spree">{hint}</p>}
+  {textarea
+    ? <textarea id={id} name={name} rows="4" maxlength={maxlength} required={required} aria-describedby={hintId} data-error={errorId} class="input mt-2"></textarea>
+    : <input id={id} name={name} type={type} maxlength={maxlength} required={required} autocomplete={autocomplete} aria-describedby={hintId} data-error={errorId} class="input mt-2" />}
+  {error && <p id={errorId} class="field-error mt-2 text-16 font-bold text-fehler">{error}</p>}
+</div>

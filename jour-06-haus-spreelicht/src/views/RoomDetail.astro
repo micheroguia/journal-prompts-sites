@@ -1,0 +1,220 @@
+---
+// Page d'une chambre : la plaque de porte et le nom, une galerie avec visionneuse, la description et les
+// équipements, une colonne « l'essentiel » (fixe sur ordinateur), la barre de réservation réglée sur cette
+// chambre avec le détail du prix, puis les autres chambres.
+import { Picture, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import BookingBar from '../components/BookingBar.astro';
+import { safeJson } from '../lib/json';
+import { useT, fill, href, formatNumber, formatHour, roomHref, LOCALES, type Locale } from '../i18n';
+import { getRooms, fromPerNight, type Room } from '../lib/rooms';
+import { hotel } from '../data/hotel';
+
+interface Props { locale: Locale; room: Room }
+const { locale, room } = Astro.props;
+const t = useT(locale);
+const tr = t.room;
+const d = room.data;
+const name = d.name[locale];
+const site = Astro.site ?? new URL('https://haus-spreelicht.vercel.app');
+const abs = (path: string) => new URL(path, site).href;
+const paths = Object.fromEntries(LOCALES.map((l) => [l, roomHref(room.id, l)])) as Record<Locale, string>;
+const rooms = await getRooms();
+
+// grandes images pour la visionneuse (et pour le lien sans JavaScript), image de partage
+const large = await Promise.all(d.photos.map((ph) => getImage({ src: ph.src, width: 1600, format: 'webp', quality: 72 })));
+const og = await getImage({ src: d.photos[0].src, width: 1200, format: 'jpg', quality: 72 });
+const viewerData = {
+  t: { counter: tr.viewer.counter },
+  photos: large.map((img, i) => ({ src: img.src, alt: d.photos[i].alt[locale], width: img.attributes.width, height: img.attributes.height })),
+};
+const photoCount = d.photos.length;
+
+const facts: [string, string][] = [
+  [tr.area, `${formatNumber(d.area, locale)} m²`],
+  [tr.beds, d.beds[locale]],
+  [tr.capacity, fill(tr.capacityValue, { n: d.capacity })],
+  [tr.view, t.views[d.view]],
+];
+
+// les autres chambres : les plus proches en prix
+const others = rooms
+  .filter((r) => r.id !== room.id)
+  .sort((a, b) => Math.abs(a.data.rate - d.rate) - Math.abs(b.data.rate - d.rate))
+  .slice(0, 3)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// données structurées : l'offre (prix par nuit) porte sur la chambre, qui appartient à l'hôtel
+const hotelRef = { '@id': `${abs('/')}#hotel` };
+const offer = {
+  '@type': 'Offer',
+  name,
+  url: abs(paths[locale]),
+  price: d.rate,
+  priceCurrency: 'EUR',
+  priceSpecification: { '@type': 'UnitPriceSpecification', price: d.rate, priceCurrency: 'EUR', unitCode: 'DAY', unitText: 'night' },
+  offeredBy: hotelRef,
+  itemOffered: {
+    '@type': 'HotelRoom',
+    name,
+    description: d.teaser[locale],
+    image: large.map((img) => abs(img.src)),
+    floorSize: { '@type': 'QuantitativeValue', value: d.area, unitCode: 'MTK' },
+    occupancy: { '@type': 'QuantitativeValue', minValue: 1, maxValue: d.capacity },
+    bed: d.beds[locale],
+    amenityFeature: d.amenities.map((a) => ({ '@type': 'LocationFeatureSpecification', name: t.amenities[a], value: true })),
+    containedInPlace: hotelRef,
+  },
+};
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: t.nav.home, item: abs(href('home', locale)) },
+    { '@type': 'ListItem', position: 2, name: t.nav.rooms, item: abs(href('rooms', locale)) },
+    { '@type': 'ListItem', position: 3, name, item: abs(paths[locale]) },
+  ],
+};
+---
+<Base
+  locale={locale}
+  route="rooms"
+  paths={paths}
+  title={fill(tr.metaTitle, { name, number: d.number })}
+  description={`${d.teaser[locale]} ${fromPerNight(room, locale)}.`}
+  schema={[offer, breadcrumb]}
+  ogImage={og.src}
+>
+  <article>
+    <nav class="wrap pt-6 lg:pt-8" aria-label={tr.path}>
+      <ol class="flex flex-wrap gap-x-2 text-16 text-spree">
+        <li><a class="hover:text-guss hover:underline hover:underline-offset-4" href={href('home', locale)}>{t.nav.home}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a class="hover:text-guss hover:underline hover:underline-offset-4" href={href('rooms', locale)} data-keep-stay>{t.nav.rooms}</a></li>
+        <li aria-hidden="true">/</li>
+        <li><span aria-current="page" class="text-guss">{name}</span></li>
+      </ol>
+    </nav>
+
+    <header class="wrap mt-8 lg:mt-10">
+      <p class="door">{fill(tr.door, { number: d.number })}</p>
+      <h1 class="mt-4 text-48 lg:text-72">{name}</h1>
+    </header>
+
+    <!-- galerie : une grande photo et trois petites ; chaque photo ouvre la visionneuse -->
+    <div class="wrap mt-8">
+      <h2 class="sr-only">{tr.photos}</h2>
+      <ul class="grid grid-cols-3 gap-1.5 lg:h-[min(68vh,620px)] lg:grid-cols-4 lg:grid-rows-2 lg:gap-2">
+        {d.photos.map((ph, i) => (
+          <li class:list={[
+            'relative overflow-clip bg-linie',
+            i === 0 && 'col-span-3 aspect-[4/3] sm:aspect-[16/10] lg:col-span-2 lg:row-span-2 lg:aspect-auto',
+            i === 1 && 'aspect-[4/3] lg:col-span-2 lg:aspect-auto',
+            i > 1 && 'aspect-[4/3] lg:aspect-auto',
+          ]}>
+            <a href={large[i].src} class="group block h-full" data-gallery-open={i} aria-label={fill(tr.openPhoto, { n: i + 1, total: photoCount })}>
+              <Picture
+                src={ph.src}
+                alt={ph.alt[locale]}
+                widths={i === 0 ? [640, 960, 1300] : [360, 640, 900]}
+                sizes={i === 0 ? '(min-width: 1024px) 620px, 100vw' : i === 1 ? '(min-width: 1024px) 620px, 33vw' : '(min-width: 1024px) 310px, 33vw'}
+                formats={['avif', 'webp']}
+                quality={70}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+              />
+              {i === photoCount - 1 && (
+                <span class="absolute right-3 bottom-3 hidden items-center gap-2 rounded-[6px] bg-kalk px-3 py-2 text-16 font-bold sm:inline-flex" aria-hidden="true">
+                  <Icon name="expand" size={16} />{fill(tr.allPhotos, { n: photoCount })}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="wrap mt-10 grid gap-12 lg:mt-14 lg:grid-cols-12 lg:gap-x-12">
+      <div class="lg:col-span-7">
+        <p class="max-w-[44ch] text-21">{d.teaser[locale]}</p>
+        <div class="mt-6 max-w-[64ch] space-y-5 text-18">
+          {d.description[locale].split('\n\n').map((para) => <p>{para}</p>)}
+        </div>
+
+        <section class="mt-12 border-t border-linie pt-10" aria-labelledby="ausstattung">
+          <h2 id="ausstattung" class="h-section">{tr.amenities}</h2>
+          <ul class="mt-6 grid gap-x-8 sm:grid-cols-2">
+            {d.amenities.map((a) => (
+              <li class="flex items-center gap-4 border-b border-linie py-3.5 text-18"><Icon name={a} size={24} class="shrink-0 text-wein" />{t.amenities[a]}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <!-- l'essentiel : sur téléphone après la description ; sur ordinateur à droite, visible pendant le défilement -->
+      <aside class="lg:col-span-5" aria-labelledby="eckdaten">
+        <div class="panel p-6 sm:p-8 lg:sticky lg:top-28">
+          <h2 id="eckdaten" class="font-sans text-16 font-bold text-spree">{tr.facts}</h2>
+          <p class="mt-3 text-36 leading-none font-bold text-wein">{fromPerNight(room, locale)}</p>
+          <p class="mt-2 text-16 text-spree">{tr.priceNote}</p>
+          <dl class="mt-5">
+            {facts.map(([k, v]) => <div class="fact-row"><dt>{k}</dt><dd>{v}</dd></div>)}
+            <div class="fact-row"><dt>Check-in, Check-out</dt><dd>{formatHour(hotel.checkIn, locale)}, {formatHour(hotel.checkOut, locale)}</dd></div>
+          </dl>
+          <a class="btn btn-primary mt-7 w-full" href="#stay">{t.cta.book}</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- la barre de réservation, réglée sur cette chambre, avec le détail du prix -->
+    <div class="wrap mt-20 lg:mt-28">
+      <BookingBar locale={locale} rooms={rooms} room={room} title={fill(tr.stayTitle, { number: d.number })} lines fab />
+    </div>
+
+    <section class="cv wrap py-20 lg:py-28" style="--cv-h: 640px" aria-labelledby="weitere">
+      <h2 id="weitere" class="h-section">{tr.others}</h2>
+      <ul class="mt-8 border-t border-linie">
+        {others.map((o) => (
+          <li class="group relative flex items-center gap-4 border-b border-linie py-4 sm:gap-6">
+            <Picture src={o.data.photos[0].src} alt="" widths={[160, 320]} sizes="(min-width: 640px) 160px, 96px" formats={['avif', 'webp']} quality={65} class="aspect-[4/3] w-24 shrink-0 object-cover sm:w-40" />
+            <div class="min-w-0 flex-1">
+              <p class="door">{fill(tr.door, { number: o.data.number })}</p>
+              <h3 class="mt-2 font-serif text-24 font-normal sm:text-36">
+                <a href={roomHref(o.id, locale)} data-keep-stay class="after:absolute after:inset-0 group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{o.data.name[locale]}</a>
+              </h3>
+            </div>
+            <p class="hidden text-18 font-bold text-wein sm:block">{fromPerNight(o, locale)}</p>
+            <Icon name="next" size={22} class="shrink-0 text-spree" />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10"><a class="btn btn-line" href={href('rooms', locale)} data-keep-stay>{t.cta.allRooms}</a></p>
+    </section>
+  </article>
+
+  <!-- visionneuse plein écran : <dialog> natif (Échap, focus gardé dedans) -->
+  <dialog id="viewer" class="viewer" aria-label={fill(tr.viewer.label, { name })}>
+    <div class="flex h-full flex-col">
+      <div class="flex items-center justify-between px-4 py-3 sm:px-6">
+        <p class="text-16 font-bold text-kalk/80" data-viewer-counter aria-live="polite"></p>
+        <button type="button" class="grid h-12 w-12 place-items-center" data-viewer-close autofocus>
+          <Icon name="close" size={26} /><span class="sr-only">{tr.viewer.close}</span>
+        </button>
+      </div>
+      <div class="relative flex min-h-0 flex-1 items-center justify-center px-2 sm:px-20">
+        <img class="viewer-img max-h-full max-w-full object-contain" data-viewer-img alt="" decoding="async" />
+        <button type="button" class="absolute top-1/2 left-1 grid h-14 w-14 -translate-y-1/2 place-items-center rounded-[6px] bg-guss/60 sm:left-4" data-viewer-prev>
+          <Icon name="prev" size={28} /><span class="sr-only">{tr.viewer.prev}</span>
+        </button>
+        <button type="button" class="absolute top-1/2 right-1 grid h-14 w-14 -translate-y-1/2 place-items-center rounded-[6px] bg-guss/60 sm:right-4" data-viewer-next>
+          <Icon name="next" size={28} /><span class="sr-only">{tr.viewer.next}</span>
+        </button>
+      </div>
+      <p class="mx-auto max-w-[60ch] px-4 py-4 text-center text-16 text-kalk/80" data-viewer-caption></p>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="viewer-data" set:html={safeJson(viewerData)} />
+  <script src="../scripts/viewer.ts"></script>
+</Base>

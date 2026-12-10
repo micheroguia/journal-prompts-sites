@@ -1,0 +1,58 @@
+---
+// Demande de réservation : le séjour (repris de la barre, par l'adresse) avec le détail du prix, puis les
+// coordonnées. Rien n'est envoyé par le site : le formulaire prépare un e-mail dans la langue de la page.
+import { safeJson } from '../lib/json';
+import Base from '../layouts/Base.astro';
+import StayFields from '../components/StayFields.astro';
+import Field from '../components/Field.astro';
+import MailStatus from '../components/MailStatus.astro';
+import { useT, href, LOCALE_META, type Locale } from '../i18n';
+import { getRooms } from '../lib/rooms';
+import { hotel } from '../data/hotel';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useT(locale);
+const r = t.request;
+const b = t.booking;
+const rooms = await getRooms();
+const requestData = {
+  to: hotel.email,
+  locale: LOCALE_META[locale].intl,
+  t: {
+    greeting: t.form.greeting, thanks: t.form.thanks, subject: r.subject, mailIntro: r.mailIntro, fix: r.fix,
+    name: t.form.name, email: t.form.email, phone: t.form.phone, message: r.message,
+    room: b.room, anyRoom: b.anyRoom, door: t.room.door, arrival: b.arrival, departure: b.departure,
+    adults: b.adults, children: b.children, breakfast: b.breakfast,
+    lineRoom: b.lineRoom, lineBreakfast: b.lineBreakfast, lineTax: b.lineTax, lineTotal: b.lineTotal,
+  },
+};
+---
+<Base locale={locale} route="booking" title={r.metaTitle} description={r.metaDescription}>
+  <section class="wrap pt-12 pb-10 lg:pt-20 lg:pb-14">
+    <h1 class="h-display">{r.title}</h1>
+    <p class="mt-6 max-w-[48ch] text-21 text-spree">{r.intro}</p>
+  </section>
+
+  <form id="anfrage-form" class="wrap grid gap-8 pb-20 lg:grid-cols-12 lg:gap-x-10 lg:pb-28" novalidate data-sending={t.form.sending}>
+    <section class="panel p-5 sm:p-8 lg:col-span-7" aria-labelledby="aufenthalt">
+      <h2 id="aufenthalt" class="mb-6 text-36">{r.stayTitle}</h2>
+      <StayFields locale={locale} id="req" rooms={rooms} layout="full" />
+    </section>
+
+    <section class="space-y-6 lg:col-span-5" aria-labelledby="angaben">
+      <h2 id="angaben" class="text-36">{r.contactTitle}</h2>
+      <Field id={`q-name-${locale}`} name="name" label={t.form.name} required requiredLabel={t.form.required} autocomplete="name" error={t.form.nameError} />
+      <Field id={`q-email-${locale}`} name="email" type="email" label={t.form.email} required requiredLabel={t.form.required} autocomplete="email" error={t.form.emailError} />
+      <Field id={`q-phone-${locale}`} name="phone" type="tel" label={`${t.form.phone} (${t.form.optional})`} autocomplete="tel" />
+      <Field id={`q-message-${locale}`} name="message" label={`${r.message} (${t.form.optional})`} hint={r.messageHint} textarea maxlength={1000} />
+      <p class="max-w-[60ch] text-16 text-spree">{t.form.privacy} <a class="link" href={href('privacy', locale)}>{t.form.privacyLink}</a>.</p>
+      <button type="submit" class="btn btn-primary w-full sm:w-auto">{r.submit}</button>
+      <p class="text-16 text-spree">{b.note}</p>
+      <MailStatus locale={locale} id={`anfrage-${locale}`} />
+    </section>
+  </form>
+
+  <script type="application/json" id="request-data" set:html={safeJson(requestData)} />
+  <script src="../scripts/request.ts"></script>
+</Base>
