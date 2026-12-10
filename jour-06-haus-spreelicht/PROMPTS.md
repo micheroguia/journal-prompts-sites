@@ -64,3 +64,18 @@ Deux changements :
    - la toile n'a jamais plus de pixels que les images : sur un écran de téléphone 3×, chaque dessin coûte cinq fois moins.
 
 Mesure (téléphone simulé avec un processeur 4 fois plus lent) : 60 images par seconde en général, 1 à 3 images en retard sur 200 ; sur ordinateur, aucune. Lighthouse sur l'accueil : 98.
+
+### Deuxième retour : le flou pendant le défilement
+
+> pendant le scrolle , j'ai l'impression que la qualiter de l'image devient un peu flou avant de redevenir nette . tu ne remarque pas cela ?
+
+Bien vu. Deux causes, mesurées :
+- **le fondu entre deux images** : un mélange à 50/50 de deux images d'un travelling dédouble les contours (la traînée d'avion apparaissait deux fois). Mesure de netteté : −27 % au milieu du passage ;
+- **des images un peu petites** pour un écran de téléphone (540 px de large, agrandies plus de deux fois).
+
+Corrections :
+- images tirées de la version 2560 × 1440 de la vidéo, **10 par seconde au lieu de 6** (111 images), et un peu plus grandes sur téléphone (630 × 1120) : chaque pas est plus petit ;
+- le fondu n'a lieu qu'au **milieu du passage** d'une image à l'autre (entre 35 % et 65 %) : le reste du temps, on voit une seule image nette. Netteté mesurée : +27 % au repos, et même au pire moment, plus nette que l'ancienne version au mieux ;
+- 111 images décodées prendraient plus de 300 Mo de mémoire sur un téléphone, et le navigateur devait les redécoder pendant le défilement (saccades). Désormais seules les images proches de la position, plus une sur huit en secours, sont décodées, en arrière-plan (`createImageBitmap`) ; les autres restent compressées.
+
+Mesure finale (téléphone simulé 4 fois plus lent) : **0 image en retard sur 243**. Poids des images : environ 2 Mo sur téléphone comme sur ordinateur, chargées au premier geste.

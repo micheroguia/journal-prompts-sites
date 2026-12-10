@@ -1,12 +1,15 @@
 // « Vorhang auf » : en haut de l'accueil, on entre dans la chambre au rythme du défilement.
 // Ce n'est plus une vidéo que l'on fait sauter d'un instant à l'autre (trop lent sur Android), mais
-// 66 images (6 par seconde de film) dessinées dans un <canvas>, comme sur les pages produit d'Apple :
-// - chaque image est téléchargée et décodée à l'avance, puis seulement dessinée : pas d'attente ;
-// - entre deux images, un fondu proportionnel (frame 12,4 = 60 % de la 12 et 40 % de la 13) ;
+// 111 images (10 par seconde de film) dessinées dans un <canvas>, comme sur les pages produit d'Apple :
+// - chaque image est téléchargée à l'avance (fichiers compressés, environ 2 Mo en tout) ; seules les images
+//   autour de la position courante, plus une sur huit en secours, sont décodées (createImageBitmap, hors du
+//   fil principal) et gardées prêtes à dessiner : décoder les 111 d'un coup prendrait plus de 300 Mo ;
+// - entre deux images voisines, un fondu très court, au milieu du passage seulement : un mélange à
+//   50/50 de deux images d'un travelling dédouble les contours (effet de flou), on l'évite ;
 // - l'avancement suit le défilement avec une légère inertie, pour que le mouvement soit continu.
 // Avancement p (0 → 1) = part du défilement pendant laquelle la scène reste fixée à l'écran.
 
-const FRAMES = 66;
+const FRAMES = 111;
 
 const section = document.querySelector<HTMLElement>('[data-vorhang]');
 const canvas = section?.querySelector<HTMLCanvasElement>('[data-vorhang-canvas]');
@@ -21,11 +24,15 @@ if (section && saveData) section.classList.add('no-scrub');
 const ctx = canvas?.getContext('2d', { alpha: false });
 
 if (section && canvas && ctx && stage && !reduce && !saveData) {
-  // téléphone en hauteur : images recadrées en 540 × 960 ; sinon 1280 × 720
+  // téléphone en hauteur : images recadrées en 630 × 1120 ; sinon 1280 × 720
   const portrait = window.matchMedia('(max-aspect-ratio: 4/5)').matches;
-  const dir = portrait ? '/film/540/' : '/film/1280/';
-  const [NW, NH] = portrait ? [540, 960] : [1280, 720]; // taille des images
-  const frames: (HTMLImageElement | null)[] = new Array(FRAMES).fill(null);
+  const dir = portrait ? '/film/630/' : '/film/1280/';
+  const [NW, NH] = portrait ? [630, 1120] : [1280, 720]; // taille des images
+  const blobs: (Blob | null)[] = new Array(FRAMES).fill(null); // fichiers téléchargés (compressés)
+  const bitmaps = new Map<number, ImageBitmap>(); // images décodées, prêtes à dessiner
+  const decoding = new Set<number>();
+  const R = portrait ? 8 : 12; // images décodées de part et d'autre de la position courante
+  const anchor = (i: number) => i % 8 === 0 || i === FRAMES - 1; // toujours décodées : le secours
 
   let target = 0; // avancement voulu (défilement)
   let shown = 0; // avancement affiché (rattrape la cible en douceur)
@@ -61,10 +68,10 @@ if (section && canvas && ctx && stage && !reduce && !saveData) {
   };
 
   // dessine une image « en couvrant » la toile, centrée (comme object-fit: cover sur l'image fixe)
-  const cover = (img: HTMLImageElement) => {
-    const s = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
-    const w = img.naturalWidth * s;
-    const h = img.naturalHeight * s;
+  const cover = (img: ImageBitmap) => {
+    const s = Math.max(canvas.width / img.width, canvas.height / img.height);
+    const w = img.width * s;
+    const h = img.height * s;
     ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
   };
 
@@ -72,8 +79,8 @@ if (section && canvas && ctx && stage && !reduce && !saveData) {
   const around = (f: number): [number, number] | null => {
     let a = Math.floor(f);
     let b = Math.ceil(f);
-    while (a >= 0 && !frames[a]) a--;
-    while (b < FRAMES && !frames[b]) b++;
+    while (a >= 0 && !bitmaps.has(a)) a--;
+    while (b < FRAMES && !bitmaps.has(b)) b++;
     if (a < 0 && b >= FRAMES) return null;
     if (a < 0) return [b, b];
     if (b >= FRAMES) return [a, a];
@@ -87,14 +94,55 @@ if (section && canvas && ctx && stage && !reduce && !saveData) {
     if (!pair) return;
     const [a, b] = pair;
     ctx.globalAlpha = 1;
-    cover(frames[a]!);
+    cover(bitmaps.get(a)!);
     if (b !== a) {
-      ctx.globalAlpha = (f - a) / (b - a);
-      cover(frames[b]!);
-      ctx.globalAlpha = 1;
+      const t = (f - a) / (b - a);
+      // voisines : fondu seulement entre 35 % et 65 % du passage (le reste du temps, une seule image nette) ;
+      // images éloignées (pas encore toutes arrivées) : fondu sur tout le passage
+      const k = b - a === 1 ? Math.min(1, Math.max(0, (t - 0.35) / 0.3)) : t;
+      const alpha = k * k * (3 - 2 * k);
+      if (alpha > 0.002) {
+        ctx.globalAlpha = alpha;
+        cover(bitmaps.get(b)!);
+        ctx.globalAlpha = 1;
+      }
     }
     drawn = f;
     section.dataset.frame = f.toFixed(1); // lu par les tests (tests/motion.cjs)
+  };
+
+  // garde décodées les images proches de la position (et les images de secours), libère les autres
+  let center = -1;
+  const decode = (i: number) => {
+    const blob = blobs[i];
+    if (!blob || bitmaps.has(i) || decoding.has(i) || decoding.size >= 3) return;
+    decoding.add(i);
+    createImageBitmap(blob).then((bm) => {
+      decoding.delete(i);
+      if (!anchor(i) && Math.abs(i - center) > R + 4) { bm.close(); return; } // plus utile
+      bitmaps.set(i, bm);
+      if (i === 0 && !section.classList.contains('is-ready')) {
+        fit();
+        drawn = -1;
+        draw(shown);
+        // la première image est identique à l'image fixe : le passage ne se voit pas
+        requestAnimationFrame(() => section.classList.add('is-ready'));
+      } else if (Math.abs(i - shown * (FRAMES - 1)) <= 2) {
+        drawn = -1; // une image voisine vient d'arriver : on affine le dessin
+        draw(shown);
+      }
+      refresh(true);
+    }, () => decoding.delete(i));
+  };
+  const refresh = (force = false) => {
+    const c = Math.round(shown * (FRAMES - 1));
+    if (c === center && !force) return;
+    center = c;
+    for (const [i, bm] of bitmaps) if (!anchor(i) && Math.abs(i - c) > R + 4) { bm.close(); bitmaps.delete(i); }
+    // d'abord les plus proches, dans le sens du mouvement
+    for (let d = 0; d <= R && decoding.size < 3; d++) { decode(c + d); if (d) decode(c - d); }
+    for (let i = 0; i < FRAMES && decoding.size < 3; i += 8) decode(i);
+    if (decoding.size < 3) decode(FRAMES - 1);
   };
 
   const tick = (now: number) => {
@@ -106,6 +154,7 @@ if (section && canvas && ctx && stage && !reduce && !saveData) {
     if (Math.abs(target - shown) < 0.0005) shown = target;
     section.style.setProperty('--p', shown.toFixed(4));
     section.classList.toggle('is-open', shown > 0.9);
+    refresh();
     draw(shown);
     if (shown !== target && visible) raf = requestAnimationFrame(tick);
     else last = 0;
@@ -127,33 +176,21 @@ if (section && canvas && ctx && stage && !reduce && !saveData) {
   target = shown = progress();
   section.style.setProperty('--p', shown.toFixed(4));
 
-  // chargement : d'abord une image sur 8 (le mouvement entier existe très vite, en fondus plus longs),
-  // puis une sur 4, une sur 2, puis toutes. Quatre téléchargements à la fois, décodés avant usage.
+  // téléchargement : d'abord une image sur 8 (le mouvement entier existe très vite, en fondus plus longs),
+  // puis une sur 4, une sur 2, puis toutes. Quatre téléchargements à la fois.
   const order: number[] = [];
   for (const step of [8, 4, 2, 1]) for (let i = 0; i < FRAMES; i += step) if (!order.includes(i)) order.push(i);
   if (!order.includes(FRAMES - 1)) order.splice(1, 0, FRAMES - 1);
 
   const loadOne = async (i: number) => {
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = `${dir}${String(i + 1).padStart(3, '0')}.webp`;
     try {
-      await img.decode();
+      const res = await fetch(`${dir}${String(i + 1).padStart(3, '0')}.webp`);
+      if (!res.ok) return;
+      blobs[i] = await res.blob();
     } catch {
       return; // image manquante : ses voisines la remplacent
     }
-    frames[i] = img;
-    if (i === 0 || !section.classList.contains('is-ready')) {
-      fit();
-      drawn = -1;
-      draw(shown);
-      // la première image est identique à l'image fixe : le passage ne se voit pas
-      requestAnimationFrame(() => section.classList.add('is-ready'));
-    } else if (Math.abs(i - shown * (FRAMES - 1)) < 9) {
-      drawn = -1; // une image proche vient d'arriver : on affine le dessin
-      wake();
-      draw(shown);
-    }
+    if (anchor(i) || Math.abs(i - center) <= R) refresh(true);
   };
 
   const load = async () => {

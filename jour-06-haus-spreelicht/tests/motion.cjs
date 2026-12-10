@@ -23,7 +23,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:5182';
     await p.waitForTimeout(700);
   };
 
-  for (const [w, h, size] of [[1280, 800, '/film/1280/'], [390, 844, '/film/540/']]) {
+  for (const [w, h, size] of [[1280, 800, '/film/1280/'], [390, 844, '/film/630/']]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage();
     await p.goto(BASE + '/', { waitUntil: 'networkidle' });
     await p.mouse.wheel(0, 40); // premier geste : la vidéo se charge
@@ -36,9 +36,9 @@ const BASE = process.argv[2] || 'http://127.0.0.1:5182';
     const where = `${w}px`;
     if (!down.tall) bad.push(`${where} : la section n'est pas haute (pas de défilement lié)`);
     if (!down.src.includes(size)) bad.push(`${where} : mauvaises images (${down.src})`);
-    if (down.p < 0.98 || down.frame < 63) bad.push(`${where} : en bas, --p=${down.p}, image ${down.frame}`);
+    if (down.p < 0.98 || down.frame < 107) bad.push(`${where} : en bas, --p=${down.p}, image ${down.frame}`);
     if (down.title < 0.99) bad.push(`${where} : titre pas visible en fin de film (${down.title})`);
-    if (back.frame > 14) bad.push(`${where} : en remontant, le film reste à l'image ${back.frame}`);
+    if (back.frame > 25) bad.push(`${where} : en remontant, le film reste à l'image ${back.frame}`);
     await p.context().close();
   }
 

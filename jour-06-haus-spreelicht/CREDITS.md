@@ -9,7 +9,7 @@ Toutes les photos viennent d’[Unsplash](https://unsplash.com), avec le filtre 
 
 | Fichiers | Origine |
 |---|---|
-| `public/film/1280/*.webp`, `public/film/540/*.webp`, `src/assets/video/zimmer-start.jpg`, `zimmer-ende.jpg`, `public/og.jpg` | « Scenic Hotel Room with Balcony View », Alef Morais : https://www.pexels.com/video/scenic-hotel-room-with-balcony-view-39024334/ (les 11 s entières, découpées en 66 images, 6 par seconde ; recadrage vertical au centre pour le téléphone) |
+| `public/film/1280/*.webp`, `public/film/630/*.webp`, `src/assets/video/zimmer-start.jpg`, `zimmer-ende.jpg`, `public/og.jpg` | « Scenic Hotel Room with Balcony View », Alef Morais : https://www.pexels.com/video/scenic-hotel-room-with-balcony-view-39024334/ (version 2560 × 1440, les 11 s entières découpées en 111 images, 10 par seconde ; recadrage vertical au centre pour le téléphone) |
 
 Première version (remplacée le 10.12.2026 après l'avis de Romiche) : « Faceless Person Opening a Window Curtain », cottonbro studio, Pexels.
 
