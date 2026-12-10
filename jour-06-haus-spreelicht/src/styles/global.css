@@ -148,6 +148,8 @@
   bottom: max(1rem, env(safe-area-inset-bottom));
   box-shadow: 0 10px 28px -10px rgb(30 36 34 / .55);
 }
+/* le pied de page reste lisible sous le bouton fixé */
+@media (max-width: 63.99rem) { body:has(.stay-fab) > footer { padding-bottom: 5.5rem; } }
 
 /* sections hors de l'écran au chargement : calculées seulement à l'approche */
 .cv { content-visibility: auto; contain-intrinsic-size: auto var(--cv-h, 900px); }
