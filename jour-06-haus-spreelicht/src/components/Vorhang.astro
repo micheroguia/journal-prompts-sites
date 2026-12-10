@@ -1,13 +1,13 @@
 ---
-// « Vorhang auf » : en haut de l'accueil, une main ouvre les rideaux au rythme du défilement.
-// - D'abord une image fixe (rideaux fermés), affichée tout de suite : c'est l'élément principal (LCP).
-// - La vidéo (sans son, 0,5 à 0,9 Mo) se charge après le premier affichage, puis suit le défilement.
-// - Animations réduites : l'image de la fenêtre ouverte, sans vidéo, et le titre déjà visible.
+// « Vorhang auf » : en haut de l'accueil, on entre dans une chambre vers la baie vitrée, au rythme du défilement.
+// - D'abord une image fixe (le seuil de la chambre), affichée tout de suite : c'est l'élément principal (LCP).
+// - Les 66 images du film (1 à 1,4 Mo) se chargent au premier geste, puis sont dessinées dans un <canvas>.
+// - Animations réduites : l'image d'arrivée (la baie vitrée), sans film, et le titre déjà visible.
 // - Sans JavaScript : l'image fixe et le titre, sans défilement long.
 import { getImage } from 'astro:assets';
 import { useT, type Locale } from '../i18n';
-import closed from '../assets/video/vorhang-zu.jpg';
-import open from '../assets/video/vorhang-auf.jpg';
+import closed from '../assets/video/zimmer-start.jpg';
+import open from '../assets/video/zimmer-ende.jpg';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -27,8 +27,6 @@ const sets = {
 };
 const fallback = await getImage({ src: closed, width: 1440, format: 'jpg', quality: 70 });
 const reduced = '(prefers-reduced-motion: reduce)';
-// pas d'image dans l'image ni de diffusion sur la télé : attributs absents des types d'Astro
-const noRemote = { disablepictureinpicture: '', disableremoteplayback: '' };
 ---
 <section class="vorhang" data-vorhang aria-labelledby="vorhang-titel">
   <div class="vorhang-stage">
@@ -40,8 +38,8 @@ const noRemote = { disablepictureinpicture: '', disableremoteplayback: '' };
         <source type="image/webp" srcset={sets.closedWebp} sizes="100vw" />
         <img src={fallback.src} width={closed.width} height={closed.height} alt={t.vorhang.stillAlt} fetchpriority="high" decoding="async" data-vorhang-still />
       </picture>
-      <!-- la vidéo n'a pas de sens propre (le titre et l'image disent la même chose) : cachée aux lecteurs d'écran -->
-      <video muted playsinline preload="none" width="1280" height="674" aria-hidden="true" tabindex="-1" {...noRemote} data-vorhang-video></video>
+      <!-- le film n'a pas de sens propre (le titre et l'image disent la même chose) : caché aux lecteurs d'écran -->
+      <canvas class="vorhang-canvas" width="1280" height="720" aria-hidden="true" data-vorhang-canvas></canvas>
     </div>
     <div class="vorhang-veil" aria-hidden="true"></div>
     <div class="vorhang-copy">

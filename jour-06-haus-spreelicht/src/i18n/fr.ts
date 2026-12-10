@@ -39,8 +39,8 @@ export const fr: Dict = {
   vorhang: {
     title: 'Bonjour, Berlin.',
     lead: 'Un entrepôt de briques de 1906 au bord de la Spree, 18 chambres, petit-déjeuner jusqu’à midi.',
-    hint: 'Faites défiler pour ouvrir les rideaux',
-    stillAlt: 'Rideaux de lin blanc ouverts sur une façade ancienne, dans la lumière du matin.',
+    hint: 'Faites défiler pour entrer',
+    stillAlt: 'Une chambre d’hôtel le matin : le lit, de lourds rideaux et une grande baie vitrée ouverte sur le lointain.',
   },
   booking: {
     label: 'Demander une chambre',

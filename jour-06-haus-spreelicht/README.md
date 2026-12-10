@@ -6,7 +6,7 @@ Site d'un hôtel-boutique **fictif** de 18 chambres, dans un entrepôt de brique
 
 ## Ce qui est nouveau par rapport au jour 5
 
-- **Une vidéo qui montre le métier** (demande du client) : en haut de l'accueil, une main ouvre les rideaux sur la lumière du matin, au rythme du défilement, dans les deux sens. Vidéo libre de droits (Pexels), découpée et encodée avec ffmpeg, servie par le site. Si l'on réduit les animations ou si l'on économise les données : une seule image, la fenêtre ouverte.
+- **Un film qui montre le métier** (demande du client) : en haut de l'accueil, on entre dans une chambre d'hôtel vers la baie vitrée et la lumière, au rythme du défilement, dans les deux sens. Vidéo libre de droits (Pexels), découpée avec ffmpeg en 66 images dessinées dans un `<canvas>` : aucune attente, même sur un téléphone Android. Si l'on réduit les animations ou si l'on économise les données : une seule image, l'arrivée à la fenêtre.
 - **Une barre de réservation** : dates d'arrivée et de départ, personnes, chambre, petit-déjeuner, et le prix du séjour calculé en direct, taxe de séjour de Berlin (7,5 %) comprise. La recherche reste dans l'adresse et suit le visiteur d'une page à l'autre.
 - **Une page par chambre** (6 chambres × 3 langues) : galerie avec visionneuse, équipements, barre réglée sur la chambre avec le détail du prix.
 - **La demande de réservation** prépare un e-mail complet dans la langue de la page (séjour, prix estimé, coordonnées).

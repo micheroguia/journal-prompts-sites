@@ -77,6 +77,7 @@ Page d'une chambre :
 - Un voile très léger assombrit le bas de l'image, pour que le titre reste lisible sur le lin blanc.
 - Le titre « Guten Morgen, Berlin. » (« Good morning, Berlin. », « Bonjour, Berlin. ») monte dans la lumière à la fin, puis la barre de réservation se pose.
 - Repli : animations réduites ou économie de données → une seule image, la fenêtre ouverte, avec le titre et la barre déjà en place.
+- *Changé après l'aperçu (10.12.2026) :* la scène est maintenant une entrée dans une chambre d'hôtel, vers la baie vitrée et la lumière ; elle est dessinée image par image dans un `<canvas>` (66 images, fondu entre deux images, légère inertie) au lieu d'une vidéo. Le voile du bas reste, pour le titre.
 
 C'est le seul endroit audacieux du site.
 

@@ -43,6 +43,9 @@ Le principe vient du concept envoyé par le client : **un geste du métier fait 
 - En haut de l'accueil, la vidéo montre des rideaux de lin blanc fermés.
 - **Quand on fait défiler la page, une main ouvre les rideaux** au rythme du défilement, et une façade ancienne de Berlin apparaît dans la lumière du matin. C'est le visiteur qui « ouvre » la fenêtre.
 - Vidéo retenue (10.12.2026) : « Faceless Person Opening a Window Curtain », cottonbro studio, Pexels. Une première vidéo (rideaux rouges) a été écartée : une personne traversait l'image pendant l'ouverture.
+- **Changement du 10.12.2026, après l'aperçu.** Romiche a testé sur Android : la vidéo était un peu lente, et la scène « un peu bête ». Deux décisions :
+  - nouvelle scène, choisie par Romiche parmi deux : **la caméra entre dans une chambre d'hôtel et avance vers la baie vitrée** (« Scenic Hotel Room with Balcony View », Alef Morais, Pexels). Le visiteur « entre » dans la chambre en faisant défiler. La vue dehors n'est pas Berlin (paysage et palmiers au loin) : choix accepté ;
+  - nouvelle technique : plus de vidéo, mais **66 images dessinées dans un `<canvas>`** avec un fondu entre deux images et une légère inertie, pour qu'on ne sente plus que c'est une vidéo.
 - Une fois les rideaux ouverts, le titre apparaît, puis la barre de réservation (dates, personnes, bouton).
 - Le texte en dit le moins possible : l'image suffit à comprendre « hôtel, chambre, matin à Berlin ».
 

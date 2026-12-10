@@ -48,6 +48,19 @@ Ce qu'il a fallu régler :
 
 Pas encore testé : Safari et iPhone.
 
-## Le point d'étape
+## Le point d'étape : l'avis de Romiche
 
-*(en attente de l'avis de Romiche sur l'aperçu)*
+Après avoir testé l'aperçu sur son téléphone Android :
+
+> j'ai tester la video sur androide et je pense qu'elle est un tout petit peu lente . il faut qu'on essaie de la rendre fluide de telle sorte qu'on ne se rend pas compte qu'il sagit de la video . et de plus je trouve la video actuelle un peu bete . pense a quelque de plus jolie toujours dans le meme theme
+
+Deux changements :
+
+1. **Une scène plus belle.** Une douzaine de vidéos Pexels ont été comparées, image par image, pour garder celles où le mouvement est continu et sans personne qui traverse. Deux finalistes ont été montrées à Romiche, qui a choisi l'entrée dans une chambre d'hôtel : la caméra avance vers la baie vitrée et la lumière. Au défilement, c'est le visiteur qui entre dans la chambre.
+2. **Une vraie fluidité.** Sauter d'un instant à l'autre dans une vidéo oblige le téléphone à la décoder à chaque fois : d'où le retard. La vidéo est maintenant découpée en **66 images** (6 par seconde, 1 à 1,4 Mo en tout), téléchargées et décodées à l'avance, puis dessinées dans un `<canvas>` :
+   - entre deux images, un fondu proportionnel : on ne voit jamais d'à-coup ;
+   - le film suit le défilement avec une légère inertie (0,14 s) ;
+   - les images arrivent d'abord une sur huit, puis une sur quatre, etc. : le mouvement entier existe très vite ;
+   - la toile n'a jamais plus de pixels que les images : sur un écran de téléphone 3×, chaque dessin coûte cinq fois moins.
+
+Mesure (téléphone simulé avec un processeur 4 fois plus lent) : 60 images par seconde en général, 1 à 3 images en retard sur 200 ; sur ordinateur, aucune. Lighthouse sur l'accueil : 98.

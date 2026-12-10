@@ -37,8 +37,8 @@ export const de = {
   vorhang: {
     title: 'Guten Morgen, Berlin.',
     lead: 'Ein Backsteinspeicher von 1906 an der Spree, 18 Zimmer, Frühstück bis zwölf.',
-    hint: 'Scrollen Sie, um die Vorhänge zu öffnen',
-    stillAlt: 'Weiße Leinenvorhänge, geöffnet auf eine Altbaufassade im Morgenlicht.',
+    hint: 'Scrollen Sie, um einzutreten',
+    stillAlt: 'Ein Hotelzimmer am Morgen: das Bett, schwere Vorhänge und eine große Glastür mit Blick ins Weite.',
   },
   booking: {
     label: 'Zimmer anfragen',

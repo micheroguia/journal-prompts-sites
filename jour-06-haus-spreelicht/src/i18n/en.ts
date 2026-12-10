@@ -38,8 +38,8 @@ export const en: Dict = {
   vorhang: {
     title: 'Good morning, Berlin.',
     lead: 'A 1906 brick warehouse on the Spree, 18 rooms, breakfast until noon.',
-    hint: 'Scroll to open the curtains',
-    stillAlt: 'White linen curtains, open onto a period façade in the morning light.',
+    hint: 'Scroll to step inside',
+    stillAlt: 'A hotel room in the morning: the bed, heavy curtains and a large glass door looking out into the distance.',
   },
   booking: {
     label: 'Request a room',
